@@ -1,0 +1,146 @@
+/* Oddservable Science — editorial layer (Dec 3, 2026)
+   Premium publisher treatment over the existing pages: masthead rules,
+   small-caps department labels, serif article body, standfirsts, bylines,
+   pull quotes, endnote sources. Loaded last on every page. */
+
+::selection { background:#f1c45f; color:#100f0d; }
+
+/* Quieter backdrop — print on dark paper, not a screen saver */
+.bg-video { opacity:.26 !important; }
+.bg-shade { background:linear-gradient(180deg, rgba(10,9,7,.92), rgba(10,9,7,.84) 45%, rgba(10,9,7,.94)) !important; }
+
+/* ---------- Shared publisher furniture ---------- */
+.pub-kicker {
+  font:600 12px/1.4 system-ui, sans-serif; letter-spacing:.34em; text-transform:uppercase;
+  color:#f0bd51; text-align:center; margin:0 0 18px;
+}
+.pub-kicker::after {
+  content:""; display:block; width:44px; height:2px; background:#f1c45f; margin:12px auto 0;
+}
+.pub-byline {
+  display:flex; justify-content:center; align-items:center; gap:10px; flex-wrap:wrap;
+  border-top:1px solid rgba(247,240,223,.28); border-bottom:1px solid rgba(247,240,223,.28);
+  padding:10px 6px; margin:26px auto 34px; max-width:40rem;
+  font:600 11px/1.5 system-ui, sans-serif; letter-spacing:.22em; text-transform:uppercase; color:#ddd6c4;
+}
+.pub-byline a { color:#f1c45f; text-decoration:none; border-bottom:1px solid rgba(241,196,95,.5); }
+.pub-byline a:hover { color:#ffce58; }
+.pub-dot { color:#f1c45f; }
+.dateline {
+  width:100%; text-align:center; padding:12px 0 2px;
+  font:600 11px/1.5 system-ui, sans-serif; letter-spacing:.26em; text-transform:uppercase; color:#ddd6c4;
+}
+.pub-byline-home {
+  border-top:1px solid rgba(247,240,223,.28); padding-top:12px; margin:26px 0 0;
+  font:600 11px/1.6 system-ui, sans-serif; letter-spacing:.22em; text-transform:uppercase; color:#ddd6c4;
+}
+.pub-caption {
+  grid-column:2; margin:-6px 0 0; text-align:right;
+  font:italic 13.5px/1.5 Georgia, serif; color:#ddd6c4;
+}
+.pub-colophon {
+  flex-basis:100%; text-align:center; margin:0 0 6px;
+  font:italic 14.5px/1.6 Georgia, serif; color:#ddd6c4;
+}
+
+/* ---------- Homepage masthead ---------- */
+body > header, header.site-head { flex-direction:column !important; align-items:center !important; text-align:center; gap:8px !important; }
+header .brand { font-family:Georgia, serif !important; font-weight:400 !important; font-size:clamp(30px,4.6vw,44px) !important; letter-spacing:.14em !important; justify-content:center; }
+header .brand img { width:40px !important; }
+header nav { border-top:1px solid rgba(247,240,223,.28); padding-top:12px; justify-content:center; gap:26px !important; }
+header nav a { font:600 12px system-ui, sans-serif !important; letter-spacing:.24em; text-transform:uppercase; color:#f7f0df; }
+header { border-bottom:3px double rgba(247,240,223,.4) !important; }
+
+/* Hero = the lead story */
+.hero { border-bottom:1px solid rgba(247,240,223,.16); }
+.hero .label { font-family:system-ui, sans-serif !important; letter-spacing:.34em !important; }
+.hero .lede { font:italic 400 clamp(18px,2vw,21px)/1.55 Georgia, serif !important; color:#f3ecd9 !important; max-width:44ch; }
+.photo { border:1px solid rgba(241,196,95,.45) !important; outline:1px solid rgba(247,240,223,.14); outline-offset:5px; border-radius:0 !important; }
+.primary { border-radius:2px !important; letter-spacing:.06em; }
+.hero button { border-radius:2px !important; }
+
+/* Section / department headers */
+.section { border-top:3px solid #f7f0df !important; box-shadow:0 1px 0 rgba(247,240,223,.35); padding-top:14px !important; }
+.section h2 { font-family:system-ui, sans-serif !important; font-size:14px !important; font-weight:700; letter-spacing:.3em; text-transform:uppercase; }
+.section a { font:600 12px system-ui, sans-serif; letter-spacing:.2em; text-transform:uppercase; color:#f1c45f; }
+
+/* Archive picker — contents page, not a glass widget */
+.ep-pick { background:transparent !important; backdrop-filter:none !important; -webkit-backdrop-filter:none !important; border:none !important; border-top:1px solid rgba(247,240,223,.16) !important; border-radius:0 !important; box-shadow:none !important; padding:18px 0 4px !important; }
+.ep-pick-label { font-family:system-ui, sans-serif !important; }
+#epPicker { border-radius:0 !important; background-color:transparent !important; border:1px solid rgba(247,240,223,.4) !important; font-family:Georgia, serif; }
+.topic-chips { gap:0 !important; }
+.topic-chips a { border:1px solid rgba(247,240,223,.3) !important; border-radius:0 !important; background:transparent !important; font:600 11px system-ui, sans-serif !important; letter-spacing:.2em; text-transform:uppercase; padding:9px 13px !important; margin:0 -1px 0 0; }
+.topic-chips a:hover { background:rgba(241,196,95,.12) !important; color:#ffce58; }
+
+/* Feature departments — flat, ruled, no arcade tilt on the front page */
+.features { perspective:none !important; }
+.feature { background:transparent !important; border:none !important; border-top:3px double rgba(247,240,223,.45) !important; box-shadow:none !important; transform:none !important; padding:22px 4px 8px !important; position:relative; }
+.feature::before, .feature::after { display:none !important; }
+.feature h2 { font-size:clamp(26px,3vw,34px) !important; }
+.feature p { font:16.5px/1.65 Georgia, serif; }
+.game-btn { transform:none !important; box-shadow:none !important; border-radius:2px !important; border:1px solid #8a6a14 !important; letter-spacing:.05em; }
+.game-btn:hover { transform:none !important; box-shadow:0 0 0 1px rgba(241,196,95,.35), 0 6px 18px rgba(0,0,0,.35) !important; }
+.shop-btn { border-radius:0 !important; clip-path:none !important; }
+.newsletter { background:transparent !important; backdrop-filter:none !important; border:none !important; border-top:3px double rgba(247,240,223,.45) !important; border-radius:0 !important; box-shadow:none !important; text-align:center; }
+.newsletter .primary { border-radius:2px !important; }
+footer { border-top:3px solid #f7f0df !important; box-shadow:0 1px 0 rgba(247,240,223,.35); }
+footer nav a, footer a { letter-spacing:.14em; }
+
+/* Mobile action bar — hairline press bar */
+.actionbar { border-top:1px solid rgba(241,196,95,.5) !important; background:rgba(13,12,10,.96) !important; backdrop-filter:none !important; }
+.actionbar a, .actionbar button { border-radius:2px !important; }
+
+/* ---------- Episode articles ---------- */
+main .brand {
+  text-align:center; font:600 12px system-ui, sans-serif !important; letter-spacing:.34em; text-transform:uppercase;
+  color:#f7f0df !important; border-top:4px solid #f7f0df; border-bottom:1px solid rgba(247,240,223,.4);
+  padding:16px 0 12px; margin:6px auto 34px !important; max-width:46rem;
+}
+main h1 {
+  font-family:Georgia, serif; font-weight:400; text-align:center;
+  font-size:clamp(34px,5.6vw,54px) !important; line-height:1.1 !important; letter-spacing:-.02em;
+  max-width:46rem; margin-left:auto !important; margin-right:auto !important; text-wrap:balance;
+}
+main .mechanism {
+  font:italic 400 clamp(18px,2.4vw,22px)/1.55 Georgia, serif !important; color:#f3ecd9 !important;
+  text-align:center; max-width:36rem; margin-left:auto; margin-right:auto;
+}
+main .answer {
+  font:18.5px/1.8 Georgia, serif !important; color:#f3ecd9;
+  max-width:38rem; margin-left:auto; margin-right:auto;
+}
+main .mechanism + .answer::first-letter {
+  font-family:Georgia, serif; font-size:3.3em; line-height:.82; float:left;
+  padding:6px 12px 0 0; color:#f1c45f;
+}
+main .payoff {
+  font:italic 400 clamp(21px,3vw,27px)/1.45 Georgia, serif !important; color:#f7f0df !important;
+  text-align:center; max-width:34rem; margin:40px auto !important;
+  border-top:1px solid rgba(241,196,95,.5); border-bottom:1px solid rgba(241,196,95,.5); padding:24px 10px !important;
+}
+main .yt-watch { max-width:38rem; margin-left:auto; margin-right:auto; }
+main .yt-watch .yt-facade { border:1px solid rgba(241,196,95,.45) !important; border-radius:0 !important; }
+main .watch { text-align:center; }
+main .watch a { font:600 12px system-ui, sans-serif; letter-spacing:.24em; text-transform:uppercase; color:#f1c45f; }
+main .sources { max-width:38rem; margin:44px auto 0; border-top:3px double rgba(247,240,223,.45); padding-top:16px; }
+main .sources h2, main .related h2 {
+  font:700 13px system-ui, sans-serif !important; letter-spacing:.3em; text-transform:uppercase; color:#f7f0df;
+}
+main .sources li { font:15px/1.6 Georgia, serif; color:#ddd6c4; }
+main .sources a { color:#f1c45f; }
+main .related { max-width:38rem; margin:36px auto 0; border-top:1px solid rgba(247,240,223,.25); padding-top:16px; }
+main .related li { border-bottom:1px solid rgba(247,240,223,.14); padding:11px 0; list-style:none; }
+main .related ul { padding:0; margin:0; }
+main .related li a { font:20px/1.35 Georgia, serif; color:#f7f0df; text-decoration:none; }
+main .related li a:hover { color:#f1c45f; }
+main .hub-link { font:600 11px system-ui, sans-serif; letter-spacing:.22em; text-transform:uppercase; color:#ddd6c4; margin-top:16px; }
+main footer { text-align:center; border-top:3px double rgba(247,240,223,.4); margin-top:48px; padding-top:18px; }
+main footer p { font:600 11px system-ui, sans-serif; letter-spacing:.2em; text-transform:uppercase; color:#ddd6c4; }
+
+@media (max-width:760px) {
+  .pub-caption { grid-column:1; text-align:left; }
+  main .answer { font-size:17.5px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { animation:none !important; transition:none !important; }
+}
