@@ -71,6 +71,35 @@
 
   .navlinks { display:flex; gap:15px; flex-wrap:wrap; justify-content:flex-end; }
   .home-link.support { color:#000; background:#FFDD00; border:none; border-radius:999px; padding:5px 13px; font-weight:bold; }
+
+  .panel { position:relative; }
+  @keyframes qIn { from { opacity:0; transform:translateY(14px) rotateX(35deg); } to { opacity:1; transform:none; } }
+  .q-in { animation:qIn .4s ease both; }
+  .opts .opt { animation:qIn .4s ease both; }
+  .opts .opt:nth-child(2) { animation-delay:.06s; }
+  .opts .opt:nth-child(3) { animation-delay:.12s; }
+  @keyframes correctPop { 0% { transform:scale(1); } 40% { transform:scale(1.045); } 100% { transform:scale(1); } }
+  .opt.correct { animation:correctPop .45s ease; }
+  @keyframes shakeX { 10%,90% { transform:translateX(-2px); } 20%,80% { transform:translateX(3px); } 30%,50%,70% { transform:translateX(-6px); } 40%,60% { transform:translateX(6px); } }
+  .panel.shake { animation:shakeX .45s ease; }
+  @keyframes bumpK { 0% { transform:scale(1); } 40% { transform:scale(1.3); } 100% { transform:scale(1); } }
+  .bump { animation:bumpK .35s ease; display:inline-block; }
+  .timerbar.low > div { background:#e05a5a; animation:blinkA .5s steps(2) infinite; }
+  @keyframes blinkA { 50% { opacity:.4; } }
+  .dots { text-align:center; margin-top:11px; }
+  .dots span { display:inline-block; width:9px; height:9px; border-radius:50%; border:1px solid var(--gold-dim); margin-right:5px; }
+  .dots span:last-child { margin-right:0; }
+  .dots .done-ok { background:var(--gold); border-color:var(--gold); }
+  .dots .done-bad { background:#5c2222; border-color:#e05a5a; }
+  .dots .now { box-shadow:0 0 0 3px rgba(224,184,79,.35); }
+  .floater { position:absolute; z-index:6; color:var(--gold); font-weight:bold; font-size:21px; pointer-events:none; animation:floatUp .95s ease-out forwards; text-shadow:0 2px 10px rgba(0,0,0,.8); }
+  @keyframes floatUp { from { opacity:1; transform:translateY(0) scale(1); } to { opacity:0; transform:translateY(-48px) scale(1.18); } }
+  .fx-q { position:fixed; z-index:99; pointer-events:none; color:var(--gold); font-family:Georgia,serif; font-weight:bold; }
+  .new-best { display:inline-block; color:#000; background:var(--gold); padding:8px 18px; border-radius:999px; font-weight:bold; letter-spacing:.06em; margin-bottom:14px; animation:bumpK .5s ease 3; }
+  .new-best[hidden] { display:none; }
+  @keyframes glowPulse { from { text-shadow:0 0 4px rgba(255,177,77,.4); } to { text-shadow:0 0 15px rgba(255,177,77,.95); } }
+  .streak.hot { color:#ffb14d; font-weight:bold; animation:glowPulse .7s ease-in-out infinite alternate; }
+  @media (prefers-reduced-motion: reduce) { .q-in, .opts .opt, .opt.correct, .panel.shake, .floater, .bump, .new-best, .streak.hot, .timerbar.low > div { animation:none !important; } }
 </style>
 </head>
 <body>
@@ -103,6 +132,7 @@
       </ul>
       <button class="big-btn" id="btnStart" type="button">Start the run</button>
       <p class="best" id="bestLine" hidden>Best score so far: <b id="bestScore">0</b></p>
+      <p class="best" id="statsLine" hidden></p>
       <div class="shelf">
         <h3>Badge shelf</h3>
         <div class="badges" id="badgeShelf"></div>
@@ -123,6 +153,7 @@
         <span class="streak" id="hudStreak"></span>
       </div>
       <div class="timerbar"><div id="timerFill"></div></div>
+      <div class="dots" id="hudDots"></div>
       <p class="level-tag" id="levelTag">Warm-Up</p>
       <p class="q" id="qText"></p>
       <div class="opts" id="qOpts"></div>
@@ -148,6 +179,7 @@
   <section id="screenEnd" hidden>
     <div class="panel center">
       <p class="level-tag" id="endTag">Run complete</p>
+      <p class="new-best" id="newBest" hidden>&#127942; New highest score!</p>
       <p class="final-score" id="finalScore">0</p>
       <p class="rank" id="finalRank"></p>
       <p class="new-badges" id="endBadges"></p>
@@ -227,9 +259,68 @@ var store = {
   set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
 };
 function $(id) { return document.getElementById(id); }
+var REDUCED = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var bestStreakRun = 0;
+function countScore(from, to) {
+  var el = $("hudScore");
+  el.classList.remove("bump"); void el.offsetWidth; el.classList.add("bump");
+  if (REDUCED) { el.textContent = to + " pts"; return; }
+  var t0 = Date.now();
+  var iv = setInterval(function () {
+    var k = Math.min(1, (Date.now() - t0) / 450);
+    el.textContent = Math.round(from + (to - from) * k) + " pts";
+    if (k >= 1) clearInterval(iv);
+  }, 30);
+}
+function floater(anchorEl, text) {
+  if (REDUCED || !anchorEl) return;
+  var panel = document.querySelector("#screenGame .panel");
+  var pr = panel.getBoundingClientRect(), br = anchorEl.getBoundingClientRect();
+  var f = document.createElement("span");
+  f.className = "floater";
+  f.textContent = text;
+  f.style.left = (br.left - pr.left + br.width / 2 - 24) + "px";
+  f.style.top = (br.top - pr.top - 8) + "px";
+  panel.appendChild(f);
+  setTimeout(function () { f.remove(); }, 980);
+}
+function burstQ(n) {
+  if (REDUCED) return;
+  var cx = window.innerWidth / 2, cy = window.innerHeight * 0.32;
+  for (var i = 0; i < (n || 14); i++) {
+    var q = document.createElement("span");
+    q.className = "fx-q";
+    q.textContent = "?";
+    var size = 14 + Math.random() * 22;
+    q.style.fontSize = size + "px";
+    q.style.left = cx + "px";
+    q.style.top = cy + "px";
+    document.body.appendChild(q);
+    var dx = (Math.random() - 0.5) * 340, dy = -(40 + Math.random() * 180), rot = (Math.random() - 0.5) * 170;
+    q.animate([
+      { transform: "translate(-50%,-50%) rotate(0deg)", opacity: 1 },
+      { transform: "translate(" + (dx - size / 2) + "px," + (dy + 140) + "px) rotate(" + rot + "deg)", opacity: 0 }
+    ], { duration: 1150, easing: "cubic-bezier(.17,.67,.35,1)" }).onfinish = (function (el) { return function () { el.remove(); }; })(q);
+  }
+}
+function buildDots() {
+  var box = $("hudDots");
+  box.innerHTML = "";
+  for (var i = 0; i < 15; i++) box.appendChild(document.createElement("span"));
+}
+function markDots() {
+  var kids = $("hudDots").children, cur = level * 5 + qi;
+  for (var i = 0; i < kids.length; i++) kids[i].classList.toggle("now", i === cur);
+}
+function settleDot(ok) {
+  var kids = $("hudDots").children, cur = level * 5 + qi;
+  if (kids[cur]) { kids[cur].classList.remove("now"); kids[cur].classList.add(ok ? "done-ok" : "done-bad"); }
+}
+
 function show(id) {
   ["screenStart", "screenGame", "screenLevel", "screenEnd"].forEach(function (s) { $(s).hidden = s !== id; });
   window.scrollTo({ top: 0, behavior: "smooth" });
+  if (id === "screenLevel" || id === "screenEnd") burstQ(id === "screenEnd" ? 22 : 12);
 }
 function renderShelf() {
   var owned = store.get("oddBadges", {});
@@ -242,6 +333,8 @@ function renderShelf() {
   });
   var best = store.get("oddBest", 0);
   if (best > 0) { $("bestLine").hidden = false; $("bestScore").textContent = best; }
+  var runs = store.get("oddRuns", 0), bs = store.get("oddBestStreak", 0);
+  if (runs > 0) { $("statsLine").hidden = false; $("statsLine").innerHTML = "Runs played: <b>" + runs + "</b> &middot; Best streak: <b>" + bs + "</b>"; }
 }
 function award(id) {
   runBadges[id] = true;
@@ -266,6 +359,7 @@ function startTimer() {
   timer = setInterval(function () {
     timeLeft = Math.max(0, timeLeft - 0.1);
     $("timerFill").style.width = (timeLeft / TIME_PER_Q * 100) + "%";
+    document.querySelector(".timerbar").classList.toggle("low", timeLeft <= 5);
     if (timeLeft <= 0) { stopTimer(); answer(null, false, true); }
   }, 100);
 }
@@ -278,6 +372,7 @@ function renderQ() {
   $("hudScore").textContent = score + " pts";
   $("hudProg").textContent = "Question " + (level * 5 + qi + 1) + " of 15";
   $("hudStreak").textContent = streak >= 3 ? "Streak x" + streak + " — bonus active" : (streak === 2 ? "One more starts a streak" : "");
+  $("hudStreak").classList.toggle("hot", streak >= 3);
   $("levelTag").textContent = LEVELS[level].name;
   $("qText").textContent = item.q;
   $("qExp").hidden = true; $("epLink").hidden = true; $("btnNext").hidden = true;
@@ -289,6 +384,10 @@ function renderQ() {
     b.addEventListener("click", function () { answer(b, oi === item.a, false); });
     box.appendChild(b);
   });
+  document.querySelector(".timerbar").classList.remove("low");
+  var qt = $("qText");
+  qt.classList.remove("q-in"); void qt.offsetWidth; qt.classList.add("q-in");
+  markDots();
   startTimer();
 }
 function answer(btn, right, timedOut) {
@@ -296,19 +395,28 @@ function answer(btn, right, timedOut) {
   locked = true;
   stopTimer();
   var item = LEVELS[level].qs[qi];
+  var prevScore = score;
   if (right) {
     streak++;
+    if (streak > bestStreakRun) bestStreakRun = streak;
     var gained = 100 + Math.round(timeLeft) * 2 + (streak >= 3 ? 25 : 0);
     score += gained;
     if (streak >= 4) award("streak");
+    countScore(prevScore, score);
+    floater(btn, "+" + gained);
+    settleDot(true);
   } else {
     streak = 0;
     lives--;
     levelMisses++;
+    settleDot(false);
+    var gp = document.querySelector("#screenGame .panel");
+    gp.classList.remove("shake"); void gp.offsetWidth; gp.classList.add("shake");
   }
-  $("hudScore").textContent = score + " pts";
+  if (!right) $("hudScore").textContent = score + " pts";
   $("hudLives").innerHTML = livesHtml();
   $("hudStreak").textContent = "";
+  $("hudStreak").classList.toggle("hot", streak >= 3);
   Array.prototype.forEach.call($("qOpts").children, function (b) {
     b.disabled = true;
     if (b.textContent === item.opts[item.a]) b.classList.add("correct");
@@ -324,11 +432,23 @@ function answer(btn, right, timedOut) {
 function endRun(won) {
   show("screenEnd");
   var best = store.get("oddBest", 0);
+  var isNewBest = score > best && best > 0;
   if (score > best) { store.set("oddBest", score); best = score; }
+  store.set("oddRuns", store.get("oddRuns", 0) + 1);
+  if (bestStreakRun > store.get("oddBestStreak", 0)) store.set("oddBestStreak", bestStreakRun);
+  $("newBest").hidden = !isNewBest;
   if (won) award("grand");
   renderShelf();
   $("endTag").textContent = won ? "Run complete" : "Out of lives";
-  $("finalScore").textContent = score;
+  (function () {
+    var el = $("finalScore"), t0 = Date.now();
+    if (REDUCED) { el.textContent = score; return; }
+    var iv = setInterval(function () {
+      var k = Math.min(1, (Date.now() - t0) / 900);
+      el.textContent = Math.round(score * k);
+      if (k >= 1) clearInterval(iv);
+    }, 30);
+  })();
   var rank;
   if (score >= 1800) rank = "Certified Oddservable. The atom salutes you.";
   else if (score >= 1200) rank = "Curiosity Machine. Seriously sharp.";
@@ -356,6 +476,7 @@ $("btnNext").addEventListener("click", function () {
 $("btnContinue").addEventListener("click", function () { show("screenGame"); renderQ(); });
 function startRun() {
   level = 0; qi = 0; score = 0; lives = 3; streak = 0; levelMisses = 0; runBadges = {};
+  bestStreakRun = 0; buildDots();
   show("screenGame");
   renderQ();
 }
