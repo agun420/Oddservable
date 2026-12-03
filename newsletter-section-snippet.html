@@ -1,0 +1,36 @@
+<!-- Newsletter section for oddservable.com homepage — paste-ready once the Kit form
+     action/ID is known. Replace FORM_ACTION with the Kit form post URL
+     (https://app.kit.com/forms/<FORM_ID>/subscriptions) and FORM_ID_UID if the
+     JS embed is used instead. Place after the archive section, before .features. -->
+<section class="newsletter" aria-label="Newsletter signup">
+  <p class="nl-kicker">The Daily Why — by email</p>
+  <h2>One why a day, in your inbox</h2>
+  <p class="nl-sub">The same question we answer on the channel, in a 60-second read. Free, no spam, unsubscribe anytime.</p>
+  <form class="nl-form" action="FORM_ACTION" method="post">
+    <label class="nl-label" for="nlEmail">Email address</label>
+    <div class="nl-row">
+      <input id="nlEmail" type="email" name="email_address" required placeholder="you@example.com" autocomplete="email">
+      <button type="submit">Get the why</button>
+    </div>
+  </form>
+</section>
+<style>
+  .newsletter { margin-top: 40px; text-align: left; background: rgba(22,21,18,.72);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(247,240,223,.14); border-radius: 18px; padding: 24px;
+    box-shadow: 0 1px 0 rgba(247,240,223,.07) inset, 0 22px 44px rgba(0,0,0,.45); }
+  .nl-kicker { font-family: "Courier New", monospace; letter-spacing: .3em; text-transform: uppercase;
+    font-size: 11px; color: #f0bd51; margin: 0 0 8px; }
+  .newsletter h2 { font-family: Georgia, serif; margin: 0 0 6px; }
+  .nl-sub { color: #ddd6c4; margin: 0 0 16px; max-width: 52ch; }
+  .nl-label { position: absolute; left: -9999px; }
+  .nl-row { display: flex; gap: 10px; }
+  .nl-row input { flex: 1; min-height: 52px; border-radius: 12px; border: 1px solid rgba(247,240,223,.22);
+    background: rgba(16,15,13,.85); color: #f7f0df; font-size: 16px; padding: 0 16px; }
+  .nl-row input:focus { outline: 2px solid #ffce58; outline-offset: 2px; }
+  .nl-row button { min-height: 52px; padding: 0 22px; border: none; border-radius: 12px; cursor: pointer;
+    background: linear-gradient(180deg, #ffd970, #f1c45f); color: #171410; font-weight: 700; font-size: 15px;
+    box-shadow: 0 4px 0 #8a6a14; }
+  .nl-row button:active { transform: translateY(2px); box-shadow: 0 2px 0 #8a6a14; }
+  @media (max-width: 560px) { .nl-row { flex-direction: column; } .nl-row button { width: 100%; } }
+</style>
