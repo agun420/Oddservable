@@ -26,10 +26,6 @@
 .pub-byline a { color:#f1c45f; text-decoration:none; border-bottom:1px solid rgba(241,196,95,.5); }
 .pub-byline a:hover { color:#ffce58; }
 .pub-dot { color:#f1c45f; }
-.dateline {
-  width:100%; text-align:center; padding:12px 0 2px;
-  font:600 11px/1.5 system-ui, sans-serif; letter-spacing:.26em; text-transform:uppercase; color:#ddd6c4;
-}
 .pub-byline-home {
   border-top:1px solid rgba(247,240,223,.28); padding-top:12px; margin:26px 0 0;
   font:600 11px/1.6 system-ui, sans-serif; letter-spacing:.22em; text-transform:uppercase; color:#ddd6c4;
