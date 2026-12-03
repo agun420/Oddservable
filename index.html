@@ -38,7 +38,7 @@
   a { color:var(--gold); }
 
   /* ---------- HERO / 3D STAGE ---------- */
-  .hero { position:relative; min-height:100svh; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:48px 20px 64px; overflow:hidden; }
+  .hero { position:relative; min-height:100svh; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:112px 20px 64px; overflow:hidden; }
   #stage { position:absolute; inset:0; cursor:grab; touch-action:none; }
   #stage:active { cursor:grabbing; }
   #stage canvas { display:block; }
@@ -93,9 +93,29 @@
   .play-band h2 { font-weight:normal; letter-spacing:.3em; font-size:15px; text-transform:uppercase; color:var(--gold); }
   .play-band p { color:var(--muted); font-style:italic; margin-top:12px; font-size:17px; }
   .play-band .why-btn { display:inline-block; text-decoration:none; margin-top:22px; }
+
+  .topnav { position:fixed; top:0; left:0; right:0; z-index:60; display:flex; align-items:center; justify-content:space-between; gap:14px; padding:12px 20px; background:rgba(0,0,0,.8); border-bottom:1px solid var(--gold-dim); }
+  .topnav .brand-mini { color:var(--gold); font-weight:bold; letter-spacing:.22em; font-size:14px; text-decoration:none; text-transform:uppercase; white-space:nowrap; }
+  .topnav .links { display:flex; gap:16px; flex-wrap:wrap; justify-content:flex-end; }
+  .topnav .links a { color:var(--ink); text-decoration:none; font-size:12.5px; letter-spacing:.14em; text-transform:uppercase; padding:5px 2px; }
+  .topnav .links a:hover { color:var(--gold); }
+  .topnav .links a.support { color:#000; background:#FFDD00; border-radius:999px; padding:5px 13px; font-weight:bold; }
+  .topnav .links a.support:hover { color:#000; }
 </style>
 </head>
 <body>
+
+<nav class="topnav">
+  <a class="brand-mini" href="https://oddservable.com/">? Oddservable</a>
+  <div class="links">
+    <a href="https://oddservable.com/">Home</a>
+    <a href="https://oddservable.com/episodes/">Episodes</a>
+    <a href="https://oddservable.com/play/">Play</a>
+    <a href="https://oddservable-science.printify.me/">Merch</a>
+    <a class="support" href="https://oddservable.com/support/">Support</a>
+  </div>
+</nav>
+
 
 <header class="hero" id="hero">
   <div id="stage" aria-hidden="true"></div>
@@ -176,14 +196,28 @@ EPISODES.forEach(function (ep) {
   grid.appendChild(a);
 });
 var lastWhy = 3;
+var WHY_COLORS = ['#E0B84F', '#4da3ff', '#ff5a5a', '#b78cff', '#3ddc97', '#ff9f43'];
+var whyColorIdx = 0;
 window.__spinAtom = function () {};
+window.__setAtomColor = function () {};
 document.getElementById('whyBtn').addEventListener('click', function () {
   var i;
   do { i = Math.floor(Math.random() * EPISODES.length); } while (i === lastWhy);
   lastWhy = i;
   document.getElementById('whyQ').textContent = EPISODES[i][0];
   document.getElementById('whyRead').href = 'https://oddservable.com/episodes/' + EPISODES[i][1] + '/';
+  whyColorIdx = (whyColorIdx + 1) % WHY_COLORS.length;
+  var c = WHY_COLORS[whyColorIdx];
+  var btn = document.getElementById('whyBtn');
+  btn.style.transition = 'background .35s ease, box-shadow .35s ease';
+  btn.style.background = c;
+  btn.style.boxShadow = '0 0 32px ' + c;
+  document.querySelector('.why-box').style.borderColor = c;
+  var read = document.getElementById('whyRead');
+  read.style.color = c;
+  read.style.borderBottomColor = c;
   window.__spinAtom();
+  window.__setAtomColor(c);
 });
 </script>
 
@@ -268,7 +302,7 @@ document.getElementById('whyBtn').addEventListener('click', function () {
       electrons.push({ mesh: e, phase: (j / count) * Math.PI * 2 });
     }
     atom.add(holder);
-    orbits.push({ electrons: electrons, speed: 0.55 + idx * 0.22 });
+    orbits.push({ electrons: electrons, speed: 0.55 + idx * 0.22, ring: ring });
   });
 
   /* Particle field */
@@ -337,6 +371,18 @@ document.getElementById('whyBtn').addEventListener('click', function () {
   stage.addEventListener('pointerup', endDrag);
   stage.addEventListener('pointercancel', endDrag);
   window.__spinAtom = function () { burst = reduced ? 0 : 14; };
+  window.__setAtomColor = function (hex) {
+    var col = new THREE.Color(hex);
+    nucleus.material.color.copy(col);
+    nucleus.material.emissive.copy(col).multiplyScalar(0.55);
+    glow.material.color.copy(col);
+    coreLight.color.copy(col);
+    particles.material.color.copy(col);
+    orbits.forEach(function (o) {
+      o.ring.material.color.copy(col);
+      o.electrons.forEach(function (e) { e.mesh.material.emissive.copy(col); });
+    });
+  };
 
   function resize() {
     var w = stage.clientWidth, h = stage.clientHeight;
