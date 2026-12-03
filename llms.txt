@@ -26,6 +26,10 @@ Oddservable Science explains the mechanisms behind ordinary phenomena: why the s
 - [Why is the ocean salty?](https://www.youtube.com/shorts/hmB81QSIF6U)
 - [Why does salt melt ice?](https://www.youtube.com/shorts/lIbbmTUaBKE)
 
+## Episode pages
+
+- [Why does metal feel colder than wood?](https://oddservable.com/episodes/why-does-metal-feel-colder-than-wood/): Short answer with sources. Metal and wood in the same room are the same temperature; metal feels colder because it conducts heat away from your hand faster.
+
 ## Store
 
 - [Oddservable Science merch store](https://oddservable-science.printify.me/): Official merchandise (T-shirts and hoodies).
