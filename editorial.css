@@ -15,7 +15,6 @@ header,.topbar{border-bottom:1px solid var(--rule);padding-block:18px}
 .shelf .card{display:flex;flex-direction:column;align-items:flex-start;padding:22px}
 .shelf .buy{margin-top:auto;min-height:44px;display:inline-flex;align-items:center;background:transparent;color:var(--brass);border:0;border-bottom:1px solid var(--rule);border-radius:0;padding:8px 0}
 .shelf .disclosure{margin:12px 0 20px;color:var(--paper);font-size:.8rem;opacity:.75;max-width:62ch}
-.bg-toggle{position:static!important;display:block;margin:18px auto}
 .navlinks a,header nav a{display:inline-flex;align-items:center;min-height:44px}
 @media(max-width:720px){header,.topbar{align-items:flex-start;flex-direction:column;gap:4px}.navlinks,header nav{display:flex;gap:14px;flex-wrap:wrap}.actions{display:grid;grid-template-columns:1fr auto}.actions>*{justify-content:center}.shelf-heading{margin-top:30px}}
 @media(prefers-reduced-motion:reduce){.fx-flip,.fx-swap{animation:none!important}}
