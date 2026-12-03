@@ -219,4 +219,47 @@ document.querySelector('#shuffle').addEventListener('click',()=>{current=(curren
   }
 })();
 </script>
+
+<style>
+  .inf-row { opacity:0; transform:translateY(14px); transition:opacity .5s ease, transform .5s ease; }
+  .inf-row.in { opacity:1; transform:none; }
+  .inf-row.wait { display:none !important; }
+  .inf-note { text-align:center; color:#c6c0b2; font-size:13.5px; font-style:italic; margin-top:16px; }
+  @media (prefers-reduced-motion: reduce) { .inf-row { transition:none; } }
+</style>
+
+<script>
+(function () {
+  if (!("IntersectionObserver" in window)) return;
+  var details = document.querySelector("details.more");
+  var rowsWrap = document.querySelector("#archive .rows");
+  if (!details || !rowsWrap) return;
+  Array.prototype.slice.call(details.querySelectorAll(".row")).forEach(function (r) { rowsWrap.appendChild(r); });
+  details.remove();
+  var items = Array.prototype.slice.call(document.querySelectorAll("#archive .rows .row"));
+  if (items.length <= 6) return;
+  var BATCH = 6, shown = BATCH;
+  items.forEach(function (el, i) { if (i >= BATCH) el.classList.add("inf-row", "wait"); });
+  var note = document.createElement("p");
+  note.className = "inf-note";
+  note.textContent = "Scroll for more questions \u2193";
+  items[items.length - 1].after(note);
+  var endNote = document.createElement("p");
+  endNote.className = "inf-note";
+  endNote.hidden = true;
+  endNote.textContent = "That\u2019s every question so far \u2014 a new one lands every day.";
+  note.after(endNote);
+  function reveal() {
+    var next = items.slice(shown, shown + BATCH);
+    next.forEach(function (el) {
+      el.classList.remove("wait");
+      requestAnimationFrame(function () { requestAnimationFrame(function () { el.classList.add("in"); }); });
+    });
+    shown += next.length;
+    if (shown >= items.length) { note.hidden = true; endNote.hidden = false; io.disconnect(); }
+  }
+  var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) reveal(); }, { rootMargin: "420px 0px" });
+  io.observe(note);
+})();
+</script>
 </html>
