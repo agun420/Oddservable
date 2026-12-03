@@ -64,22 +64,22 @@
 </head>
 <body>
 <style>
-  .soc-ribbon { position:sticky; top:0; z-index:80; display:flex; align-items:center; justify-content:center; gap:14px; flex-wrap:wrap; padding:7px 12px; background:rgba(11,10,8,.94); border-bottom:1px solid rgba(241,196,95,.4); backdrop-filter:blur(6px); font-family:ui-monospace,Menlo,monospace; }
+  .soc-ribbon { display:flex; align-items:center; justify-content:center; gap:16px; flex-wrap:wrap; padding:10px 14px 9px; background:rgba(16,15,13,.92); border-bottom:1px solid rgba(247,240,223,.09); font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
   .soc-ribbon .soc-group { display:inline-flex; align-items:center; gap:8px; }
-  .soc-ribbon .soc-label { font-size:10.5px; letter-spacing:.22em; text-transform:uppercase; color:#c6c0b2; }
-  .soc-ribbon a { display:inline-flex; align-items:center; gap:6px; color:#f1c45f; text-decoration:none; font-size:12.5px; letter-spacing:.04em; padding:3px 4px; border-radius:6px; transition:transform .15s ease, color .15s ease; }
-  .soc-ribbon a:hover { color:#ffce58; transform:translateY(-1px); }
+  .soc-ribbon .soc-label { font-size:10px; letter-spacing:.3em; text-transform:uppercase; color:#f0bd51; }
+  .soc-ribbon a { display:inline-flex; align-items:center; gap:6px; color:#f7f0df; text-decoration:none; font-size:12px; letter-spacing:.05em; padding:2px 3px; border-radius:5px; transition:color .15s ease; }
+  .soc-ribbon a:hover { color:#f1c45f; }
   .soc-ribbon a:focus-visible { outline:2px solid #ffce58; outline-offset:2px; }
-  .soc-ribbon svg { width:17px; height:17px; fill:currentColor; flex:none; }
-  .soc-ribbon .soc-sep { width:1px; height:16px; background:rgba(241,196,95,.35); }
-  @media (max-width:560px) { .soc-ribbon { gap:9px; } .soc-ribbon .soc-name { display:none; } .soc-ribbon .soc-label { font-size:9.5px; } }
+  .soc-ribbon svg { width:15px; height:15px; fill:#f1c45f; flex:none; }
+  .soc-ribbon .soc-sep { width:1px; height:14px; background:rgba(247,240,223,.14); }
+  @media (max-width:560px) { .soc-ribbon { gap:10px; } .soc-ribbon .soc-name { display:none; } }
 </style>
 <div class="soc-ribbon" role="navigation" aria-label="Watch, listen and follow Oddservable Science">
-  <span class="soc-group"><span class="soc-label">Watch</span><a href="https://www.youtube.com/@oddservable" target="_blank" rel="noopener" aria-label="Watch Oddservable Science on YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12s0-3.3-.42-4.8a2.5 2.5 0 0 0-1.76-1.77C18.25 5 12 5 12 5s-6.25 0-7.82.43A2.5 2.5 0 0 0 2.42 7.2C2 8.7 2 12 2 12s0 3.3.42 4.8a2.5 2.5 0 0 0 1.76 1.77C5.75 19 12 19 12 19s6.25 0 7.82-.43a2.5 2.5 0 0 0 1.76-1.77C22 15.3 22 12 22 12Z"/><path fill="#0d0c0a" d="m10 15.5 5-3.5-5-3.5z"/></svg><span class="soc-name">YouTube</span></a></span>
+  <span class="soc-group"><span class="soc-label">Watch</span><a href="https://www.youtube.com/@oddservable" target="_blank" rel="noopener" aria-label="Watch Oddservable Science on YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12s0-3.3-.42-4.8a2.5 2.5 0 0 0-1.76-1.77C18.25 5 12 5 12 5s-6.25 0-7.82.43A2.5 2.5 0 0 0 2.42 7.2C2 8.7 2 12 2 12s0 3.3.42 4.8a2.5 2.5 0 0 0 1.76 1.77C5.75 19 12 19 12 19s6.25 0 7.82-.43a2.5 2.5 0 0 0 1.76-1.77C22 15.3 22 12 22 12Z"/><path fill="#100f0d" d="m10 15.5 5-3.5-5-3.5z"/></svg><span class="soc-name">YouTube</span></a></span>
   <span class="soc-sep" aria-hidden="true"></span>
-  <span class="soc-group"><span class="soc-label">Listen</span><a href="https://open.spotify.com/search/Oddservable%20Science" target="_blank" rel="noopener" aria-label="Listen to Oddservable Science on Spotify"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 10.2c2.7-.8 5.5-.5 8 .9M8.2 13c2.2-.6 4.4-.3 6.4.8M8.4 15.7c1.7-.5 3.4-.2 4.9.7"/></svg><span class="soc-name">Spotify</span></a></span>
+  <span class="soc-group"><span class="soc-label">Listen</span><a href="https://open.spotify.com/search/Oddservable%20Science" target="_blank" rel="noopener" aria-label="Listen to Oddservable Science on Spotify"><svg viewBox="0 0 24 24" fill="none" stroke="#f1c45f" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 10.2c2.7-.8 5.5-.5 8 .9M8.2 13c2.2-.6 4.4-.3 6.4.8M8.4 15.7c1.7-.5 3.4-.2 4.9.7"/></svg><span class="soc-name">Spotify</span></a></span>
   <span class="soc-sep" aria-hidden="true"></span>
-  <span class="soc-group"><span class="soc-label">Follow</span><a href="https://www.instagram.com/oddservable" target="_blank" rel="noopener" aria-label="Follow Oddservable Science on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><circle cx="12" cy="12" r="3.8"/><circle cx="17.2" cy="6.8" r="1.15" fill="currentColor" stroke="none"/></svg></a><a href="https://www.facebook.com/bygonedaily" target="_blank" rel="noopener" aria-label="Follow Oddservable Science on Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21.5v-7h2.4l.4-3h-2.8V9.6c0-.9.3-1.5 1.6-1.5h1.3V5.4c-.3 0-1.1-.1-2.1-.1-2.1 0-3.6 1.3-3.6 3.7v2.5H8.2v3h2.5v7z"/></svg></a><a href="https://www.pinterest.com/oddservable" target="_blank" rel="noopener" aria-label="Follow Oddservable Science on Pinterest"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.7"/><text x="12" y="16.4" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="11.5" fill="currentColor">P</text></svg></a></span>
+  <span class="soc-group"><span class="soc-label">Follow</span><a href="https://www.instagram.com/oddservable" target="_blank" rel="noopener" aria-label="Follow Oddservable Science on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="#f1c45f" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><circle cx="12" cy="12" r="3.8"/><circle cx="17.2" cy="6.8" r="1.15" fill="#f1c45f" stroke="none"/></svg></a><a href="https://www.facebook.com/bygonedaily" target="_blank" rel="noopener" aria-label="Follow Oddservable Science on Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21.5v-7h2.4l.4-3h-2.8V9.6c0-.9.3-1.5 1.6-1.5h1.3V5.4c-.3 0-1.1-.1-2.1-.1-2.1 0-3.6 1.3-3.6 3.7v2.5H8.2v3h2.5v7z"/></svg></a><a href="https://www.pinterest.com/oddservable" target="_blank" rel="noopener" aria-label="Follow Oddservable Science on Pinterest"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.2" fill="none" stroke="#f1c45f" stroke-width="1.7"/><text x="12" y="16.4" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="11.5" fill="#f1c45f">P</text></svg></a></span>
 </div>
 
 <main>
@@ -90,6 +90,15 @@
   <p class="answer">This isn&#x27;t an allergy. It&#x27;s a response to sudden bright light. Light hits your retina, your pupils constrict fast, and the optic nerve fires. That nerve runs close to the trigeminal nerve — the one that normally reports irritation in your nose. The leading theory says the light signal spills over, so your brain reads it as a tickle in your nose — and fires a sneeze, even though your nose is clear.</p>
 
   <p class="payoff">&ldquo;And here is the twist: Aristotle asked this exact question about 2,300 years ago. He blamed the sun&#x27;s heat. He was wrong — it&#x27;s the light, not the heat.&rdquo;</p>
+
+  
+<div class="yt-watch vert" data-yt="pamj2W8uMaU">
+  <button class="yt-facade" type="button" aria-label="Play the episode video on this page">
+    <img src="https://i.ytimg.com/vi/pamj2W8uMaU/hqdefault.jpg" alt="Episode video cover" loading="lazy">
+    <span class="yt-play" aria-hidden="true">&#9654;</span>
+    <span class="yt-label">Watch it here</span>
+  </button>
+</div>
 
   <p class="watch"><a href="https://www.youtube.com/shorts/pamj2W8uMaU">Watch the episode</a></p>
 
@@ -178,6 +187,43 @@
     });
   }
 })();
+</script>
+
+<style>
+  .yt-watch { margin:24px auto; }
+  .yt-watch.vert { max-width:330px; }
+  .yt-watch.wide { max-width:660px; }
+  .yt-facade { position:relative; display:block; width:100%; padding:0; border:1px solid rgba(241,196,95,.45); border-radius:14px; overflow:hidden; background:#000; cursor:pointer; }
+  .yt-watch.vert .yt-facade { aspect-ratio:9/16; }
+  .yt-watch.wide .yt-facade { aspect-ratio:16/9; }
+  .yt-facade img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; }
+  .yt-facade::after { content:""; position:absolute; inset:0; background:linear-gradient(180deg, transparent 55%, rgba(0,0,0,.72)); }
+  .yt-play { position:absolute; left:50%; top:50%; transform:translate(-50%,-58%); z-index:2; width:66px; height:66px; border-radius:50%; background:#f1c45f; color:#141210; display:flex; align-items:center; justify-content:center; font-size:25px; padding-left:5px; box-shadow:0 8px 28px rgba(0,0,0,.55); transition:transform .18s ease; }
+  .yt-facade:hover .yt-play { transform:translate(-50%,-58%) scale(1.08); }
+  .yt-label { position:absolute; left:0; right:0; bottom:12px; z-index:2; text-align:center; color:#f7f0df; font-family:ui-monospace,Menlo,monospace; font-size:12.5px; letter-spacing:.18em; text-transform:uppercase; }
+  .yt-frame { position:relative; width:100%; }
+  .yt-watch.vert .yt-frame { aspect-ratio:9/16; }
+  .yt-watch.wide .yt-frame { aspect-ratio:16/9; }
+  .yt-frame iframe { position:absolute; inset:0; width:100%; height:100%; border:0; border-radius:14px; }
+  .yt-facade:focus-visible { outline:2px solid #ffce58; outline-offset:3px; }
+</style>
+
+<script>
+document.querySelectorAll(".yt-watch").forEach(function (box) {
+  var btn = box.querySelector(".yt-facade");
+  if (!btn) return;
+  btn.addEventListener("click", function () {
+    var wrap = document.createElement("div");
+    wrap.className = "yt-frame";
+    var f = document.createElement("iframe");
+    f.src = "https://www.youtube-nocookie.com/embed/" + box.getAttribute("data-yt") + "?autoplay=1&rel=0";
+    f.title = "Oddservable Science episode video";
+    f.allow = "accelerometer; autoplay; encrypted-media; picture-in-picture";
+    f.allowFullscreen = true;
+    wrap.appendChild(f);
+    box.replaceChild(wrap, btn);
+  });
+});
 </script>
 </body>
 </html>
