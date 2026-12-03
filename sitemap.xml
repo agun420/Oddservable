@@ -2,9 +2,10 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://oddservable.com/</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://oddservable.com/episodes/</loc><lastmod>2026-12-03</lastmod></url>
-  <url><loc>https://oddservable.com/play/</loc><lastmod>2026-12-03</lastmod></url>
-  <url><loc>https://oddservable.com/shop/</loc><lastmod>2026-12-03</lastmod></url>
-  <url><loc>https://oddservable.com/support/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://oddservable.com/topics/heat-and-cold/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://oddservable.com/topics/light-and-sky/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://oddservable.com/topics/your-body/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://oddservable.com/topics/water-and-earth/</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://oddservable.com/episodes/why-are-sunsets-red/</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://oddservable.com/episodes/why-do-king-tides-flood-streets/</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://oddservable.com/episodes/why-do-onions-make-you-cry/</loc><lastmod>2026-12-03</lastmod></url>
@@ -20,4 +21,7 @@
   <url><loc>https://oddservable.com/episodes/why-is-the-ocean-salty/</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://oddservable.com/episodes/why-is-the-sky-blue/</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://oddservable.com/episodes/why-is-the-sky-blue-the-science-behind-red-sunsets/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://oddservable.com/play/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://oddservable.com/shop/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://oddservable.com/support/</loc><lastmod>2026-12-03</lastmod></url>
 </urlset>

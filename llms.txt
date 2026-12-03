@@ -65,3 +65,10 @@ Readable page for each published episode, with the short answer and its two veri
 
 - [oddservable.com home page](https://oddservable.com/): Landing page with links to the channel, store, and social profiles.
 Podcast (Spotify): https://open.spotify.com/show/5FVTe22dwBL7yeICFOkAto
+
+## Topic hubs
+
+- [Heat & cold](https://oddservable.com/topics/heat-and-cold/): Things that feel hot or cold — and what your senses get wrong about them.
+- [Light & sky](https://oddservable.com/topics/light-and-sky/): What light does on its way to your eyes — on Earth, in deep space, and on Mars.
+- [Your body](https://oddservable.com/topics/your-body/): Your body's odd little reflexes, explained one at a time.
+- [Water & earth](https://oddservable.com/topics/water-and-earth/): Oceans, tides and ice — the water quietly running the planet.
