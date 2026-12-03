@@ -1,0 +1,21 @@
+/* Oddservable editorial surfaces */
+:root{--paper:#f7f0df;--brass:#f1c45f;--rule:#484033;--surface:#171510}
+header,.topbar{border-bottom:1px solid var(--rule);padding-block:18px}
+.hero{padding-block:clamp(30px,6vw,88px)}
+#photo{border:1px solid var(--rule);border-radius:12px}
+.primary,.coffee-btn{background:var(--brass);color:#211b0c;border-radius:6px}
+#shuffle{border:1px solid var(--rule);border-radius:6px}
+.section,.shelf-heading{border-top:1px solid var(--rule);padding-top:28px}
+.features{margin-top:32px}
+.feature,.shelf .card{background:var(--surface);border:1px solid var(--rule);border-radius:10px}
+.feature{display:flex;flex-direction:column;align-items:flex-start}.feature a{margin-top:auto}
+.shelf h1,.shelf-heading,.archive-title{font:normal clamp(38px,5vw,72px)/1.06 Georgia,serif;letter-spacing:-.045em;text-transform:none}
+.shelf-heading{font-size:clamp(26px,3vw,38px);margin:42px 0 18px;color:var(--paper)}
+.shelf .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px}
+.shelf .card{display:flex;flex-direction:column;align-items:flex-start;padding:22px}
+.shelf .buy{margin-top:auto;min-height:44px;display:inline-flex;align-items:center;background:transparent;color:var(--brass);border:0;border-bottom:1px solid var(--rule);border-radius:0;padding:8px 0}
+.shelf .disclosure{margin:36px 0 12px;color:var(--paper);font-size:.9rem}
+.bg-toggle{position:static!important;display:block;margin:18px auto}
+.navlinks a,header nav a{display:inline-flex;align-items:center;min-height:44px}
+@media(max-width:720px){header,.topbar{align-items:flex-start;flex-direction:column;gap:4px}.navlinks,header nav{display:flex;gap:14px;flex-wrap:wrap}.actions{display:grid;grid-template-columns:1fr auto}.actions>*{justify-content:center}.shelf-heading{margin-top:30px}}
+@media(prefers-reduced-motion:reduce){.fx-flip,.fx-swap{animation:none!important}}
