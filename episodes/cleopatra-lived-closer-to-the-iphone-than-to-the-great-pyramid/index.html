@@ -167,6 +167,7 @@
       if (video.paused) { video.play(); video.dataset.userPaused = ''; }
       else { video.pause(); video.dataset.userPaused = '1'; }
       setLabel();
+      document.body.classList.toggle('bg-paused', video.paused);
     });
     setLabel();
   }
