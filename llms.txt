@@ -28,7 +28,24 @@ Oddservable Science explains the mechanisms behind ordinary phenomena: why the s
 
 ## Episode pages
 
-- [Why does metal feel colder than wood?](https://oddservable.com/episodes/why-does-metal-feel-colder-than-wood/): Short answer with sources. Metal and wood in the same room are the same temperature; metal feels colder because it conducts heat away from your hand faster.
+Readable page for each published episode, with the short answer and its two verified sources:
+
+- [All episode pages](https://oddservable.com/episodes/)
+- [Why do onions make you cry?](https://oddservable.com/episodes/why-do-onions-make-you-cry/)
+- [Why is the sky blue?](https://oddservable.com/episodes/why-is-the-sky-blue/)
+- [Why are sunsets red?](https://oddservable.com/episodes/why-are-sunsets-red/)
+- [Why does metal feel colder than wood?](https://oddservable.com/episodes/why-does-metal-feel-colder-than-wood/)
+- [Why do we get goosebumps?](https://oddservable.com/episodes/why-do-we-get-goosebumps/)
+- [Why does a chilli burn when it's not even hot?](https://oddservable.com/episodes/why-does-a-chilli-burn-when-its-not-even-hot/)
+- [Why does Thanksgiving make you sleepy?](https://oddservable.com/episodes/why-does-thanksgiving-make-you-sleepy/)
+- [Why does ice cream give you brain freeze?](https://oddservable.com/episodes/why-does-ice-cream-give-you-brain-freeze/)
+- [Why Is the Sky Blue? The Science Behind Red Sunsets](https://oddservable.com/episodes/why-is-the-sky-blue-the-science-behind-red-sunsets/)
+- [Why does sunshine make you sneeze?](https://oddservable.com/episodes/why-does-sunshine-make-you-sneeze/)
+- [Why do king tides flood streets?](https://oddservable.com/episodes/why-do-king-tides-flood-streets/)
+- [Why Does Voyager Take a Day to Answer?](https://oddservable.com/episodes/why-does-voyager-take-a-day-to-answer/)
+- [Why Does Winter Zap Every Doorknob?](https://oddservable.com/episodes/why-does-winter-zap-every-doorknob/)
+- [Why is the ocean salty?](https://oddservable.com/episodes/why-is-the-ocean-salty/)
+- [Why does salt melt ice?](https://oddservable.com/episodes/why-does-salt-melt-ice/)
 
 ## Store
 
