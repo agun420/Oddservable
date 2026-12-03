@@ -6,8 +6,9 @@
 ::selection { background:#f1c45f; color:#100f0d; }
 
 /* Quieter backdrop — print on dark paper, not a screen saver */
-.bg-video { opacity:.26 !important; }
-.bg-shade { background:linear-gradient(180deg, rgba(10,9,7,.92), rgba(10,9,7,.84) 45%, rgba(10,9,7,.94)) !important; }
+.bg-video { opacity:.42 !important; transition:opacity .5s ease; }
+body.bg-paused .bg-video { opacity:.08 !important; }
+.bg-shade { background:linear-gradient(180deg, rgba(10,9,7,.88), rgba(10,9,7,.74) 45%, rgba(10,9,7,.90)) !important; }
 
 /* ---------- Shared publisher furniture ---------- */
 .pub-kicker {
