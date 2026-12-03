@@ -64,3 +64,4 @@ Readable page for each published episode, with the short answer and its two veri
 ## Optional
 
 - [oddservable.com home page](https://oddservable.com/): Landing page with links to the channel, store, and social profiles.
+Podcast (Spotify): https://open.spotify.com/show/5FVTe22dwBL7yeICFOkAto
