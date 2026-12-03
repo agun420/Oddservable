@@ -101,6 +101,8 @@
   .topnav .links a:hover { color:var(--gold); }
   .topnav .links a.support { color:#000; background:#FFDD00; border-radius:999px; padding:5px 13px; font-weight:bold; }
   .topnav .links a.support:hover { color:#000; }
+
+  .why-box img.cover { display:block; width:100%; max-width:300px; height:auto; margin:0 auto 16px; border-radius:10px; border:1px solid var(--gold-dim); }
 </style>
 </head>
 <body>
@@ -128,10 +130,11 @@
     <p class="drag-hint">Drag the atom &middot; it is alive</p>
 
     <div class="why-box" aria-live="polite">
+      <img class="cover" id="whyCover" src="https://i.ytimg.com/vi/1UcRN5ke2Uo/hqdefault.jpg" alt="Why does metal feel colder than wood? — episode cover" width="480" height="360" loading="lazy">
       <p class="why-q" id="whyQ">Why does metal feel colder than wood?</p>
       <a class="why-read" id="whyRead" href="https://oddservable.com/episodes/why-does-metal-feel-colder-than-wood/">Read the answer</a>
     </div>
-    <button class="why-btn" id="whyBtn" type="button">Give me a why</button>
+    <button class="why-btn" id="whyBtn" type="button">What's today's why?</button>
 
     <nav class="cta-row">
       <a class="cta primary" href="https://www.youtube.com/@oddservable">Watch on YouTube</a>
@@ -178,21 +181,21 @@
 <script>
 /* ---------- Episode data + "Give me a why" ---------- */
 var EPISODES = [
-  ["Why do onions make you cry?", "why-do-onions-make-you-cry"],
-  ["Why is the sky blue?", "why-is-the-sky-blue"],
-  ["Why are sunsets red?", "why-are-sunsets-red"],
-  ["Why does metal feel colder than wood?", "why-does-metal-feel-colder-than-wood"],
-  ["Why do we get goosebumps?", "why-do-we-get-goosebumps"],
-  ["Why does sunshine make you sneeze?", "why-does-sunshine-make-you-sneeze"],
-  ["Why does ice cream give you brain freeze?", "why-does-ice-cream-give-you-brain-freeze"],
-  ["Why is the sky blue? The science behind red sunsets", "why-is-the-sky-blue-the-science-behind-red-sunsets"],
-  ["Why does salt melt ice?", "why-does-salt-melt-ice"],
-  ["Why does Thanksgiving make you sleepy?", "why-does-thanksgiving-make-you-sleepy"],
-  ["Why Does Voyager Take a Day to Answer?", "why-does-voyager-take-a-day-to-answer"],
-  ["Why Does Winter Zap Every Doorknob?", "why-does-winter-zap-every-doorknob"],
-  ["Why is the ocean salty?", "why-is-the-ocean-salty"],
-  ["Why do king tides flood streets?", "why-do-king-tides-flood-streets"],
-  ["Why does a chilli burn when it's not even hot?", "why-does-a-chilli-burn-when-its-not-even-hot"]
+  ["Why do onions make you cry?", "why-do-onions-make-you-cry", "1p_SlA5LsUE"],
+  ["Why is the sky blue?", "why-is-the-sky-blue", "2WJRvGKCZOI"],
+  ["Why are sunsets red?", "why-are-sunsets-red", "Zt7YehYpeA4"],
+  ["Why does metal feel colder than wood?", "why-does-metal-feel-colder-than-wood", "1UcRN5ke2Uo"],
+  ["Why do we get goosebumps?", "why-do-we-get-goosebumps", "5k675liif6Y"],
+  ["Why does sunshine make you sneeze?", "why-does-sunshine-make-you-sneeze", "pamj2W8uMaU"],
+  ["Why does ice cream give you brain freeze?", "why-does-ice-cream-give-you-brain-freeze", "yhg-6XxaHvE"],
+  ["Why is the sky blue? The science behind red sunsets", "why-is-the-sky-blue-the-science-behind-red-sunsets", "5oRE6k2ZNHg"],
+  ["Why does salt melt ice?", "why-does-salt-melt-ice", "lIbbmTUaBKE"],
+  ["Why does Thanksgiving make you sleepy?", "why-does-thanksgiving-make-you-sleepy", "Lh1v-J1bF0E"],
+  ["Why Does Voyager Take a Day to Answer?", "why-does-voyager-take-a-day-to-answer", "-VqW0QeoKhE"],
+  ["Why Does Winter Zap Every Doorknob?", "why-does-winter-zap-every-doorknob", "3FfufnWgrQc"],
+  ["Why is the ocean salty?", "why-is-the-ocean-salty", "hmB81QSIF6U"],
+  ["Why do king tides flood streets?", "why-do-king-tides-flood-streets", "BbfLXZtP9JA"],
+  ["Why does a chilli burn when it's not even hot?", "why-does-a-chilli-burn-when-its-not-even-hot", "DwXLOsIeFwU"]
 ];
 var grid = document.getElementById('epGrid');
 EPISODES.forEach(function (ep) {
@@ -213,6 +216,9 @@ document.getElementById('whyBtn').addEventListener('click', function () {
   do { i = Math.floor(Math.random() * EPISODES.length); } while (i === lastWhy);
   lastWhy = i;
   document.getElementById('whyQ').textContent = EPISODES[i][0];
+  var cover = document.getElementById('whyCover');
+  cover.src = 'https://i.ytimg.com/vi/' + EPISODES[i][2] + '/hqdefault.jpg';
+  cover.alt = EPISODES[i][0] + ' — episode cover';
   document.getElementById('whyRead').href = 'https://oddservable.com/episodes/' + EPISODES[i][1] + '/';
   whyColorIdx = (whyColorIdx + 1) % WHY_COLORS.length;
   var c = WHY_COLORS[whyColorIdx];
