@@ -67,8 +67,15 @@
         <option value="https://oddservable.com/episodes/why-does-a-chilli-burn-when-its-not-even-hot/">Why does a chilli burn when it&#x27;s not even hot?</option>
         <option value="https://oddservable.com/episodes/why-does-food-taste-bland-in-space/">Why do onions make you cry?</option>
       </select>
+      <div class="topic-chips" aria-label="Browse by topic">
+        <a href="https://oddservable.com/topics/heat-and-cold/">Heat &amp; cold</a>
+        <a href="https://oddservable.com/topics/light-and-sky/">Light &amp; sky</a>
+        <a href="https://oddservable.com/topics/your-body/">Your body</a>
+        <a href="https://oddservable.com/topics/water-and-earth/">Water &amp; earth</a>
+        <a href="https://oddservable.com/topics/deep-time/">Deep time</a>
+      </div>
     </div>
-  </section><section class="features"><div class="feature"><h2>The Mind Teaser</h2><p>Fifteen questions. Three lives. How far can you get?</p><a class="game-btn" href="https://oddservable.com/play/"><span class="gb-q" aria-hidden="true">?</span> Play the game</a></div><div class="feature"><h2>The Science Shelf</h2><p>Kits, scopes, books and courses we would happily give a friend.</p><a href="https://oddservable.com/shop/">Browse the shelf →</a></div></section></main><footer><nav aria-label="Channel and store"><a href="https://www.youtube.com/@oddservable">YouTube</a><a href="https://www.facebook.com/bygonedaily">Facebook</a><a href="https://www.instagram.com/oddservable">Instagram</a><a href="https://www.pinterest.com/oddservable">Pinterest</a><a href="https://oddservable-science.printify.me/">Merch</a><a href="https://oddservable.com/support/">Support</a></nav></footer>
+  </section><section class="features"><div class="feature"><h2>The Mind Teaser</h2><p>Sixteen questions. Three lives. How far can you get?</p><a class="game-btn" href="https://oddservable.com/play/"><span class="gb-q" aria-hidden="true">?</span> Play the game</a></div><div class="feature"><h2>The Science Shelf</h2><p>Kits, scopes, books and courses we would happily give a friend.</p><a class="shop-btn" href="https://oddservable.com/shop/">Browse the shelf <span aria-hidden="true">→</span></a></div></section></main><footer><nav aria-label="Channel and store"><a href="https://www.youtube.com/@oddservable">YouTube</a><a href="https://www.facebook.com/bygonedaily">Facebook</a><a href="https://www.instagram.com/oddservable">Instagram</a><a href="https://www.pinterest.com/oddservable">Pinterest</a><a href="https://oddservable-science.printify.me/">Merch</a><a href="https://oddservable.com/support/">Support</a></nav></footer>
 <style>
   .fx-flip { animation: fxFlip .45s ease; }
   @keyframes fxFlip { from { opacity:0; transform: rotateX(65deg) translateY(8px); } to { opacity:1; transform: rotateX(0) translateY(0); } }
@@ -380,4 +387,42 @@ document.querySelector('#shuffle').addEventListener('click',()=>{current=(curren
     });
   })();
 </script>
+
+<style>
+  /* cards + archive panel: distinct identities, real depth (Dec 3) */
+  .features { perspective: 1100px; }
+  .feature { position: relative; border-radius: 18px; overflow: hidden;
+    box-shadow: 0 1px 0 rgba(247,240,223,.08) inset, 0 18px 36px rgba(0,0,0,.45), 0 4px 10px rgba(0,0,0,.35);
+    transform-style: preserve-3d; transition: transform .35s cubic-bezier(.2,.9,.25,1.2), box-shadow .35s ease; }
+  .features .feature:first-child {
+    background: radial-gradient(120% 90% at 85% -10%, rgba(241,196,95,.22), rgba(241,196,95,0) 55%), #181713; }
+  .features .feature:first-child::after { content: "?"; position: absolute; right: 2px; top: -34px;
+    font-family: Georgia, serif; font-size: 170px; font-weight: 700; color: rgba(241,196,95,.08);
+    transform: rotate(10deg); pointer-events: none; }
+  .features .feature:last-child {
+    background: linear-gradient(180deg, rgba(247,240,223,.05), rgba(247,240,223,0) 40%), #171512;
+    box-shadow: 0 1px 0 rgba(247,240,223,.08) inset, 0 10px 0 -2px #100f0d, 0 10px 0 -1px rgba(247,240,223,.10), 0 20px 0 -4px #0c0b09, 0 20px 0 -3px rgba(247,240,223,.06), 0 30px 44px rgba(0,0,0,.5); }
+  .features .feature:last-child::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px;
+    background: linear-gradient(90deg, #8a6a14, #f1c45f, #8a6a14); }
+  .shop-btn { display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; padding: 12px 20px;
+    border: 1.5px solid #f1c45f; border-radius: 999px; color: #f1c45f; text-decoration: none;
+    font-family: ui-monospace, Menlo, monospace; font-size: 12.5px; letter-spacing: .14em; text-transform: uppercase; font-weight: 700;
+    transition: background .2s ease, color .2s ease, transform .2s ease; }
+  .shop-btn:hover { background: #f1c45f; color: #171410; }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .features .feature:first-child:hover { transform: rotate(-1.2deg) translateY(-6px); box-shadow: 0 1px 0 rgba(247,240,223,.1) inset, 0 30px 50px rgba(0,0,0,.55), 0 8px 16px rgba(0,0,0,.4); }
+    .features .feature:last-child:hover { transform: translateY(-6px); }
+    .shop-btn:hover { transform: translateY(-1px); }
+  }
+  /* archive panel: glassy and current */
+  .ep-pick { background: rgba(22,21,18,.72); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(247,240,223,.14); border-radius: 18px; padding: 20px;
+    box-shadow: 0 1px 0 rgba(247,240,223,.07) inset, 0 22px 44px rgba(0,0,0,.45); }
+  #epPicker { background-color: rgba(16,15,13,.85); border-radius: 14px; min-height: 54px; font-size: 16.5px; }
+  .topic-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .topic-chips a { padding: 8px 14px; border-radius: 999px; border: 1px solid rgba(241,196,95,.4);
+    color: #f7f0df; font-size: 13.5px; text-decoration: none; background: rgba(241,196,95,.06);
+    transition: background .2s ease, border-color .2s ease; }
+  .topic-chips a:hover { background: rgba(241,196,95,.18); border-color: #f1c45f; }
+</style>
 </html>
