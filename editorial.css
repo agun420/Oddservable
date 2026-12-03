@@ -72,14 +72,11 @@ header { border-bottom:3px double rgba(247,240,223,.4) !important; }
 .topic-chips a { border:1px solid rgba(247,240,223,.3) !important; border-radius:0 !important; background:transparent !important; font:600 11px system-ui, sans-serif !important; letter-spacing:.2em; text-transform:uppercase; padding:9px 13px !important; margin:0 -1px 0 0; }
 .topic-chips a:hover { background:rgba(241,196,95,.12) !important; color:#ffce58; }
 
-/* Feature departments — flat, ruled, no arcade tilt on the front page */
-.features { perspective:none !important; }
-.feature { background:transparent !important; border:none !important; border-top:3px double rgba(247,240,223,.45) !important; box-shadow:none !important; transform:none !important; padding:22px 4px 8px !important; position:relative; }
-.feature::before, .feature::after { display:none !important; }
+/* Feature departments — ruled editorial panels; the 3D tilt, ghost marks
+   and the arcade game button from the page's own styles stay live. */
+.feature { background:transparent !important; border:none !important; border-top:3px double rgba(247,240,223,.45) !important; padding:22px 4px 8px !important; }
 .feature h2 { font-size:clamp(26px,3vw,34px) !important; }
 .feature p { font:16.5px/1.65 Georgia, serif; }
-.game-btn { transform:none !important; box-shadow:none !important; border-radius:2px !important; border:1px solid #8a6a14 !important; letter-spacing:.05em; }
-.game-btn:hover { transform:none !important; box-shadow:0 0 0 1px rgba(241,196,95,.35), 0 6px 18px rgba(0,0,0,.35) !important; }
 .shop-btn { border-radius:0 !important; clip-path:none !important; }
 .newsletter { background:transparent !important; backdrop-filter:none !important; border:none !important; border-top:3px double rgba(247,240,223,.45) !important; border-radius:0 !important; box-shadow:none !important; text-align:center; }
 .newsletter .primary { border-radius:2px !important; }
