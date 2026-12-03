@@ -9,6 +9,8 @@ Oddservable Science explains the mechanisms behind ordinary phenomena: why the s
 - [YouTube channel @oddservable](https://www.youtube.com/@oddservable): Primary home of the channel. Daily Shorts and weekly long-form videos.
 - [Why Is the Sky Blue? The Science Behind Red Sunsets (long-form)](https://www.youtube.com/watch?v=5oRE6k2ZNHg): The channel's first long-form explainer.
 
+- [The Mind Teaser — gamified science quiz](https://oddservable.com/play/): Fifteen questions, three levels, three lives; every answer links to its episode page.
+
 ## Published Shorts
 
 - [Why do onions make you cry?](https://www.youtube.com/shorts/1p_SlA5LsUE)
