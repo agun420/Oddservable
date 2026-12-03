@@ -150,4 +150,73 @@ document.querySelector('#shuffle').addEventListener('click',()=>{current=(curren
   }
 })();
 </script>
+
+<style>
+  html { background:#0a0907; }
+  .bg-video { position:fixed; inset:0; width:100%; height:100%; object-fit:cover; z-index:-2; opacity:.45; pointer-events:none; }
+  .bg-shade { position:fixed; inset:0; z-index:-1; pointer-events:none; background:linear-gradient(180deg, rgba(10,9,7,.84), rgba(10,9,7,.64) 42%, rgba(10,9,7,.86)); }
+  body { background:transparent !important; }
+  .bg-toggle { position:fixed; right:14px; bottom:14px; z-index:70; font-family:ui-monospace,Menlo,monospace; font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:#f1c45f; background:rgba(10,9,7,.72); border:1px solid rgba(241,196,95,.55); border-radius:999px; padding:8px 15px; cursor:pointer; }
+  .bg-toggle:hover { border-color:#f1c45f; }
+  :focus-visible { outline:3px solid #ffce58 !important; outline-offset:3px; }
+  .rv { opacity:0; transform:translateY(14px); transition:opacity .6s ease, transform .6s ease; }
+  .rv.rv-in { opacity:1; transform:none; }
+  .fx-dot { position:fixed; z-index:98; pointer-events:none; width:5px; height:5px; border-radius:50%; background:#f1c45f; }
+  @media (prefers-reduced-motion: reduce) { .rv { opacity:1; transform:none; transition:none; } }
+</style>
+
+<video class="bg-video" autoplay muted loop playsinline preload="auto" poster="https://images-assets.nasa.gov/video/Earth%20Views%20from%20the%20International%20Space%20Station/Earth%20Views%20from%20the%20International%20Space%20Station~medium.jpg" aria-hidden="true">
+  <source src="https://images-assets.nasa.gov/video/Earth%20Views%20from%20the%20International%20Space%20Station/Earth%20Views%20from%20the%20International%20Space%20Station~mobile.mp4" type="video/mp4">
+</video>
+<div class="bg-shade" aria-hidden="true"></div>
+<button class="bg-toggle" type="button">Pause space</button>
+
+<script>
+(function () {
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var video = document.querySelector('.bg-video');
+  var btn = document.querySelector('.bg-toggle');
+  function setLabel() { if (btn && video) btn.textContent = video.paused ? 'Play space' : 'Pause space'; }
+  if (video) {
+    if (reduced) { video.removeAttribute('autoplay'); video.pause(); }
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) { video.pause(); }
+      else if (!reduced && !video.dataset.userPaused) { video.play(); }
+      setLabel();
+    });
+  }
+  if (btn && video) {
+    btn.addEventListener('click', function () {
+      if (video.paused) { video.play(); video.dataset.userPaused = ''; }
+      else { video.pause(); video.dataset.userPaused = '1'; }
+      setLabel();
+    });
+    setLabel();
+  }
+  if (!reduced && 'IntersectionObserver' in window) {
+    var els = document.querySelectorAll('.card, .way, .feature, .panel');
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('rv-in'); io.unobserve(e.target); } });
+    }, { threshold: 0.08 });
+    els.forEach(function (el) { el.classList.add('rv'); io.observe(el); });
+  }
+  if (!reduced && window.matchMedia('(hover: hover)').matches) {
+    var last = 0;
+    document.addEventListener('pointermove', function (e) {
+      var now = Date.now();
+      if (now - last < 80) return;
+      last = now;
+      var d = document.createElement('span');
+      d.className = 'fx-dot';
+      d.style.left = (e.clientX - 2) + 'px';
+      d.style.top = (e.clientY - 2) + 'px';
+      document.body.appendChild(d);
+      d.animate([
+        { transform: 'translateY(0) scale(1)', opacity: 0.8 },
+        { transform: 'translateY(-15px) scale(0.2)', opacity: 0 }
+      ], { duration: 600, easing: 'ease-out' }).onfinish = (function (el) { return function () { el.remove(); }; })(d);
+    });
+  }
+})();
+</script>
 </html>
