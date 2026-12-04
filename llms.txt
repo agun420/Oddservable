@@ -29,6 +29,7 @@ Oddservable Science explains the mechanisms behind ordinary phenomena: why the s
 - [Why Does Winter Zap Every Doorknob?](https://www.youtube.com/shorts/3FfufnWgrQc)
 - [Why is the ocean salty?](https://www.youtube.com/shorts/hmB81QSIF6U)
 - [Why does salt melt ice?](https://www.youtube.com/shorts/lIbbmTUaBKE)
+- [Why is a car safe in lightning?](https://www.youtube.com/shorts/UAAH46saBv0)
 
 ## Episode pages
 
@@ -50,6 +51,7 @@ Readable page for each published episode, with the short answer and its two veri
 - [Why Does Winter Zap Every Doorknob?](https://oddservable.com/episodes/why-does-winter-zap-every-doorknob/)
 - [Why is the ocean salty?](https://oddservable.com/episodes/why-is-the-ocean-salty/)
 - [Why does salt melt ice?](https://oddservable.com/episodes/why-does-salt-melt-ice/)
+- [Why is a car safe in lightning?](https://oddservable.com/episodes/why-is-a-car-safe-in-lightning/)
 
 ## Store
 
