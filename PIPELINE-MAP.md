@@ -14,6 +14,9 @@ A handoff is complete only when the receiver confirms the artifact — commit SH
 ### RECONCILIATION RULE
 Verification compares live end-states — the platforms themselves — not reports about them. (Origin: Ep 16's missing site page. The audit checked publish reports; nobody compared the channel's actual video list against the site, so the gap stayed invisible.)
 
+### SINGLE-WRITER RULE
+Shared job bodies and shared documents have one writer at a time. Every edit is built from the LIVE body — never from a cached or parallel copy — and an edit counts as done only when its presence is verified on the live body after the save. (Origin: Dec 5, 2026 — two parallel edits to Jarvis's production job ran from the same stale body copy and the No Dead Frame save overwrote the follow-cue insertion. Jarvis caught it by reading the live job body back, repaired it, and verified both insertions present once on the live body.)
+
 ---
 
 ## 1. Episode production — Jarvis
