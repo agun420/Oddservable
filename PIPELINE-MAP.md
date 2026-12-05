@@ -82,7 +82,7 @@ Verification compares live end-states — the platforms themselves — not repor
 | **Inputs** | Brand lock: display name Oddservable Science; gold "?" on black; tagline ONE WHY A DAY |
 | **Outputs** | YouTube, Instagram, Pinterest at @oddservable — correct. Facebook Page display name Oddservable Science — correct; Page URL stays facebook.com/bygonedaily until the username eligibility gate opens (retry exact "Oddservable" at most weekly) |
 | **Check** | Weekly health page verifies each platform's live display name, handle, avatar, and website link |
-| **Flags — OPEN** | **TikTok:** profile completion + handle change attempt from @bygonedaily pending. **Spotify:** show still displays the old name "Bygone Daily" — rename to Oddservable Science pending. **Pinterest:** website field to move from http to https://oddservable.com. **Facebook:** Page website link to be set to https://oddservable.com |
+| **Flags** | **TikTok:** CLOSED Dec 5, 2026 — profile completed as Oddservable Science. **Spotify:** CLOSED Dec 3, 2026 — show renamed from "Bygone Daily" to Oddservable Science. **Facebook:** CLOSED Dec 1, 2026 — Page website link set to https://oddservable.com. **Pinterest:** BLOCKED (platform-side, not an open task) — website field retried twice with a fresh re-open; each save returned "Profile saved!" but the field immediately reverted to http despite live HTTPS. Revisit only if Pinterest fixes the field |
 
 ## 7. Merch — Printify
 
