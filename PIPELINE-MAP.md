@@ -63,7 +63,7 @@ Shared job bodies and shared documents have one writer at a time. Every edit is 
 | **Inputs** | Jarvis's page-data block per episode (number + date, exact question, YouTube ID, mechanism one-liner, full answer text, payoff quote, sources with claim IDs, topic hub) — per `UPDATE-PROTOCOL.md` |
 | **Outputs** | Episode page; hub card + ItemList entry; two-way cross-links; sitemap.xml and llms.txt entries; Mind Teaser question; homepage episodes-array + dropdown entry |
 | **Check** | **Reconciliation:** the channel's actual published video list is compared against `episodes/`, sitemap.xml, and llms.txt. Any published episode with no page is flagged **by name** in the daily audit |
-| **Flag — OPEN** | **Ep 16, "Why do LED lights look cold?" (Dis-TflePS4, published Dec 2, 2026) has no site page.** Jarvis's page-data block was never supplied. Flag stays open until the data arrives and the page is built |
+| **Flag — CLOSED** | **Ep 16, "Why do LED lights look cold?" (Dis-TflePS4, published Dec 2, 2026) — CLOSED Dec 5, 2026.** The page is built and verified live at https://oddservable.com/episodes/why-do-led-lights-look-cold/. Jarvis's page-data block was received via repo commit 0bef803 (previously never supplied — the flag's original cause) |
 
 ## 5. Homepage state — Habibi
 
