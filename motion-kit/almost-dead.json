@@ -1,0 +1,121 @@
+{
+  "canvas": {
+    "width": 1280,
+    "height": 720,
+    "fps": 30
+  },
+  "duration": 30,
+  "hold_start": 24,
+  "output": "renders/almost-dead.mp4",
+  "font": "assets/fonts/DejaVuSans-Bold.ttf",
+  "landmarks": "assets/story/landmarks.json",
+  "camera": [
+    {
+      "time": 0,
+      "scale": 1.02,
+      "focus": [
+        640,
+        360
+      ]
+    },
+    {
+      "time": 12,
+      "scale": 1.09,
+      "focus": [
+        681,
+        382
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "id": "office",
+      "asset": "assets/story/office.png",
+      "parallax": 0.25,
+      "start": 0,
+      "end": 12
+    },
+    {
+      "id": "document",
+      "asset": "assets/story/document.png",
+      "parallax": 0.65,
+      "start": 0,
+      "end": 12
+    },
+    {
+      "id": "hand",
+      "asset": "assets/story/pen-hand.png",
+      "parallax": 1,
+      "start": 0,
+      "end": 12,
+      "gesture": {
+        "enter_path": [
+          "enter",
+          "approach",
+          "rest"
+        ],
+        "pull_path": [
+          "rest",
+          "lift",
+          "away"
+        ],
+        "pivot": [
+          13,
+          159
+        ],
+        "arrive": 3,
+        "hover_px": 2,
+        "pull_at": 7,
+        "finish": 8.5,
+        "degrees": -9
+      }
+    },
+    {
+      "id": "reaction",
+      "asset": "assets/story/reaction.png",
+      "parallax": 0,
+      "start": 24,
+      "end": 30
+    }
+  ],
+  "beats": [
+    {
+      "type": "freeze",
+      "layers": [
+        "hand"
+      ],
+      "start": 8.5,
+      "end": 12
+    },
+    {
+      "type": "timeline",
+      "start": 12,
+      "end": 24,
+      "span": [
+        0.1,
+        0.9
+      ],
+      "draw_seconds": 4,
+      "markers": [
+        {
+          "at": 0.7,
+          "position": 0.16,
+          "date": "DEC 23, 2008",
+          "label": "NASA awards SpaceX\na cargo contract",
+          "value": 1.6,
+          "format": "${:.1f}B",
+          "count_seconds": 0.8
+        },
+        {
+          "at": 3.5,
+          "position": 0.84,
+          "date": "DEC 24, 2008  \u00b7  6 PM",
+          "label": "Tesla financing closes",
+          "value": 40,
+          "format": "${:.0f}M",
+          "count_seconds": 0.8
+        }
+      ]
+    }
+  ]
+}

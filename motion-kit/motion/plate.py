@@ -1,15 +1,16 @@
 import json
+from .canvas import format_of
 from PIL import Image, ImageDraw, ImageFont
 
 def read(base, config, scale):
     with Image.open(base/config['plate']) as f:
-        if f.size!=(1080,1920):
-            raise ValueError("Supply a registered 1080x1920 plate")
+        if f.size!=format_of(config)[0]:
+            raise ValueError("Plate must match canvas")
         img=f.convert('RGB')
-    size=tuple(round(v*scale) for v in img.size)
+    size=format_of(config,scale)[0]
     points=json.loads((base/config['landmarks']).read_text())
     for name,(x,y) in points.items():
-        if not (0<=x<1080 and 0<=y<1920):
+        if not (0<=x<img.width and 0<=y<img.height):
             raise ValueError(f"Point outside plate: {name}")
     return img.resize(size), {k:(x*scale,y*scale) for k,(x,y) in points.items()}
 

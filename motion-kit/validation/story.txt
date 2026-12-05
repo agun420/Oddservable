@@ -1,0 +1,7 @@
+Config load and scene preparation 0.065 seconds
+frame 208, 6.93333s: pen tip (661.00,569.89), angle 0.000
+frame 209, 6.96667s: pen tip (661.00,570.00), angle 0.000
+frame 210, 7.00000s: pen tip (664.08,558.27), angle -0.396
+frame 211, 7.03333s: pen tip (666.22,546.58), angle -0.782
+frame 212, 7.06667s: pen tip (668.88,535.28), angle -1.160
+PASS: 360 vertical frames match; 900 landscape frames; cue first visible on frame 210; 180 identical decoded reaction frames.

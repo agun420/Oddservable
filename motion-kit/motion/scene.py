@@ -3,6 +3,8 @@ from pathlib import Path as File
 from PIL import ImageColor
 from . import plate, effects, labels, camera
 from .trace import Path
+from .canvas import format_of
+from .story import Story
 
 class Scene:
     def __init__(self, filename, preview=False):
@@ -10,13 +12,18 @@ class Scene:
         c=self.config=json.loads(file.read_text())
         self.base=file.parent
         self.s=s=.5 if preview else 1
+        _,self.fps=format_of(c,s)
+        self.frames=round(c['duration']*self.fps)
+        self.hold=round(c['hold_start']*self.fps)
+        if not 0<self.hold<self.frames:
+            raise ValueError("Require at least one animated frame and one held frame")
+        self.story = Story(self.base,c,s) if 'layers' in c else None
+        if self.story:
+            self.image = self.story.background
+            return
         self.image,self.points=plate.read(self.base,c,s)
         self.paths={name:Path([self.points[k] for k in knots]) for name,knots in c['paths'].items()}
         self.font=str(self.base/c['font'])
-        self.frames=round(c['duration']*30)
-        self.hold=round(c['hold_start']*30)
-        if not 0<self.hold<self.frames:
-            raise ValueError("Require at least one animated frame and one held frame")
         self.keys=[]
         for key in c['camera']:
             x,y=self.points[key['focus']]
@@ -43,7 +50,10 @@ class Scene:
         self.completed={}
 
     def frame(self,index):
-        t=min(index,self.hold)/30
+        index=min(index,self.hold)
+        if self.story:
+            return self.story.frame(index)
+        t=index/self.fps
         img=self.image.copy()
         for i,(b,color) in enumerate(self.beats):
             kind=b['type']

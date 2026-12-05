@@ -14,7 +14,10 @@ def main():
     args=parser.parse_args()
     scene=Scene(args.config,args.preview)
     if args.debug:
-        debug(scene.base,scene.config,args.debug)
+        if scene.story:
+            scene.story.debug(args.debug)
+        else:
+            debug(scene.base,scene.config,args.debug)
     elif args.frame is not None:
         if not 0<=args.frame<scene.frames:
             parser.error('frame outside episode')

@@ -10,7 +10,7 @@ def encode(scene,output):
     output.parent.mkdir(parents=True,exist_ok=True)
     w,h=scene.image.size
     args=['ffmpeg','-nostdin','-v','error','-f','rawvideo','-pixel_format','rgb24',
-          '-video_size',f'{w}x{h}','-framerate','30','-i','pipe:0','-an','-c:v','libx264',
+          '-video_size',f'{w}x{h}','-framerate',str(scene.fps),'-i','pipe:0','-an','-c:v','libx264',
           '-threads','2','-preset','veryfast','-crf','22','-pix_fmt','yuv420p',
           '-bf','0','-f','h264']
     with TemporaryDirectory(dir=output.parent) as tmp:
@@ -32,7 +32,7 @@ def encode(scene,output):
             for _ in range(scene.frames-scene.hold):
                 dest.write(hold)
         result=root/'result.mp4'
-        sp.run(['ffmpeg','-v','error','-r','30','-i',str(stream),'-map','0:v:0',
+        sp.run(['ffmpeg','-v','error','-r',str(scene.fps),'-i',str(stream),'-map','0:v:0',
                 '-c','copy','-movflags','+faststart',str(result)],check=True)
         result.replace(output)
     return perf_counter()-start
