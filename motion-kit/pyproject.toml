@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "oddservable-motion"
+version = "0.1.0"
+requires-python = ">=3.10"
+dependencies = ["Pillow>=9.2", "numpy>=1.22"]
+
+[project.scripts]
+odd-motion = "motion.__main__:main"
+
+[tool.setuptools]
+packages = ["motion"]

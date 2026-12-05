@@ -1,0 +1,101 @@
+{
+  "plate": "assets/plates/ear-schematic.png",
+  "font": "assets/fonts/DejaVuSans-Bold.ttf",
+  "landmarks": "assets/landmarks/ear.json",
+  "duration": 12,
+  "hold_start": 10,
+  "watermark": "@oddservable",
+  "question": {
+    "text": "Why do your\nears pop?",
+    "end": 2
+  },
+  "paths": {
+    "tube": [
+      "throat",
+      "tube",
+      "bend",
+      "middle"
+    ]
+  },
+  "camera": [
+    {
+      "time": 0,
+      "scale": 1,
+      "focus": "center"
+    },
+    {
+      "time": 10,
+      "scale": 1.06,
+      "focus": "middle"
+    }
+  ],
+  "beats": [
+    {
+      "type": "arc",
+      "start": 0,
+      "end": 3,
+      "at": "canal",
+      "cycles": 3,
+      "radius": 165,
+      "color": "#469fff"
+    },
+    {
+      "type": "membrane",
+      "start": 1.6,
+      "end": 5.5,
+      "ends": [
+        "drum_top",
+        "drum_base"
+      ],
+      "amplitude": 43
+    },
+    {
+      "type": "label",
+      "start": 2,
+      "end": 4.5,
+      "at": "pressure_label",
+      "text": "Pressure difference"
+    },
+    {
+      "type": "trace",
+      "start": 4,
+      "end": 6.6,
+      "path": "tube",
+      "color": "#469fff"
+    },
+    {
+      "type": "label",
+      "start": 4.5,
+      "end": 8,
+      "at": "tube_label",
+      "text": "Eustachian tube"
+    },
+    {
+      "type": "particles",
+      "start": 6.6,
+      "end": 8.8,
+      "path": "tube",
+      "color": "#469fff"
+    },
+    {
+      "type": "pulse",
+      "start": 8.8,
+      "end": 9.8,
+      "at": "middle",
+      "radius": 88
+    },
+    {
+      "type": "flash",
+      "start": 8.8,
+      "end": 9.15,
+      "at": "middle"
+    },
+    {
+      "type": "sparkle",
+      "start": 8.8,
+      "end": 9.6,
+      "at": "drum_base"
+    }
+  ],
+  "output": "renders/ears.mp4"
+}
