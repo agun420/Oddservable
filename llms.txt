@@ -32,6 +32,8 @@ Oddservable Science explains the mechanisms behind ordinary phenomena: why the s
 - [Why do LED lights look cold?](https://www.youtube.com/shorts/Dis-TflePS4)
 - [Why does food taste bland in space?](https://www.youtube.com/shorts/NPvokw8DPhQ)
 - [Why is a car safe in lightning?](https://www.youtube.com/shorts/UAAH46saBv0)
+- [Why do rogue waves appear?](https://www.youtube.com/shorts/Zm9Q9hPzSJk)
+- [Why does the Moon change shape?](https://www.youtube.com/shorts/_xuHpjWRepE)
 - [Why does El Niño change winter?](https://www.youtube.com/shorts/E4PudNemVbI)
 
 ## Episode pages
@@ -57,6 +59,8 @@ Readable page for each published episode, with the short answer and its two veri
 - [Why do LED lights look cold?](https://oddservable.com/episodes/why-do-led-lights-look-cold/)
 - [Why does food taste bland in space?](https://oddservable.com/episodes/why-does-food-taste-bland-in-space/)
 - [Why is a car safe in lightning?](https://oddservable.com/episodes/why-is-a-car-safe-in-lightning/)
+- [Why do rogue waves appear?](https://oddservable.com/episodes/why-do-rogue-waves-appear/)
+- [Why does the Moon change shape?](https://oddservable.com/episodes/why-does-the-moon-change-shape/)
 - [Why does El Niño change winter?](https://oddservable.com/episodes/why-does-el-nino-change-winter/)
 
 ## Store
