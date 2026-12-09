@@ -6,7 +6,7 @@ on:
         description: "dry-run tests, pair sends your chat ID privately, test confirms delivery, check scans handoff"
         type: choice
         required: true
-        default: dry-run
+        default: pair
         options: [dry-run, pair, test, check]
   schedule:
     - cron: "17,47 * * * *"
