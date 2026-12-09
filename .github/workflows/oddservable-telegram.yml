@@ -1,0 +1,269 @@
+name: Oddservable Telegram alerts
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "dry-run tests, pair sends your chat ID privately, test confirms delivery, check scans handoff"
+        type: choice
+        required: true
+        default: dry-run
+        options: [dry-run, pair, test, check]
+  schedule:
+    - cron: "17,47 * * * *"
+permissions: {}
+concurrency:
+  group: oddservable-telegram-ops
+  cancel-in-progress: false
+jobs:
+  ops:
+    if: github.repository == 'agun420/Oddservable' && github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || vars.ODD_OPS_ENABLE == 'yes')
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      issues: write
+    env:
+      MODE: ${{ inputs.mode || 'check' }}
+      BOT_TOKEN: ${{ secrets.ODD_OPS_BOT_TOKEN }}
+      PAIR_CODE: ${{ secrets.ODD_OPS_PAIR_CODE }}
+      CHAT_ID: ${{ secrets.ODD_OPS_CHAT_ID }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Run notification logic
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import datetime as dt
+          import hashlib
+          import hmac
+          import json
+          import os
+          import re
+          import sys
+          import unittest
+          import urllib.parse
+          import urllib.request
+          from zoneinfo import ZoneInfo
+          
+          REPO = "https://api.github.com/repos/agun420/Oddservable"
+          ISSUE_API = REPO + "/issues/2"
+          ISSUE = "https://github.com/agun420/Oddservable/issues/2"
+          SOURCE = 7557360359
+          WRITER = 214886543
+          BOT_USER = "oddservable_bot"
+          ACTIONS = {"PHOTO": "Supply the requested photo in the private handoff.",
+                     "DECISION": "Review the pending decision in the private handoff."}
+          MARK = re.compile(r"ODD-OPS/1 (?:NONE|([A-Z][A-Z0-9-]{1,15}) OWNER (PHOTO|DECISION) (\d{4}-\d\d-\d\dT\d\d:\d\dZ))")
+          
+          class Stop(Exception):
+              pass
+          
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, *args, **kwargs):
+                  return None
+          
+          HTTP = urllib.request.build_opener(NoRedirect())
+          
+          def request(url, headers, body=None):
+              data = None if body is None else json.dumps(body).encode("utf-8")
+              req = urllib.request.Request(url, data=data, headers={"User-Agent":"Oddservable-Ops", **headers})
+              with HTTP.open(req, timeout=12) as res:
+                  raw = res.read(1500001)
+              if len(raw) > 1500000:
+                  raise Stop("Response exceeded the safety limit.")
+              return json.loads(raw)
+          
+          class GitHub:
+              def __init__(self, token):
+                  self.headers = {"Accept":"application/vnd.github+json",
+                                  "Authorization":"Bearer " + token,
+                                  "Content-Type":"application/json"}
+          
+              def get(self, url):
+                  return request(url, self.headers)
+          
+              def reserve(self, key):
+                  mark = "ODD-OPS-ATTEMPT/1 " + key
+                  endpoint = ISSUE_API + "/comments"
+                  for page in range(1, 21):
+                      rows = self.get(endpoint + f"?per_page=100&page={page}")
+                      if not isinstance(rows, list):
+                          raise Stop("Invalid receipt list; no send.")
+                      if any(isinstance(r, dict) and r.get("body") == mark and
+                             r.get("user", {}).get("login") == "github-actions[bot]" for r in rows):
+                          return False
+                      if len(rows) < 100:
+                          break
+                  else:
+                      raise Stop("Receipt history too large; no send.")
+                  row = request(endpoint, self.headers, {"body":mark})
+                  if row.get("body") != mark or row.get("user", {}).get("login") != "github-actions[bot]":
+                      raise Stop("Receipt reservation could not be verified; no send.")
+                  return True
+          
+          class Telegram:
+              def __init__(self, token):
+                  if not re.fullmatch(r"[0-9]+:[A-Za-z0-9_-]{20,}", token):
+                      raise Stop("Add the BotFather Bot API token to GitHub Actions secrets.")
+                  self.base = "https://api.telegram.org/bot" + token + "/"
+                  if self.call("getMe").get("username","").lower() != BOT_USER:
+                      raise Stop("The secret does not belong to @Oddservable_bot.")
+          
+              def call(self, method, **body):
+                  result = request(self.base + method, {"Content-Type":"application/json"}, body)
+                  if result.get("ok") is not True:
+                      raise Stop("Telegram did not accept the request.")
+                  return result["result"]
+          
+              def send(self, chat, message):
+                  row = self.call("sendMessage", chat_id=chat, text=message, protect_content=True,
+                                  link_preview_options={"is_disabled":True})
+                  if row.get("chat", {}).get("id") != chat or not row.get("message_id"):
+                      raise Stop("Telegram delivery could not be verified.")
+          
+          def parse_signal(row):
+              if (row.get("id") != SOURCE or row.get("user",{}).get("id") != WRITER or
+                  row.get("issue_url") != ISSUE_API or not isinstance(row.get("body"),str)):
+                  raise Stop("Unrecognized GitHub source; no send.")
+              lines = [s for s in row["body"].splitlines() if s.startswith("ODD-OPS/1")]
+              if not lines:
+                  return None
+              m = MARK.fullmatch(lines[0]) if len(lines)==1 else None
+              if not m:
+                  raise Stop("Invalid marker; no send.")
+              if not m[1]:
+                  return None
+              try:
+                  due = dt.datetime.strptime(m[3], "%Y-%m-%dT%H:%MZ").replace(tzinfo=dt.timezone.utc)
+              except ValueError:
+                  raise Stop("Invalid due date; no send.") from None
+              return (m[1],m[2],due)
+          
+          def due_now(signal, now):
+              return signal is not None and dt.timedelta(0) < signal[2]-now <= dt.timedelta(hours=24)
+          
+          def pick_chat(rows, code, now):
+              if not re.fullmatch(r"[0-9a-fA-F]{32,64}", code):
+                  raise Stop("Use a fresh 32–64 character random hex pairing code.")
+              found=set()
+              for update in rows:
+                  m = update.get("message",{})
+                  u,c = m.get("from",{}),m.get("chat",{})
+                  text = m.get("text","")
+                  age = now - m.get("date",0)
+                  if (isinstance(text,str) and 0 <= age <= 900 and c.get("type")=="private"
+                      and u.get("is_bot") is False and type(c.get("id")) is int
+                      and c["id"]>0 and c["id"]==u.get("id")
+                      and hmac.compare_digest(text.encode("utf-8"), ("/bind "+code).encode("ascii"))):
+                      found.add(c["id"])
+              if len(found)!=1:
+                  raise Stop("No single recent matching private /bind message found.")
+              return found.pop()
+          
+          def chat_id(value):
+              if not re.fullmatch(r"[1-9][0-9]{0,15}",value):
+                  raise Stop("Set the numeric private chat ID in GitHub Actions secrets.")
+              return int(value)
+          
+          def check(gh, bot_factory, chat_factory, now):
+              source = REPO + "/issues/comments/" + str(SOURCE)
+              initial = parse_signal(gh.get(source))
+              if not due_now(initial,now):
+                  return "No actionable deadline."
+              chat = chat_factory()
+              bot = bot_factory()
+              if parse_signal(gh.get(source)) != initial:
+                  return "Status changed during check; no alert."
+              id_,action,due=initial
+              key=hashlib.sha256(f"{id_}:{action}:{due.isoformat()}".encode()).hexdigest()
+              if not gh.reserve(key):
+                  return "Alert attempt already recorded."
+              if parse_signal(gh.get(source)) != initial:
+                  return "Status changed before send; no alert."
+              stamp=due.astimezone(ZoneInfo("America/New_York")).strftime("%b %d, %I:%M %p %Z")
+              bot.send(chat,f"Oddservable · owner action needed\n{id_} · due {stamp}\n{ACTIONS[action]}\n{ISSUE}")
+              return "The private alert was delivered."
+          
+          class Tests(unittest.TestCase):
+              now=dt.datetime(2026,12,13,18,tzinfo=dt.timezone.utc)
+              line="ODD-OPS/1 H1 OWNER PHOTO 2026-12-14T16:30Z"
+              def row(self, line=None):
+                  return {"id":SOURCE,"user":{"id":WRITER},"issue_url":ISSUE_API,
+                          "body":self.line if line is None else line}
+              def test_valid(self):
+                  s=parse_signal(self.row())
+                  self.assertTrue(due_now(s,self.now))
+                  self.assertFalse(due_now(s,self.now-dt.timedelta(hours=24)))
+                  self.assertFalse(due_now(s,self.now+dt.timedelta(hours=24)))
+              def test_marker_errors(self):
+                  for line in [self.line+" bad",self.line+"\n"+self.line,
+                               self.line.replace("12-14","02-30"),self.line.replace("OWNER","JARVIS")]:
+                      with self.assertRaises(Stop):
+                          parse_signal(self.row(line))
+              def test_sources(self):
+                  self.assertIsNone(parse_signal(self.row("ODD-OPS/1 NONE")))
+                  self.assertIsNone(parse_signal(self.row("Regular updates.")))
+                  with self.assertRaises(Stop):
+                      parse_signal({**self.row(),"user":{"id":1}})
+              def test_pair(self):
+                  code="a"*32
+                  m={"text":"/bind "+code,"date":990,"chat":{"type":"private","id":11},
+                     "from":{"is_bot":False,"id":11}}
+                  self.assertEqual(pick_chat([{"message":m}],code,1000),11)
+                  for bad in [{**m,"date":0},{**m,"chat":{"type":"group","id":11}},
+                              {**m,"from":{"is_bot":False,"id":13}}]:
+                      with self.assertRaises(Stop):
+                          pick_chat([{"message":bad}],code,1000)
+              def test_dedup(self):
+                  row=self.row()
+                  class Mock:
+                      seen=set()
+                      sends=[]
+                      def get(self,url): return row
+                      def reserve(self,key):
+                          if key in self.seen: return False
+                          self.seen.add(key)
+                          return True
+                      def send(self,c,t): self.sends.append((c,t))
+                  g=Mock()
+                  for _ in range(2):
+                      check(g,lambda:g,lambda:11,self.now)
+                  self.assertEqual(len(g.sends),1)
+              def test_idle_does_not_use_telegram(self):
+                  row=self.row("ODD-OPS/1 NONE")
+                  class Idle:
+                      def get(self,url): return row
+                  def bad():
+                      self.fail("Telegram credentials should not be read")
+                  self.assertEqual(check(Idle(),bad,bad,self.now),"No actionable deadline.")
+          
+          def main():
+              mode=os.environ.get("MODE")
+              token=lambda: Telegram(os.environ.get("BOT_TOKEN",""))
+              chat=lambda: chat_id(os.environ.get("CHAT_ID",""))
+              now=dt.datetime.now(dt.timezone.utc)
+              if mode=="dry-run":
+                  sys.exit(0 if unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.loadTestsFromTestCase(Tests)).wasSuccessful() else 1)
+              if mode=="pair":
+                  bot=token()
+                  rows=bot.call("getUpdates",allowed_updates=["message"],limit=100,timeout=0)
+                  target=pick_chat(rows,os.environ.get("PAIR_CODE",""),int(now.timestamp()))
+                  bot.send(target,f"Oddservable pairing verified. Add this number to GitHub Actions as ODD_OPS_CHAT_ID: {target}. Then delete the pairing secret and run test.")
+                  print("Pairing reply sent privately.")
+              elif mode=="test":
+                  token().send(chat(),"Oddservable test: this private Telegram route works.")
+                  print("Private test delivered.")
+              elif mode=="check":
+                  print(check(GitHub(os.environ["GH_TOKEN"]),token,chat,now))
+              else:
+                  raise Stop("Unknown mode.")
+          
+          try:
+              main()
+          except Stop as ex:
+              print(str(ex),file=sys.stderr)
+              sys.exit(1)
+          except Exception:
+              # Never print URLs, credentials, raw API bodies or a traceback into public logs.
+              print("Request failed or was unconfirmed. Check credentials and availability; do not assume delivery.",file=sys.stderr)
+              sys.exit(1)
+          PY
