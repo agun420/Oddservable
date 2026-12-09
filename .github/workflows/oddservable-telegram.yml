@@ -40,6 +40,7 @@ jobs:
           import re
           import sys
           import unittest
+          import urllib.error
           import urllib.parse
           import urllib.request
           from zoneinfo import ZoneInfo
@@ -100,16 +101,29 @@ jobs:
                       raise Stop("Receipt reservation could not be verified; no send.")
                   return True
           
+          def normalize_bot_token(raw):
+              if not raw.strip():
+                  raise Stop("Repository secret ODD_OPS_BOT_TOKEN is empty or not available.")
+              matches = re.findall(r"(?<![A-Za-z0-9_])([0-9]+:[A-Za-z0-9_-]+)(?![A-Za-z0-9_-])", raw.strip())
+              if len(set(matches)) != 1:
+                  raise Stop("ODD_OPS_BOT_TOKEN does not contain exactly one numbers-colon-token value.")
+              return matches[0]
+          
           class Telegram:
               def __init__(self, token):
-                  if not re.fullmatch(r"[0-9]+:[A-Za-z0-9_-]{20,}", token):
-                      raise Stop("Add the BotFather Bot API token to GitHub Actions secrets.")
-                  self.base = "https://api.telegram.org/bot" + token + "/"
+                  self.base = "https://api.telegram.org/bot" + normalize_bot_token(token) + "/"
                   if self.call("getMe").get("username","").lower() != BOT_USER:
                       raise Stop("The secret does not belong to @Oddservable_bot.")
           
               def call(self, method, **body):
-                  result = request(self.base + method, {"Content-Type":"application/json"}, body)
+                  try:
+                      result = request(self.base + method, {"Content-Type":"application/json"}, body)
+                  except urllib.error.HTTPError as err:
+                      if err.code in (401, 404):
+                          raise Stop("Telegram rejected this Bot API token. Get the current token for @Oddservable_bot.") from None
+                      if err.code == 409 and method == "getUpdates":
+                          raise Stop("Telegram updates are already being handled by a webhook or another poller.") from None
+                      raise Stop(f"Telegram request failed (HTTP {err.code}); no reply was confirmed.") from None
                   if result.get("ok") is not True:
                       raise Stop("Telegram did not accept the request.")
                   return result["result"]
@@ -204,6 +218,14 @@ jobs:
                   self.assertIsNone(parse_signal(self.row("Regular updates.")))
                   with self.assertRaises(Stop):
                       parse_signal({**self.row(),"user":{"id":1}})
+              def test_token_input(self):
+                  expected = "123456:sample_bot-token"
+                  self.assertEqual(normalize_bot_token("  " + expected + "\\n"), expected)
+                  self.assertEqual(normalize_bot_token("Use this token: " + expected), expected)
+                  with self.assertRaises(Stop):
+                      normalize_bot_token("only a pairing code")
+                  with self.assertRaises(Stop):
+                      normalize_bot_token(expected + " or 999999:other-value")
               def test_pair(self):
                   code="a"*32
                   m={"text":"/bind "+code,"date":990,"chat":{"type":"private","id":11},
