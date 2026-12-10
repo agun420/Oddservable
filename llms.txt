@@ -10,7 +10,9 @@ Oddservable Science explains the mechanisms behind ordinary phenomena: why the s
 - [Why Is the Sky Blue? The Science Behind Red Sunsets (long-form)](https://www.youtube.com/watch?v=0Wy6eH4PsGI): The channel's first long-form explainer.
 - [Why is the ocean blue? It's not the sky (long-form)](https://www.youtube.com/watch?v=63AqtryLSuA): The channel's second long-form explainer.
 
-- [The Mind Teaser — gamified science quiz](https://oddservable.com/play/): Fifteen questions, three levels, three lives; every answer links to its episode page.
+- [Play the Why — games hub](https://oddservable.com/play/): Playable science games; every mechanic is a real mechanism.
+- [The Azure Dive](https://oddservable.com/play/azure-dive/): Arcade game — steer a photon diving into the ocean as water absorbs colors in order; companion to the ocean-blue episode.
+- [The Mind Teaser — gamified science quiz](https://oddservable.com/play/mind-teaser/): Eighteen questions, three levels, three lives; every answer links to its episode page.
 - [Support Oddservable Science](https://oddservable.com/support/): Buy a $5 coffee to fund the daily episodes.
 - [The Science Shelf](https://oddservable.com/shop/): Recommended science kits, gear, books, and courses with affiliate disclosure, ranked by commission.
 
