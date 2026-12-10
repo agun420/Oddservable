@@ -8,6 +8,7 @@ Oddservable Science explains the mechanisms behind ordinary phenomena: why the s
 
 - [YouTube channel @oddservable](https://www.youtube.com/@oddservable): Primary home of the channel. Daily Shorts and weekly long-form videos.
 - [Why Is the Sky Blue? The Science Behind Red Sunsets (long-form)](https://www.youtube.com/watch?v=0Wy6eH4PsGI): The channel's first long-form explainer.
+- [Why is the ocean blue? It's not the sky (long-form)](https://www.youtube.com/watch?v=63AqtryLSuA): The channel's second long-form explainer.
 
 - [The Mind Teaser — gamified science quiz](https://oddservable.com/play/): Fifteen questions, three levels, three lives; every answer links to its episode page.
 - [Support Oddservable Science](https://oddservable.com/support/): Buy a $5 coffee to fund the daily episodes.
@@ -62,6 +63,7 @@ Readable page for each published episode, with the short answer and its two veri
 - [Why do rogue waves appear?](https://oddservable.com/episodes/why-do-rogue-waves-appear/)
 - [Why does the Moon change shape?](https://oddservable.com/episodes/why-does-the-moon-change-shape/)
 - [Why does El Niño change winter?](https://oddservable.com/episodes/why-does-el-nino-change-winter/)
+- [Why is the ocean blue? It's not the sky](https://oddservable.com/episodes/why-is-the-ocean-blue/)
 
 ## Store
 
