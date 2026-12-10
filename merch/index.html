@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Merch — Oddservable Science</title>
+<meta name="description" content="The Oddservable drop: six black pieces — wordmark, onion and firefly tees and hoodies. Wear the why.">
+<meta name="keywords" content="oddservable merch, science hoodie, science tee, black hoodie, one why a day" />
+<meta name="theme-color" content="#000000">
+<link rel="canonical" href="https://oddservable.com/merch/">
+<meta property="og:title" content="Oddservable Merch — Wear the Why">
+<meta property="og:description" content="Six black pieces. Three designs. Tees $27, hoodies $45.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://oddservable.com/merch/">
+<meta property="og:image" content="https://images-api.printify.com/mockup/6b0fb2fc8ee4b2ebef0b855e/32920/98424/oddservable-firefly-hoodie.jpg?camera_label=front">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23000'/%3E%3Ctext x='32' y='47' font-family='Georgia,serif' font-size='44' fill='%23E0B84F' text-anchor='middle'%3E%3F%3C/text%3E%3C/svg%3E">
+<style>
+  :root { --gold:#E0B84F; --gold-hi:#f1c45f; --ink:#f7f0df; --muted:#b9b09a; --panel:#111009; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:#060605; color:var(--ink); font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
+  a { color:inherit; }
+  .topbar { display:flex; align-items:center; justify-content:space-between; padding:16px 22px; border-bottom:1px solid rgba(247,240,223,.08); }
+  .topbar .brand { font-family:Georgia,'Times New Roman',serif; letter-spacing:.34em; font-size:13px; color:var(--ink); text-decoration:none; }
+  .topbar .brand b { color:var(--gold); font-weight:normal; }
+  .topbar nav a { font-size:11px; letter-spacing:.22em; text-transform:uppercase; color:var(--muted); text-decoration:none; margin-left:20px; }
+  .topbar nav a:hover { color:var(--gold-hi); }
+  .hero { position:relative; min-height:92vh; display:flex; align-items:flex-end; overflow:hidden; }
+  .hero img.bg { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 22%; filter:brightness(.82); }
+  .hero .shade { position:absolute; inset:0; background:linear-gradient(180deg, rgba(6,6,5,.42) 0%, rgba(6,6,5,0) 34%, rgba(6,6,5,.18) 62%, rgba(6,6,5,.94) 100%); }
+  .hero .inner { position:relative; width:100%; padding:0 22px 44px; text-align:center; }
+  .hero .kick { font-size:11px; letter-spacing:.42em; text-transform:uppercase; color:var(--gold-hi); }
+  .hero h1 { font-family:Georgia,'Times New Roman',serif; font-weight:400; font-size:clamp(52px,11.5vw,148px); line-height:.98; letter-spacing:.045em; margin-top:14px; text-transform:uppercase; }
+  .hero h1 .gold { color:var(--gold); }
+  .hero .sub { margin-top:16px; font-size:clamp(15px,2.2vw,19px); color:var(--ink); letter-spacing:.06em; }
+  .hero .cta { display:inline-block; margin-top:26px; padding:15px 34px; background:var(--gold); color:#141210; font-weight:700; letter-spacing:.18em; text-transform:uppercase; font-size:13px; text-decoration:none; border-radius:2px; }
+  .hero .cta:hover { background:var(--gold-hi); }
+  .strip { display:flex; justify-content:center; gap:34px; flex-wrap:wrap; padding:15px 18px; border-top:1px solid rgba(247,240,223,.08); border-bottom:1px solid rgba(247,240,223,.08); font-size:11px; letter-spacing:.26em; text-transform:uppercase; color:var(--muted); }
+  .strip b { color:var(--gold); font-weight:600; }
+  .grid-head { text-align:center; padding:64px 20px 8px; }
+  .grid-head .kick { font-size:11px; letter-spacing:.42em; text-transform:uppercase; color:var(--gold); }
+  .grid-head h2 { font-family:Georgia,'Times New Roman',serif; font-weight:400; font-size:clamp(32px,5.4vw,54px); margin-top:10px; }
+  .grid { display:grid; grid-template-columns:repeat(2,1fr); gap:6px; padding:26px 6px 6px; max-width:1240px; margin:0 auto; }
+  @media (max-width:640px){ .grid { grid-template-columns:1fr; } }
+  .card { position:relative; display:block; text-decoration:none; background:var(--panel); overflow:hidden; }
+  .card .ph { aspect-ratio:4/4.4; overflow:hidden; }
+  .card img { width:100%; height:100%; object-fit:cover; display:block; transition:transform .8s cubic-bezier(.19,1,.22,1); }
+  .card:hover img { transform:scale(1.045); }
+  .card .meta { display:flex; align-items:baseline; justify-content:space-between; padding:16px 18px 20px; }
+  .card .name { font-family:Georgia,'Times New Roman',serif; font-size:19px; letter-spacing:.02em; }
+  .card .tag { display:block; font-family:-apple-system,"Segoe UI",Roboto,sans-serif; font-size:11px; letter-spacing:.24em; text-transform:uppercase; color:var(--muted); margin-top:5px; }
+  .card .price { font-size:16px; color:var(--gold-hi); letter-spacing:.04em; }
+  .card .buy { position:absolute; top:14px; right:14px; background:rgba(6,6,5,.78); border:1px solid rgba(241,196,95,.55); color:var(--gold-hi); font-size:10.5px; letter-spacing:.22em; text-transform:uppercase; padding:8px 13px; border-radius:999px; opacity:0; transition:opacity .25s ease; }
+  .card:hover .buy { opacity:1; }
+  .feature { position:relative; margin:6px; min-height:78vh; display:flex; align-items:flex-end; overflow:hidden; text-decoration:none; }
+  .feature img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 20%; filter:brightness(.85); }
+  .feature .shade { position:absolute; inset:0; background:linear-gradient(180deg, rgba(6,6,5,.05) 40%, rgba(6,6,5,.92) 100%); }
+  .feature .inner { position:relative; padding:0 26px 38px; width:100%; text-align:center; }
+  .feature .kick { font-size:11px; letter-spacing:.42em; text-transform:uppercase; color:var(--gold-hi); }
+  .feature h3 { font-family:Georgia,'Times New Roman',serif; font-weight:400; font-size:clamp(34px,6.4vw,72px); margin-top:10px; text-transform:uppercase; letter-spacing:.03em; }
+  .feature p { margin-top:10px; color:var(--ink); font-size:16px; }
+  .feature .price { color:var(--gold-hi); }
+  .close { text-align:center; padding:74px 22px 30px; }
+  .close .mark { font-family:Georgia,serif; font-size:52px; color:var(--gold); }
+  .close h2 { font-family:Georgia,'Times New Roman',serif; font-weight:400; font-size:clamp(28px,4.6vw,44px); margin-top:8px; }
+  .close p { color:var(--muted); margin-top:12px; font-size:15.5px; line-height:1.6; max-width:520px; margin-left:auto; margin-right:auto; }
+  .close .cta { display:inline-block; margin-top:24px; padding:14px 30px; border:1px solid var(--gold); color:var(--gold-hi); font-weight:600; letter-spacing:.18em; text-transform:uppercase; font-size:12.5px; text-decoration:none; border-radius:2px; }
+  .close .cta:hover { background:rgba(241,196,95,.1); }
+  footer { text-align:center; padding:34px 20px 44px; font-size:12.5px; color:var(--muted); letter-spacing:1px; border-top:1px solid rgba(247,240,223,.08); margin-top:40px; }
+  footer a { color:var(--muted); }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="https://oddservable.com/">ODDSERV<b>ABLE</b></a>
+  <nav>
+    <a href="https://oddservable.com/episodes/">Episodes</a>
+    <a href="https://oddservable.com/shop/">Science Shelf</a>
+    <a href="https://www.youtube.com/@oddservable">YouTube</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <img class="bg" src="https://images-api.printify.com/mockup/6b0fb2fc8ee4b2ebef0b855e/32920/98424/oddservable-firefly-hoodie.jpg?camera_label=front" alt="Oddservable Firefly Hoodie in black">
+  <div class="shade"></div>
+  <div class="inner">
+    <p class="kick">The Drop · Six Pieces · All Black</p>
+    <h1>Wear<br>the <span class="gold">Why</span></h1>
+    <p class="sub">Tees and hoodies from the channel that asks one why a day.</p>
+    <a class="cta" href="#drop">Shop the drop</a>
+  </div>
+</section>
+
+<div class="strip">
+  <span><b>Tees</b> $27</span>
+  <span><b>Hoodies</b> $45</span>
+  <span>Printed to order</span>
+  <span>Ships worldwide</span>
+</div>
+
+<div class="grid-head" id="drop">
+  <p class="kick">Collection 01</p>
+  <h2>Three designs. Nothing else.</h2>
+</div>
+
+<div class="grid">
+  <a class="card" href="https://oddservable-science.printify.me/product/35382821">
+    <span class="buy">Shop now</span>
+    <div class="ph"><img src="https://images-api.printify.com/mockup/6b0fb25d8bb48268fd084278/12124/102005/oddservable-firefly-tee.jpg?camera_label=front-2" alt="Oddservable Firefly Tee in black" loading="lazy"></div>
+    <div class="meta"><span class="name">Firefly Tee<span class="tag">Tee · Black</span></span><span class="price">$27.00</span></div>
+  </a>
+  <a class="card" href="https://oddservable-science.printify.me/product/35382695">
+    <span class="buy">Shop now</span>
+    <div class="ph"><img src="https://images-api.printify.com/mockup/6b0fb1acbf0ba56a890375b1/32920/98424/oddservable-onion-hoodie.jpg?camera_label=front" alt="Oddservable Onion Hoodie in black" loading="lazy"></div>
+    <div class="meta"><span class="name">Onion Hoodie<span class="tag">Hoodie · Black</span></span><span class="price">$45.00</span></div>
+  </a>
+  <a class="card" href="https://oddservable-science.printify.me/product/35360477">
+    <span class="buy">Shop now</span>
+    <div class="ph"><img src="https://images-api.printify.com/mockup/6b0f44bd57d40efe1c0ee5ed/12124/102005/oddservable-wordmark-tee.jpg?camera_label=front-2" alt="Oddservable Wordmark Tee in black" loading="lazy"></div>
+    <div class="meta"><span class="name">Wordmark Tee<span class="tag">Tee · Black</span></span><span class="price">$27.00</span></div>
+  </a>
+  <a class="card" href="https://oddservable-science.printify.me/product/35382897">
+    <span class="buy">Shop now</span>
+    <div class="ph"><img src="https://images-api.printify.com/mockup/6b0fb2fc8ee4b2ebef0b855e/32920/98424/oddservable-firefly-hoodie.jpg?camera_label=front" alt="Oddservable Firefly Hoodie in black" loading="lazy"></div>
+    <div class="meta"><span class="name">Firefly Hoodie<span class="tag">Hoodie · Black</span></span><span class="price">$45.00</span></div>
+  </a>
+  <a class="card" href="https://oddservable-science.printify.me/product/35382572">
+    <span class="buy">Shop now</span>
+    <div class="ph"><img src="https://images-api.printify.com/mockup/6b0fb0d3747a4a061603d7d3/12124/102005/oddservable-onion-tee.jpg?camera_label=front-2" alt="Oddservable Onion Tee in black" loading="lazy"></div>
+    <div class="meta"><span class="name">Onion Tee<span class="tag">Tee · Black</span></span><span class="price">$27.00</span></div>
+  </a>
+  <a class="card" href="https://oddservable-science.printify.me/product/35360631">
+    <span class="buy">Shop now</span>
+    <div class="ph"><img src="https://images-api.printify.com/mockup/6b0f456a41c1cef1da04141a/32920/98424/oddservable-wordmark-hoodie.jpg?camera_label=front" alt="Oddservable Wordmark Hoodie in black" loading="lazy"></div>
+    <div class="meta"><span class="name">Wordmark Hoodie<span class="tag">Hoodie · Black</span></span><span class="price">$45.00</span></div>
+  </a>
+</div>
+
+<a class="feature" href="https://oddservable-science.printify.me/product/35360631">
+  <img src="https://images-api.printify.com/mockup/6b0f456a41c1cef1da04141a/32920/98424/oddservable-wordmark-hoodie.jpg?camera_label=front" alt="Oddservable Wordmark Hoodie in black" loading="lazy">
+  <div class="shade"></div>
+  <div class="inner">
+    <p class="kick">The Signature</p>
+    <h3>Wordmark Hoodie</h3>
+    <p>The stacked gold wordmark, on black. <span class="price">$45.00</span></p>
+  </div>
+</a>
+
+<section class="close">
+  <div class="mark">?</div>
+  <h2>New drops follow the episodes.</h2>
+  <p>Every design starts as a question the channel answered. Watch the episode, then wear it.</p>
+  <a class="cta" href="https://www.youtube.com/@oddservable">Watch on YouTube</a>
+</section>
+
+<footer>
+  <p><a href="https://oddservable.com/episodes/">All episode pages</a> · <a href="https://oddservable.com/">oddservable.com</a> · Checkout runs on Printify</p>
+  <p>&copy; 2026 Oddservable Science</p>
+</footer>
+</body>
+</html>
