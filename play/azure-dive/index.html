@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>The Azure Dive — Oddservable Science</title>
+<meta name="description" content="A playable Oddservable game: you are a photon diving into the ocean. Water absorbs red light first, then orange, then yellow — only azure survives the deep. How deep can you go?">
+<meta name="theme-color" content="#000000">
+<link rel="canonical" href="https://oddservable.com/play/azure-dive/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Oddservable Science">
+<meta property="og:title" content="The Azure Dive — Oddservable Science">
+<meta property="og:description" content="You are a photon. The ocean eats red light first. Only azure survives the deep. How deep can you dive?">
+<meta property="og:url" content="https://oddservable.com/play/azure-dive/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23000'/%3E%3Ctext x='32' y='47' font-family='Georgia,serif' font-size='44' fill='%23E0B84F' text-anchor='middle'%3E%3F%3C/text%3E%3C/svg%3E">
+<style>
+  :root{--gold:#E0B84F;--ink:#f5efdd;--muted:#b9b09a;--azure:#4db8ff}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#000;color:var(--ink);font-family:Georgia,'Times New Roman',serif;min-height:100vh;display:flex;flex-direction:column;align-items:center}
+  header{width:100%;max-width:560px;display:flex;justify-content:space-between;align-items:center;padding:14px 18px}
+  .brand{color:var(--gold);text-decoration:none;letter-spacing:.18em;font-size:13px}
+  .brand b{font-size:15px}
+  nav a{color:var(--muted);text-decoration:none;font-size:13px;margin-left:16px}
+  nav a:hover{color:var(--gold)}
+  h1{font-size:30px;font-weight:normal;letter-spacing:.04em;text-align:center;margin-top:4px}
+  h1 .q{color:var(--gold)}
+  .sub{color:var(--muted);text-align:center;font-size:15px;line-height:1.5;max-width:460px;padding:8px 18px 14px}
+  #wrap{position:relative;width:min(94vw,480px);aspect-ratio:3/4;max-height:72vh;border:1px solid rgba(224,184,79,.35);border-radius:14px;overflow:hidden;background:#02101f;touch-action:none}
+  canvas{width:100%;height:100%;display:block}
+  #hud{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;padding:12px 16px;font-size:15px;letter-spacing:.08em;pointer-events:none;text-shadow:0 1px 6px #000}
+  #hud .depth{color:var(--azure)}
+  #hud .best{color:var(--gold)}
+  #fact{position:absolute;left:0;right:0;bottom:14px;text-align:center;font-size:14px;font-style:italic;color:var(--ink);opacity:0;transition:opacity .6s;pointer-events:none;text-shadow:0 1px 8px #000;padding:0 24px}
+  #overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:rgba(0,4,12,.55);text-align:center;padding:24px}
+  #overlay h2{font-size:26px;font-weight:normal}
+  #overlay p{color:var(--muted);font-size:15px;line-height:1.55;max-width:340px}
+  #overlay .score{font-size:40px;color:var(--azure)}
+  button{background:var(--gold);color:#000;border:none;border-radius:999px;padding:13px 34px;font-family:inherit;font-size:16px;letter-spacing:.06em;cursor:pointer}
+  button:hover{filter:brightness(1.1)}
+  .hidden{display:none!important}
+  footer{max-width:560px;text-align:center;color:var(--muted);font-size:14px;line-height:1.6;padding:18px}
+  footer a{color:var(--gold)}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="https://oddservable.com/"><b>ODD</b>SERVABLE</a>
+  <nav><a href="https://oddservable.com/play/">Play</a><a href="https://oddservable.com/episodes/">Episodes</a><a href="https://oddservable.com/merch/">Merch</a></nav>
+</header>
+<h1>The Azure Dive<span class="q">?</span></h1>
+<p class="sub">You are a photon entering the ocean. Water absorbs red light first, then orange, then yellow — only azure survives the deep. Steer with mouse, touch, or arrow keys. Dodge the plankton. How deep can you go?</p>
+<div id="wrap">
+  <canvas id="game"></canvas>
+  <div id="hud"><span class="depth" id="depth">0 m</span><span class="best" id="best"></span></div>
+  <div id="fact"></div>
+  <div id="overlay">
+    <h2 id="ovTitle">Ready to dive?</h2>
+    <div class="score hidden" id="ovScore"></div>
+    <p id="ovText">Sunlight enters the ocean white. The deeper it goes, the more colors the water eats — until only blue is left. That is why the ocean is blue. It is not the sky.</p>
+    <button id="startBtn">Dive</button>
+  </div>
+</div>
+<footer>
+  The science: <a href="https://oddservable.com/episodes/why-is-the-ocean-blue/">Why is the ocean blue? It's not the sky</a> — the long-form episode.<br>
+  One why a day · <a href="https://www.youtube.com/@oddservable">youtube.com/@oddservable</a>
+</footer>
+<script>
+(function(){
+"use strict";
+var wrap=document.getElementById('wrap'),cv=document.getElementById('game'),ctx=cv.getContext('2d');
+var depthEl=document.getElementById('depth'),bestEl=document.getElementById('best'),factEl=document.getElementById('fact');
+var overlay=document.getElementById('overlay'),ovTitle=document.getElementById('ovTitle'),ovText=document.getElementById('ovText'),ovScore=document.getElementById('ovScore'),startBtn=document.getElementById('startBtn');
+var W=0,H=0,DPR=Math.min(window.devicePixelRatio||1,2);
+function resize(){var r=wrap.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*DPR;cv.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0);}
+window.addEventListener('resize',resize);resize();
+
+// Absorption stages: depth(m) -> photon color + fact. Real order: red ~5m, orange ~15m, yellow ~30m, green ~60m, azure survives.
+var STAGES=[
+ {d:0,  c:[255,246,220], name:'white sunlight', fact:'Sunlight enters the ocean white — every color at once.'},
+ {d:5,  c:[255,120,90],  name:'red absorbed',   fact:'5 m: water has eaten the red light first.'},
+ {d:15, c:[255,170,80],  name:'orange absorbed',fact:'15 m: orange is gone too.'},
+ {d:30, c:[240,220,110], name:'yellow absorbed',fact:'30 m: yellow fades. The water is choosing blue.'},
+ {d:60, c:[110,220,170], name:'green fading',   fact:'60 m: even green is being absorbed now.'},
+ {d:110,c:[77,184,255],  name:'azure',          fact:'110 m: only azure light survives. This is the ocean\'s true color.'},
+ {d:200,c:[40,110,255],  name:'deep blue',      fact:'200 m: the twilight zone. Blue is all that is left.'},
+ {d:350,c:[20,60,200],   name:'the deep',       fact:'350 m: almost no sunlight reaches here at all.'}
+];
+function stageColor(depth){
+  var i=0;while(i<STAGES.length-1&&depth>=STAGES[i+1].d)i++;
+  var a=STAGES[i],b=STAGES[Math.min(i+1,STAGES.length-1)];
+  var t=b.d>a.d?Math.min(1,(depth-a.d)/(b.d-a.d)):0;
+  return {i:i,rgb:[0,1,2].map(function(k){return Math.round(a.c[k]+(b.c[k]-a.c[k])*t);})};
+}
+
+var playing=false,depth=0,speed=0,px=0,py=0,tx=0,keys={},plankton=[],orbs=[],bubbles=[],trail=[],lastStage=-1,spawnT=0,orbT=0,shake=0;
+var best=0;try{best=parseInt(localStorage.getItem('azureDiveBest')||'0',10)||0;}catch(e){}
+if(best>0)bestEl.textContent='Best '+best+' m';
+
+function reset(){
+  depth=0;speed=2.2;px=tx=W/2;py=H*0.62;plankton=[];orbs=[];trail=[];lastStage=-1;spawnT=0;orbT=1.2;shake=0;
+  bubbles=[];for(var i=0;i<40;i++)bubbles.push({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*2.4,s:.3+Math.random()*.9});
+}
+function showFact(txt){factEl.textContent=txt;factEl.style.opacity=1;clearTimeout(showFact.t);showFact.t=setTimeout(function(){factEl.style.opacity=0;},3400);}
+
+function spawnPlankton(){
+  var n=1+(depth>120?1:0)+(depth>260&&Math.random()<.6?1:0);
+  for(var i=0;i<n;i++)plankton.push({x:20+Math.random()*(W-40),y:-30-Math.random()*60,r:13+Math.random()*15,ph:Math.random()*6.28,drift:(Math.random()-.5)*.7});
+}
+function spawnOrb(){orbs.push({x:26+Math.random()*(W-52),y:-24,r:8,ph:Math.random()*6.28});}
+
+var last=0;
+function frame(ts){
+  requestAnimationFrame(frame);
+  var dt=Math.min(.033,(ts-last)/1000||.016);last=ts;
+  // background: surface light to deep navy by depth
+  var t=Math.min(1,depth/320);
+  var top=[6+40*(1-t),60*(1-t)+14,110*(1-t)+34],bot=[2,10+16*(1-t),26+30*(1-t)];
+  var g=ctx.createLinearGradient(0,0,0,H);
+  g.addColorStop(0,'rgb('+top.map(Math.round).join(',')+')');
+  g.addColorStop(1,'rgb('+bot.map(Math.round).join(',')+')');
+  ctx.save();
+  if(shake>0){ctx.translate((Math.random()-.5)*shake,(Math.random()-.5)*shake);shake*=.85;if(shake<.4)shake=0;}
+  ctx.fillStyle=g;ctx.fillRect(-12,-12,W+24,H+24);
+  // god rays near surface
+  if(t<.85){ctx.globalAlpha=.10*(1-t);ctx.fillStyle='#bfe6ff';
+    for(var i=0;i<5;i++){var rx=W*(.12+i*.19)+Math.sin(ts/2400+i)*14;ctx.beginPath();ctx.moveTo(rx,0);ctx.lineTo(rx+26,0);ctx.lineTo(rx+70,H*.75);ctx.lineTo(rx-10,H*.75);ctx.closePath();ctx.fill();}
+    ctx.globalAlpha=1;}
+  // bubbles
+  ctx.strokeStyle='rgba(190,225,255,.35)';ctx.lineWidth=1;
+  bubbles.forEach(function(b){b.y-=(b.s+(playing?speed*.55:0))*dt*60*.016*3;if(b.y<-6){b.y=H+6;b.x=Math.random()*W;}
+    ctx.beginPath();ctx.arc(b.x+Math.sin(ts/700+b.r*9)*2,b.y,b.r,0,6.29);ctx.stroke();});
+
+  if(playing){
+    depth+=speed*dt*3.1; speed=Math.min(6.4,2.2+depth/95);
+    if(keys.ArrowLeft||keys.a)tx-=420*dt;
+    if(keys.ArrowRight||keys.d)tx+=420*dt;
+    tx=Math.max(16,Math.min(W-16,tx));
+    px+=(tx-px)*Math.min(1,dt*11);
+    depthEl.textContent=Math.floor(depth)+' m';
+    var sc=stageColor(depth);
+    if(sc.i!==lastStage){lastStage=sc.i;showFact(STAGES[sc.i].fact);}
+    spawnT-=dt; if(spawnT<=0){spawnPlankton();spawnT=Math.max(.42,1.05-depth/420);}
+    orbT-=dt; if(orbT<=0){spawnOrb();orbT=2.4+Math.random()*2.2;}
+    // trail
+    trail.push({x:px,y:py});if(trail.length>16)trail.shift();
+    // orbs: collect = brief speed+score depth bonus
+    orbs=orbs.filter(function(o){o.y+=speed*dt*60*.9;o.ph+=dt*4;
+      var dx=o.x-px,dy=o.y-py;
+      if(dx*dx+dy*dy<(o.r+13)*(o.r+13)){depth+=6;showFact('+6 m — scattered light, caught.');return false;}
+      return o.y<H+30;});
+    // plankton: collision ends dive
+    var dead=false;
+    plankton=plankton.filter(function(p){p.y+=speed*dt*60*.92;p.x+=Math.sin(ts/900+p.ph)*.5+p.drift;
+      var dx=p.x-px,dy=p.y-py,rr=p.r*.82+10;
+      if(dx*dx+dy*dy<rr*rr)dead=true;
+      return p.y<H+50;});
+    if(dead){gameOver();}
+    // draw orbs
+    orbs.forEach(function(o){var pul=1+Math.sin(o.ph)*.18;
+      var og=ctx.createRadialGradient(o.x,o.y,0,o.x,o.y,o.r*2.6*pul);
+      og.addColorStop(0,'rgba(255,240,190,.95)');og.addColorStop(.4,'rgba(224,184,79,.55)');og.addColorStop(1,'rgba(224,184,79,0)');
+      ctx.fillStyle=og;ctx.beginPath();ctx.arc(o.x,o.y,o.r*2.6*pul,0,6.29);ctx.fill();});
+    // draw plankton
+    plankton.forEach(function(p){
+      ctx.fillStyle='rgba(16,42,34,.92)';ctx.strokeStyle='rgba(120,220,170,.5)';ctx.lineWidth=1.4;
+      ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,6.29);ctx.fill();ctx.stroke();
+      ctx.strokeStyle='rgba(120,220,170,.35)';
+      for(var s=0;s<8;s++){var a=s/8*6.29+Math.sin(ts/600+p.ph)*.15;
+        ctx.beginPath();ctx.moveTo(p.x+Math.cos(a)*p.r,p.y+Math.sin(a)*p.r);
+        ctx.lineTo(p.x+Math.cos(a)*(p.r+7),p.y+Math.sin(a)*(p.r+7));ctx.stroke();}
+      ctx.fillStyle='rgba(160,255,205,.8)';ctx.beginPath();ctx.arc(p.x-p.r*.3,p.y-p.r*.25,2.2,0,6.29);ctx.fill();});
+    // trail + photon
+    var rgb=sc.rgb,col='rgb('+rgb.join(',')+')';
+    for(var ti=0;ti<trail.length;ti++){var tp=trail[ti],f=ti/trail.length;
+      ctx.fillStyle='rgba('+rgb.join(',')+','+(f*.34)+')';
+      ctx.beginPath();ctx.arc(tp.x,tp.y+ (trail.length-ti)*1.6,3+f*7,0,6.29);ctx.fill();}
+    var pg=ctx.createRadialGradient(px,py,0,px,py,34);
+    pg.addColorStop(0,'rgba(255,255,255,.98)');pg.addColorStop(.25,'rgba('+rgb.join(',')+',.9)');pg.addColorStop(1,'rgba('+rgb.join(',')+',0)');
+    ctx.fillStyle=pg;ctx.beginPath();ctx.arc(px,py,34,0,6.29);ctx.fill();
+    ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(px,py,6.5,0,6.29);ctx.fill();
+    ctx.strokeStyle=col;ctx.lineWidth=2;ctx.beginPath();ctx.arc(px,py,10.5,0,6.29);ctx.stroke();
+  }
+  ctx.restore();
+}
+requestAnimationFrame(frame);
+
+function gameOver(){
+  playing=false;shake=14;
+  var d=Math.floor(depth),isBest=d>best;
+  if(isBest){best=d;try{localStorage.setItem('azureDiveBest',String(best));}catch(e){}bestEl.textContent='Best '+best+' m';}
+  var sc=stageColor(depth);
+  ovTitle.textContent='Absorbed at '+d+' m';
+  ovScore.textContent=d+' m';ovScore.classList.remove('hidden');
+  ovText.textContent=(isBest?'New best dive. ':'')+'Your light died as '+STAGES[sc.i].name+'. '+
+    (d>=110?'You reached the azure — the color the ocean keeps.':'Reach 110 m to become azure, the color the ocean keeps.');
+  startBtn.textContent='Dive again';
+  overlay.classList.remove('hidden');
+}
+function start(){reset();playing=true;overlay.classList.add('hidden');ovScore.classList.add('hidden');}
+startBtn.addEventListener('click',start);
+
+function pointerX(e){var r=wrap.getBoundingClientRect();var cx=(e.touches?e.touches[0].clientX:e.clientX);tx=cx-r.left;}
+wrap.addEventListener('mousemove',pointerX);
+wrap.addEventListener('touchmove',function(e){pointerX(e);e.preventDefault();},{passive:false});
+wrap.addEventListener('touchstart',function(e){pointerX(e);},{passive:true});
+window.addEventListener('keydown',function(e){keys[e.key]=true;if((e.key===' '||e.key==='Enter')&&!playing)start();});
+window.addEventListener('keyup',function(e){keys[e.key]=false;});
+reset();
+})();
+</script>
+</body>
+</html>
