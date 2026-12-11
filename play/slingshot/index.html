@@ -76,10 +76,10 @@
   <nav><a href="https://oddservable.com/play/">All games</a><a href="https://oddservable.com/episodes/">Episodes</a><a href="https://oddservable.com/merch/">Merch</a></nav>
 </header>
 <h1>Sling<span class="q">shot</span></h1>
-<p class="sub">Steer with your finger, mouse, or arrow keys. Skim a planet and its gravity bends your path and flings you faster. Dodge the asteroids — three hits and the probe is scrap.</p>
+<p class="sub">Steer with your finger, mouse, or arrow keys. Skim a planet and its gravity bends your path and flings you faster. Tap or press Space to shoot asteroids (+25). Catch golden light (+50), sling a planet (+100). Three hits and the probe is scrap.</p>
 <div id="wrap">
   <canvas id="game" width="480" height="640"></canvas>
-  <div id="hud"><span id="dist">0 km</span><span id="speed"></span><span id="best"></span></div>
+  <div id="hud"><span id="dist">0 km</span><span id="pts" style="color:#f1c45f;font-weight:bold">0 pts</span><span id="speed"></span><span id="best"></span></div>
   <div id="fact"></div>
   <div id="overlay">
     <div class="big" id="ovTitle">Deep space, no fuel</div>
@@ -96,7 +96,7 @@
   var cv=document.getElementById('game'),ctx=cv.getContext('2d');
   var W=480,H=640;
   var distEl=document.getElementById('dist'),speedEl=document.getElementById('speed'),
-      bestEl=document.getElementById('best'),factEl=document.getElementById('fact'),
+      bestEl=document.getElementById('best'),factEl=document.getElementById('fact'),ptsEl=document.getElementById('pts'),
       overlay=document.getElementById('overlay'),ovTitle=document.getElementById('ovTitle'),
       ovText=document.getElementById('ovText'),ovBtn=document.getElementById('ovBtn');
   var best=parseFloat(localStorage.getItem('odd-sling-best')||0);
@@ -118,19 +118,20 @@
     if(i!==factIdx){factIdx=i;factEl.textContent=FACTS[i][1];}
   }
 
-  var probe,planets,rocks,orbs,stars,trail,rings,state,dist,boost,hull,frame,shake,target,keys,invuln,slings;
+  var probe,planets,rocks,orbs,stars,trail,rings,state,dist,boost,hull,frame,shake,target,keys,invuln,slings,points,bolts,parts,popups,fireCd,firing;
+  var bestPts=parseInt(localStorage.getItem('odd-sling-points')||0,10);
   var PLANET_COLORS=[['#e8b06a','#b06a2e'],['#7fd0ff','#2a6fb0'],['#f2d38a','#c29a3a'],['#c9a2ff','#6a3fb0'],['#8affd1','#2a9e72']];
   function reset(){
     probe={x:W/2,y:H-130,vx:0,vy:0,r:11,angle:-Math.PI/2};
     target={x:W/2,y:H-130};
-    planets=[];rocks=[];orbs=[];trail=[];rings=[];
+    planets=[];rocks=[];orbs=[];trail=[];rings=[];bolts=[];parts=[];popups=[];points=0;fireCd=0;firing=false;
     dist=0;boost=0;hull=3;frame=0;shake=0;invuln=0;slings=0;factIdx=-1;keys={};
     stars=[];
     for(var i=0;i<110;i++)stars.push({x:Math.random()*W,y:Math.random()*H,s:Math.random()*1.8+.4,v:.4+Math.random()*1.6});
     setFact(0);updateHud();
   }
   function updateHud(){
-    distEl.textContent=Math.round(dist).toLocaleString()+' km';
+    distEl.textContent=Math.round(dist).toLocaleString()+' km';ptsEl.textContent=points.toLocaleString()+' pts';
     speedEl.textContent='♥'.repeat(Math.max(0,hull))+(boost>.15?' · BOOST':'');
   }
   function scrollSpeed(){ return 2.4+Math.min(3.4,dist/16000)+boost*3.2; }
@@ -148,7 +149,8 @@
     state='over';shake=16;
     if(dist>best){best=dist;try{localStorage.setItem('odd-sling-best',best);}catch(e){}showBest();}
     ovTitle.textContent='Probe lost 💥';
-    ovText.textContent='You travelled '+Math.round(dist).toLocaleString()+' km with '+slings+' gravity slingshot'+(slings===1?'':'s')+'. Best: '+Math.round(best).toLocaleString()+' km.';
+    if(points>bestPts){bestPts=points;try{localStorage.setItem('odd-sling-points',bestPts);}catch(e){}}
+    ovText.textContent='You travelled '+Math.round(dist).toLocaleString()+' km, scored '+points.toLocaleString()+' pts with '+slings+' gravity slingshot'+(slings===1?'':'s')+'. Best: '+Math.round(best).toLocaleString()+' km · '+bestPts.toLocaleString()+' pts.';
     ovBtn.textContent='Launch again';
     setTimeout(function(){overlay.hidden=false;},500);
   }
@@ -217,6 +219,20 @@
       ctx.strokeStyle='#E0B84F';ctx.lineWidth=3;
       ctx.beginPath();ctx.arc(r.x,r.y,r.r,0,6.29);ctx.stroke();ctx.restore();
     });
+    // bolts
+    bolts.forEach(function(b){
+      ctx.save();ctx.shadowColor='rgba(127,208,255,.95)';ctx.shadowBlur=12;
+      ctx.strokeStyle='#bfe9ff';ctx.lineWidth=3.4;ctx.lineCap='round';
+      ctx.beginPath();ctx.moveTo(b.x-b.vx*1.6,b.y-b.vy*1.6);ctx.lineTo(b.x,b.y);ctx.stroke();ctx.restore();
+    });
+    parts.forEach(function(p){
+      ctx.save();ctx.globalAlpha=Math.max(0,p.life/26);ctx.fillStyle=p.c;
+      ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,6.29);ctx.fill();ctx.restore();
+    });
+    popups.forEach(function(p){
+      ctx.save();ctx.globalAlpha=Math.min(1,p.life/22);ctx.fillStyle='#f1c45f';
+      ctx.font='bold 15px Georgia';ctx.textAlign='center';ctx.fillText(p.t,p.x,p.y);ctx.restore();
+    });
     // probe
     if(!(invuln>0&&Math.floor(frame/4)%2===0)){
       ctx.save();ctx.translate(probe.x,probe.y);ctx.rotate(probe.angle+Math.PI/2);
@@ -259,7 +275,7 @@
           var pull=(1-d/reach)*1.15;
           ax+=dx/d*pull; ay+=dy/d*pull;
           if(d<p.r+34&&!p.slung){
-            p.slung=true;slings++;boost=1;
+            p.slung=true;slings++;boost=1;points+=100;popups.push({x:probe.x,y:probe.y-24,t:'+100 SLING',life:44});
             rings.push({x:probe.x,y:probe.y,r:10});
             dist+=400;
           }
@@ -281,6 +297,29 @@
       if(trail.length>26)trail.shift();
       boost=Math.max(0,boost-.006);
       if(invuln>0)invuln--;
+      if(fireCd>0)fireCd--;
+      if(firing&&fireCd<=0){
+        fireCd=11;
+        bolts.push({x:probe.x+Math.cos(probe.angle)*16,y:probe.y+Math.sin(probe.angle)*16,
+          vx:Math.cos(probe.angle)*11,vy:Math.sin(probe.angle)*11-3});
+      }
+      bolts=bolts.filter(function(b){
+        b.x+=b.vx;b.y+=b.vy;
+        for(var ri=0;ri<rocks.length;ri++){
+          var rk=rocks[ri];
+          if(Math.hypot(rk.x-b.x,rk.y-b.y)<rk.r+5){
+            var gain=rk.r>21?50:25;points+=gain;
+            popups.push({x:rk.x,y:rk.y-14,t:'+'+gain,life:40});
+            for(var pi=0;pi<14;pi++){var pa=Math.random()*6.28,ps=1+Math.random()*3.4;
+              parts.push({x:rk.x,y:rk.y,vx:Math.cos(pa)*ps,vy:Math.sin(pa)*ps,r:1.4+Math.random()*2.6,life:26,c:pi%3?'#c9b8a3':'#f1c45f'});}
+            rocks.splice(ri,1);shake=Math.max(shake,4);
+            return false;
+          }
+        }
+        return b.x>-20&&b.x<W+20&&b.y>-30&&b.y<H+20;
+      });
+      parts=parts.filter(function(p){p.x+=p.vx;p.y+=p.vy+sp*.4;p.vx*=.94;p.vy*=.94;return --p.life>0;});
+      popups=popups.filter(function(p){p.y-=.8;return --p.life>0;});
       dist+=sp*9*(1+boost);
       if(frame%170===0)spawnPlanet();
       if(frame%64===0)spawnRock();
@@ -299,7 +338,7 @@
       orbs=orbs.filter(function(o){
         o.y+=sp;
         if(Math.hypot(o.x-probe.x,o.y-probe.y)<o.r+probe.r+6){
-          dist+=600;rings.push({x:o.x,y:o.y,r:8});
+          dist+=600;points+=50;popups.push({x:o.x,y:o.y-16,t:'+50',life:40});rings.push({x:o.x,y:o.y,r:8});
           return false;
         }
         return o.y<H+30;
@@ -325,13 +364,15 @@
   wrap.addEventListener('pointerdown',function(e){
     if(e.target===ovBtn||state!=='playing')return;
     e.preventDefault();
-    var p=pos(e);target.x=p.x;target.y=p.y-56;
+    var p=pos(e);target.x=p.x;target.y=p.y-56;firing=true;
   });
+  addEventListener('pointerup',function(){firing=false;});
+  wrap.addEventListener('pointerleave',function(){firing=false;});
   addEventListener('keydown',function(e){
     if(e.code.indexOf('Arrow')===0){e.preventDefault();keys[e.code]=true;}
-    if(e.code==='Space'&&state!=='playing'){e.preventDefault();start();}
+    if(e.code==='Space'){e.preventDefault();if(state==='playing')firing=true;else start();}
   });
-  addEventListener('keyup',function(e){keys[e.code]=false;});
+  addEventListener('keyup',function(e){keys[e.code]=false;if(e.code==='Space')firing=false;});
   function start(){reset();state='playing';overlay.hidden=true;}
   ovBtn.addEventListener('click',start);
 
