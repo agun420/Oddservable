@@ -413,3 +413,9 @@ a:hover .rf-roll i,button:hover .rf-roll i{transform:translateY(-1.25em)}
 .rf-flap b.flip{animation:rfFlap .32s ease}
 @keyframes rfFlap{0%{transform:rotateX(0)}45%{transform:rotateX(-72deg)}100%{transform:rotateX(0)}}
 @media (prefers-reduced-motion:reduce){.rf-roll i{transition:none!important}.rf-flap b.flip{animation:none!important}}
+
+/* Concentric radius: inner = outer - border - padding, never below half the outer */
+.feature .game-btn,.feature .shop-btn{border-radius:14px!important} /* 28px card, floor is half */
+.newsletter .nl-btn{border-radius:11px!important}                   /* 22px card */
+.card .buy{border-radius:7px!important}                             /* 14px shop card */
+.qv-card img{border-radius:10px!important}
