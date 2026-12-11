@@ -211,3 +211,32 @@ body.bg-paused .bg-toggle::before{content:"○"}
 .topbar:has(.navlinks){flex-direction:column!important; align-items:center!important; gap:12px!important}
 .navlinks{flex-wrap:nowrap!important}
 @media (max-width:640px){.navlinks{flex-wrap:wrap!important}}
+
+/* ---------- Sticky ribbon: it travels, then condenses ---------- */
+.soc-ribbon{
+  position:sticky!important; top:0; z-index:60;
+  background:rgba(13,12,10,.88)!important;
+  backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+  transition:padding .25s ease,box-shadow .25s ease;
+}
+.soc-ribbon.rf-scrolled{
+  padding-top:4px!important; padding-bottom:4px!important; min-height:42px;
+  box-shadow:0 10px 30px rgba(0,0,0,.55);
+}
+header.topbar,body>header{
+  position:sticky; top:0; z-index:60;
+  background:rgba(13,12,10,.88);
+  backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+  transition:padding .25s ease,box-shadow .25s ease;
+}
+header.topbar.rf-scrolled,body>header.rf-scrolled{box-shadow:0 10px 30px rgba(0,0,0,.55)}
+#pullLight{z-index:90!important}
+#pullLight:focus-visible{outline:2px solid var(--rf-gold-hi); outline-offset:4px; border-radius:8px}
+@media (prefers-reduced-motion:reduce){.soc-ribbon,header.topbar,body>header{transition:none}}
+.topbar:has(nav.links){position:sticky; top:0; z-index:60; background:rgba(13,12,10,.88); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); padding-top:8px; padding-bottom:8px}
+@media (max-width:640px){
+  .navlinks:has(>a:nth-child(5):last-child){grid-template-columns:repeat(5,auto); gap:2px 13px!important}
+  .navlinks:has(>a:nth-child(4):last-child){grid-template-columns:repeat(4,auto); gap:2px 16px!important}
+  .navlinks a{font-size:10.5px!important; letter-spacing:.13em!important}
+}
+@media (max-width:640px){.navlinks a{white-space:nowrap}}
