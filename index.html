@@ -226,6 +226,32 @@ footer{padding-bottom:40px}
 .soc-ribbon .ic-svg{width:17px;height:17px;fill:none!important}
 .soc-ribbon a{align-items:center}
 </style>
+<style id="infinite-scroll">
+/* Infinite whys feed — Dec 11, 2026 */
+#more-whys{max-width:1080px;margin:44px auto 0;padding:0 clamp(14px,3vw,24px)}
+#more-whys .mw-head{text-align:center;margin-bottom:26px}
+#more-whys .mw-kicker{font:600 11px system-ui,sans-serif;letter-spacing:.34em;text-transform:uppercase;color:#f0bd51}
+#more-whys h2{font-family:Georgia,serif;font-weight:400;font-size:clamp(30px,4.4vw,46px);margin:10px 0 6px}
+#more-whys .mw-sub{font:italic 16px Georgia,serif;color:#cfc7ae}
+.mw-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px}
+.mw-card{display:block;text-decoration:none;color:#f7f0df;border-radius:22px;overflow:hidden;background:rgba(255,255,255,.04);
+  border:1px solid rgba(247,240,223,.14);transition:transform .3s,border-color .3s,box-shadow .3s;
+  opacity:0;transform:translateY(24px)}
+.mw-card.in{opacity:1;transform:none}
+.mw-card:hover{transform:translateY(-6px);border-color:rgba(224,184,79,.65);box-shadow:0 26px 54px rgba(0,0,0,.55)}
+.mw-card img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.mw-card .mw-body{padding:16px 18px 18px}
+.mw-card .mw-num{font:600 10.5px system-ui,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:#f0bd51}
+.mw-card h3{font-family:Georgia,serif;font-weight:400;font-size:20px;line-height:1.3;margin:7px 0 10px}
+.mw-card .mw-go{font:600 11.5px system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#7fd0ff}
+#mw-sentinel{height:60px;display:flex;align-items:center;justify-content:center;color:#cfc7ae;
+  font:italic 15px Georgia,serif;padding:26px 0 10px}
+.mw-dots span{display:inline-block;width:7px;height:7px;border-radius:50%;background:#f1c45f;margin:0 3px;animation:mwp 1s infinite alternate}
+.mw-dots span:nth-child(2){animation-delay:.18s}.mw-dots span:nth-child(3){animation-delay:.36s}
+@keyframes mwp{from{opacity:.25;transform:translateY(0)}to{opacity:1;transform:translateY(-5px)}}
+@media (max-width:640px){.mw-grid{grid-template-columns:1fr 1fr;gap:12px}.mw-card h3{font-size:16px}.mw-card .mw-body{padding:12px 13px 14px}}
+@media (prefers-reduced-motion:reduce){.mw-card{opacity:1;transform:none;transition:none}.mw-dots span{animation:none}}
+</style>
 </head><header>
 <style>
   .soc-ribbon { display:flex; align-items:center; justify-content:center; gap:16px; flex-wrap:wrap; padding:10px 14px 9px; background:rgba(16,15,13,.92); border-bottom:1px solid rgba(247,240,223,.09); font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
@@ -316,7 +342,16 @@ footer{padding-bottom:40px}
   .nl-btn:active { transform: translateY(2px); box-shadow: 0 2px 0 #8a6a14; }
   @media (max-width: 560px) { .nl-btn { width: 100%; box-sizing: border-box; } }
 </style>
-<section class="features"><div class="feature"><h2>Play the Why</h2><p>Dive a photon into the azure, sling a probe around planets, or face eighteen questions with three lives.</p><a class="game-btn" href="https://oddservable.com/play/"><span class="gb-q" aria-hidden="true">?</span> Play the games</a></div><div class="feature"><h2>The Science Shelf</h2><p>Kits, scopes, books and courses we would happily give a friend.</p><ul class="shelf-list"><li>Hands-on science kits</li><li>Microscopes &amp; telescopes</li><li>Books that bend your brain</li><li>Courses &amp; curious streaming</li></ul><a class="shop-btn" href="https://oddservable.com/shop/">Browse the shelf <span aria-hidden="true">→</span></a></div></section></main><footer><p class="pub-byline-home">By Oddservable Science · Every claim checked against two published sources</p><p class="pub-colophon">Oddservable Science is an independent science publication — one question a day.</p><nav aria-label="Channel and store"><a href="https://www.youtube.com/@oddservable">YouTube</a><a href="https://www.facebook.com/bygonedaily">Facebook</a><a href="https://www.instagram.com/oddservable">Instagram</a><a href="https://www.pinterest.com/oddservable">Pinterest</a><a href="https://oddservable.com/merch/">Buy merch</a><a href="https://oddservable.com/support/">Support</a></nav></footer>
+<section class="features"><div class="feature"><h2>Play the Why</h2><p>Dive a photon into the azure, sling a probe around planets, or face eighteen questions with three lives.</p><a class="game-btn" href="https://oddservable.com/play/"><span class="gb-q" aria-hidden="true">?</span> Play the games</a></div><div class="feature"><h2>The Science Shelf</h2><p>Kits, scopes, books and courses we would happily give a friend.</p><ul class="shelf-list"><li>Hands-on science kits</li><li>Microscopes &amp; telescopes</li><li>Books that bend your brain</li><li>Courses &amp; curious streaming</li></ul><a class="shop-btn" href="https://oddservable.com/shop/">Browse the shelf <span aria-hidden="true">→</span></a></div></section><section id="more-whys" aria-label="More questions, endless">
+  <div class="mw-head">
+    <p class="mw-kicker">Keep scrolling</p>
+    <h2>More whys, forever</h2>
+    <p class="mw-sub">Every question we have answered — dealt again in a new order, endlessly.</p>
+  </div>
+  <div class="mw-grid" id="mwGrid"></div>
+  <div id="mw-sentinel"><span class="mw-dots" aria-hidden="true"><span></span><span></span><span></span></span></div>
+</section>
+</main><footer><p class="pub-byline-home">By Oddservable Science · Every claim checked against two published sources</p><p class="pub-colophon">Oddservable Science is an independent science publication — one question a day.</p><nav aria-label="Channel and store"><a href="https://www.youtube.com/@oddservable">YouTube</a><a href="https://www.facebook.com/bygonedaily">Facebook</a><a href="https://www.instagram.com/oddservable">Instagram</a><a href="https://www.pinterest.com/oddservable">Pinterest</a><a href="https://oddservable.com/merch/">Buy merch</a><a href="https://oddservable.com/support/">Support</a></nav></footer>
 <style>
   .fx-flip { animation: fxFlip .45s ease; }
   @keyframes fxFlip { from { opacity:0; transform: rotateX(65deg) translateY(8px); } to { opacity:1; transform: rotateX(0) translateY(0); } }
@@ -833,6 +868,50 @@ document.querySelector('#shuffle').addEventListener('click',()=>{current=(curren
       });
       b.addEventListener('pointerleave',function(){b.style.transform=''});
     });
+  }
+})();
+</script>
+<script>
+(function(){
+  var grid=document.getElementById('mwGrid'), sentinel=document.getElementById('mw-sentinel');
+  if(!grid||!sentinel||typeof episodes==='undefined')return;
+  var deck=[], dealt=0, loading=false;
+  function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+  function refill(){deck=shuffle(episodes.slice())}
+  refill();
+  function card(ep){
+    dealt++;
+    var a=document.createElement('a');
+    a.className='mw-card';
+    a.href='https://oddservable.com/episodes/'+ep[1]+'/';
+    a.innerHTML='<img loading="lazy" alt="" src="https://i.ytimg.com/vi/'+ep[2]+'/hqdefault.jpg">'+
+      '<div class="mw-body"><span class="mw-num">Why No. '+dealt+'</span><h3></h3>'+
+      '<span class="mw-go">Read the answer \u2192</span></div>';
+    a.querySelector('h3').textContent=ep[0];
+    return a;
+  }
+  function batch(){
+    if(loading)return; loading=true;
+    var frag=document.createDocumentFragment(), cards=[];
+    for(var i=0;i<6;i++){
+      if(!deck.length)refill();
+      var c=card(deck.pop()); cards.push(c); frag.appendChild(c);
+    }
+    grid.appendChild(frag);
+    requestAnimationFrame(function(){requestAnimationFrame(function(){
+      cards.forEach(function(c,i){setTimeout(function(){c.classList.add('in')},i*70)});
+      loading=false;
+    })});
+  }
+  batch(); batch();
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(es){
+      if(es[0].isIntersecting)batch();
+    },{rootMargin:'900px 0px'}).observe(sentinel);
+  }else{
+    addEventListener('scroll',function(){
+      if(innerHeight+scrollY>document.body.scrollHeight-1200)batch();
+    },{passive:true});
   }
 })();
 </script>
