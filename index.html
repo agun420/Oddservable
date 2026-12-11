@@ -226,6 +226,7 @@ footer{padding-bottom:40px}
 .soc-ribbon .ic-svg{width:17px;height:17px;fill:none!important}
 .soc-ribbon a{align-items:center}
 </style>
+<link rel="stylesheet" href="refine.css">
 </head><header>
 <style>
   .soc-ribbon { display:flex; align-items:center; justify-content:center; gap:16px; flex-wrap:wrap; padding:10px 14px 9px; background:rgba(16,15,13,.92); border-bottom:1px solid rgba(247,240,223,.09); font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
@@ -456,7 +457,7 @@ document.querySelector('#shuffle').addEventListener('click',()=>{current=(curren
   <source src="https://images-assets.nasa.gov/video/Earth%20Views%20from%20the%20International%20Space%20Station/Earth%20Views%20from%20the%20International%20Space%20Station~mobile.mp4" type="video/mp4">
 </video>
 <div class="bg-shade" aria-hidden="true"></div>
-<button class="bg-toggle" type="button">Pause space</button>
+<button class="bg-toggle" type="button" aria-label="Toggle the background stars" title="Background stars">Pause space</button>
 
 <script>
 (function () {
