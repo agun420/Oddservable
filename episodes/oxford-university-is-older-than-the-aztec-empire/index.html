@@ -133,6 +133,16 @@
 
   <p class="answer">Oxford University is older than the Aztec Empire. Students were learning at Oxford by ten ninety-six. The Aztec capital wasn&#x27;t founded until thirteen twenty-five. Two hundred twenty-nine years later. Oxford was already old when the Aztecs rose. And it outlived their empire too. The empire fell in fifteen twenty-one. Oxford is still teaching.</p>
 
+<div class="yt-watch vert" data-yt="i955mEjJF4s">
+  <button class="yt-facade" type="button" aria-label="Play the episode video on this page">
+    <img src="https://i.ytimg.com/vi/i955mEjJF4s/hqdefault.jpg" alt="Episode video cover" loading="lazy">
+    <span class="yt-play" aria-hidden="true">&#9654;</span>
+    <span class="yt-label">Watch it here</span>
+  </button>
+</div>
+
+  <p class="watch"><a href="https://www.youtube.com/shorts/i955mEjJF4s">Watch the episode</a></p>
+
   <section class="sources">
     <h2>Sources</h2>
     <ul>
@@ -282,5 +292,32 @@ document.querySelectorAll(".yt-watch").forEach(function (box) {
   .topics-row { display:grid; gap:12px; margin-top:14px; }
   @media (min-width:640px) { .topics-row { grid-template-columns:1fr 1fr; } }
 </style>
+<style id="pull-light">
+#pullLight{position:fixed;top:0;right:18px;z-index:80;width:34px;text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none}
+#pullLight .cord{width:2px;height:64px;background:linear-gradient(#8a7a3a,#c9a227);margin:0 auto;transition:height .18s ease}
+#pullLight.pulled .cord{height:88px}
+#pullLight .bulb{width:18px;height:18px;border-radius:50%;margin:2px auto 0;background:radial-gradient(circle at 40% 35%,#fff8dd,#e8c85a 55%,#8a6d1a);box-shadow:0 0 18px 6px rgba(232,200,90,.55);transition:all .3s ease}
+#pullLight .knob{width:8px;height:14px;border-radius:4px;background:#c9a227;margin:3px auto 0}
+#pullGlow{position:fixed;inset:0;pointer-events:none;z-index:79;opacity:0;transition:opacity .6s ease,background .6s ease}
+@media(max-width:640px){#pullLight{right:8px}#pullLight .cord{height:44px}#pullLight.pulled .cord{height:64px}}
+@media(prefers-reduced-motion:reduce){#pullLight .cord,#pullGlow{transition:none}}
+</style>
+<div id="pullGlow" aria-hidden="true"></div>
+<div id="pullLight" role="button" aria-label="Pull the light" title="Pull the light"><div class="cord"></div><div class="bulb"></div><div class="knob"></div></div>
+<script>
+(function(){
+ var modes=[
+  {name:'gold',glow:'radial-gradient(ellipse 90% 60% at 50% -10%,rgba(232,200,90,.28),transparent 65%)',bulb:'radial-gradient(circle at 40% 35%,#fff8dd,#e8c85a 55%,#8a6d1a)',shadow:'0 0 18px 6px rgba(232,200,90,.55)'},
+  {name:'azure',glow:'radial-gradient(ellipse 90% 60% at 50% -10%,rgba(64,156,255,.30),transparent 65%)',bulb:'radial-gradient(circle at 40% 35%,#eaf6ff,#5db2ff 55%,#14508f)',shadow:'0 0 18px 6px rgba(93,178,255,.55)'},
+  {name:'ember',glow:'radial-gradient(ellipse 90% 60% at 50% -10%,rgba(255,138,76,.26),transparent 65%)',bulb:'radial-gradient(circle at 40% 35%,#fff1e0,#ff9a52 55%,#8f3d0a)',shadow:'0 0 18px 6px rgba(255,154,82,.55)'},
+  {name:'off',glow:'none',bulb:'radial-gradient(circle at 40% 35%,#555,#333 60%,#1a1a1a)',shadow:'none'}
+ ];
+ var i=parseInt(localStorage.getItem('oddPullLight')||'0',10);if(isNaN(i)||i<0||i>3)i=0;
+ var el=document.getElementById('pullLight'),glow=document.getElementById('pullGlow'),bulb=el.querySelector('.bulb');
+ function apply(){var m=modes[i];glow.style.background=m.glow;glow.style.opacity=m.name==='off'?'0':'1';bulb.style.background=m.bulb;bulb.style.boxShadow=m.shadow;localStorage.setItem('oddPullLight',String(i))}
+ apply();
+ el.addEventListener('click',function(){el.classList.add('pulled');setTimeout(function(){el.classList.remove('pulled');i=(i+1)%modes.length;apply()},190)});
+})();
+</script>
 </body>
 </html>
