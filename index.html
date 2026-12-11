@@ -53,6 +53,91 @@
   header nav a,nav.links a,.topbar nav a{letter-spacing:.1em}
 }
 </style>
+<style id="cinematic-home">
+/* Cinematic homepage layer — Dec 11, 2026. Inspiration: premium agency reels.
+   Clean, sophisticated, each section its own visual world. */
+:root{--gold:#E0B84F;--gold2:#f1c45f;--ink:#f7f0df;--muted:#cfc7ae;--azure:#2ea8ff}
+body{background:#05070d}
+/* --- masthead: slim, glass, quiet --- */
+.soc-ribbon{background:rgba(5,7,13,.72)!important;backdrop-filter:blur(14px);border-bottom:1px solid rgba(247,240,223,.08)!important}
+header{border-bottom:none!important;padding-bottom:6px}
+header .brand{font-size:clamp(26px,4vw,38px)!important;letter-spacing:.22em!important}
+header nav{border-top:none!important;padding-top:8px!important;gap:10px!important;flex-wrap:wrap}
+header nav a{border:1px solid rgba(247,240,223,.22);border-radius:999px;padding:9px 18px!important;background:rgba(255,255,255,.03);transition:.25s}
+header nav a:hover{border-color:var(--gold);color:var(--gold2);background:rgba(224,184,79,.08)}
+/* --- hero: cinematic aurora scene --- */
+.hero{position:relative;border-bottom:none!important;padding:64px 20px 54px;overflow:hidden;border-radius:0 0 36px 36px;
+  background:
+   radial-gradient(60% 90% at 82% -10%,rgba(46,168,255,.34),transparent 60%),
+   radial-gradient(50% 80% at 8% 0%,rgba(224,184,79,.20),transparent 60%),
+   linear-gradient(180deg,rgba(4,10,24,.25),rgba(3,6,14,.88) 78%)}
+.hero::before{content:"";position:absolute;inset:-40% -10% auto;height:120%;pointer-events:none;
+  background:linear-gradient(105deg,transparent 30%,rgba(127,208,255,.16) 45%,rgba(224,184,79,.14) 55%,transparent 70%);
+  transform:rotate(-4deg);animation:aurora 9s ease-in-out infinite alternate}
+@keyframes aurora{from{transform:rotate(-4deg) translateX(-3%)}to{transform:rotate(-2deg) translateX(3%)}}
+.hero .label{display:inline-block;border:1px solid rgba(224,184,79,.55);color:var(--gold2)!important;border-radius:999px;padding:7px 16px;background:rgba(0,0,0,.35)}
+.hero h1{font-size:clamp(42px,7.2vw,84px)!important;line-height:1.04!important;letter-spacing:-.015em;text-wrap:balance;text-shadow:0 6px 44px rgba(0,0,0,.65)}
+.hero .lede{font-size:clamp(18px,2.2vw,22px)!important}
+.hero .actions{gap:14px!important;flex-wrap:wrap}
+.hero .primary{border-radius:999px!important;padding:16px 34px!important;font-size:16px;box-shadow:0 14px 38px rgba(224,184,79,.35);transition:.25s}
+.hero .primary:hover{transform:translateY(-2px);box-shadow:0 20px 46px rgba(224,184,79,.5)}
+.hero #shuffle{border-radius:999px!important;padding:16px 28px!important;background:rgba(255,255,255,.05)!important;border:1px solid rgba(247,240,223,.3)!important;color:var(--ink)!important;backdrop-filter:blur(8px);transition:.25s}
+.hero #shuffle:hover{border-color:var(--azure);color:#bfe3ff!important}
+.photo{border-radius:22px!important;border:1px solid rgba(224,184,79,.5)!important;outline:none!important;box-shadow:0 34px 80px rgba(0,0,0,.65)}
+/* --- main buttons: every destination, one row of glass pills --- */
+.main-btns{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:34px auto 4px;max-width:880px;position:relative;z-index:2}
+.main-btns a{display:inline-flex;align-items:center;gap:9px;padding:15px 26px;border-radius:999px;text-decoration:none;
+  font:600 14px system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);
+  background:rgba(255,255,255,.05);border:1px solid rgba(247,240,223,.25);backdrop-filter:blur(10px);transition:.25s}
+.main-btns a:hover{transform:translateY(-3px);border-color:var(--gold);background:rgba(224,184,79,.1);box-shadow:0 16px 36px rgba(0,0,0,.5)}
+.main-btns a .ic{font-size:17px}
+.main-btns a.hot{background:linear-gradient(180deg,#ffd970,#f1c45f);color:#171410;border-color:#8a6a14}
+.main-btns a.hot:hover{box-shadow:0 18px 42px rgba(224,184,79,.45)}
+/* --- archive: deep-navy department panel --- */
+#archive{margin:34px auto 0;max-width:1080px;background:linear-gradient(168deg,rgba(10,32,64,.88),rgba(4,14,32,.94));
+  border:1px solid rgba(94,178,255,.28);border-radius:30px;padding:36px clamp(20px,4vw,48px) 40px;box-shadow:0 34px 80px rgba(0,0,0,.55)}
+#archive .section{border-top:none!important;box-shadow:none}
+#archive .section h2{font-family:Georgia,serif!important;font-size:clamp(28px,3.6vw,40px)!important;font-weight:400;letter-spacing:0!important;text-transform:none!important}
+.ep-pick{border-top:1px solid rgba(127,208,255,.22)!important}
+#epPicker{border-radius:14px!important;background-color:rgba(255,255,255,.05)!important;border:1px solid rgba(127,208,255,.4)!important;padding:14px 16px!important;color:var(--ink)}
+.topic-chips{gap:10px!important}
+.topic-chips a{border:1px solid rgba(127,208,255,.4)!important;border-radius:999px!important;padding:11px 18px!important;margin:0!important;background:rgba(46,168,255,.06)!important;transition:.25s}
+.topic-chips a:hover{background:rgba(46,168,255,.18)!important;color:#bfe3ff!important;transform:translateY(-2px)}
+/* --- newsletter: the light section, editorial cream --- */
+.newsletter{margin:34px auto 0;max-width:1080px;background:linear-gradient(165deg,#f7f0df,#eadfc4)!important;border:none!important;
+  border-radius:30px!important;padding:52px clamp(22px,5vw,64px)!important;box-shadow:0 34px 80px rgba(0,0,0,.5)}
+.newsletter .nl-kicker{color:#8a6a14!important;letter-spacing:.34em}
+.newsletter h2{font-family:Georgia,serif;font-style:italic;font-weight:400;font-size:clamp(30px,4.4vw,48px);color:#171410;line-height:1.15}
+.newsletter .nl-sub{color:#4a4232!important;font:17px/1.65 Georgia,serif;max-width:52ch;margin-left:auto;margin-right:auto}
+.newsletter .nl-btn{display:inline-block;margin-top:10px;background:#171410;color:#f7f0df!important;border-radius:999px;padding:16px 36px;
+  font:600 14px system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;transition:.25s}
+.newsletter .nl-btn:hover{transform:translateY(-2px);box-shadow:0 18px 40px rgba(23,20,16,.35)}
+/* --- features: two different worlds --- */
+.features{gap:24px!important;margin-top:34px}
+.feature{border:none!important;border-radius:28px!important;padding:38px clamp(22px,3.4vw,40px) 36px!important;transition:.3s;overflow:hidden;position:relative}
+.feature:hover{transform:translateY(-5px)}
+.feature:first-child{background:linear-gradient(168deg,#0b3d6e,#062a52 45%,#02182f)!important;border:1px solid rgba(94,178,255,.5)!important;box-shadow:0 30px 70px rgba(0,40,90,.55)}
+.feature:first-child::after{content:"";position:absolute;left:0;right:0;bottom:0;height:9px;
+  background:linear-gradient(90deg,#ff4b3e,#ff8a2a,#ffd23e,#37d67a,#2ea8ff,#123a8f)}
+.feature:last-child{background:linear-gradient(168deg,#2b2108,#1c1505 55%,#0d0a02)!important;border:1px solid rgba(224,184,79,.45)!important;box-shadow:0 30px 70px rgba(60,44,0,.5)}
+.feature h2{font-size:clamp(30px,3.6vw,42px)!important}
+.game-btn,.shop-btn{border-radius:999px!important;padding:15px 32px!important}
+.shelf-list li::marker{color:var(--gold)}
+/* --- footer: quiet --- */
+footer{border-top:1px solid rgba(247,240,223,.16)!important;box-shadow:none;margin-top:44px;padding-bottom:96px}
+footer nav{gap:8px 22px;flex-wrap:wrap;justify-content:center}
+/* --- scroll reveal --- */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.25,1)}
+.rv.in{opacity:1;transform:none}
+@media (max-width:640px){
+  .hero{padding:44px 16px 42px;border-radius:0 0 26px 26px}
+  .main-btns{gap:9px}
+  .main-btns a{padding:13px 19px;font-size:12.5px}
+  #archive,.newsletter{border-radius:22px;margin-left:12px;margin-right:12px}
+  .features{padding:0 12px}
+}
+@media (prefers-reduced-motion:reduce){.hero::before{animation:none}.rv{opacity:1;transform:none;transition:none}}
+</style>
 </head><header>
 <style>
   .soc-ribbon { display:flex; align-items:center; justify-content:center; gap:16px; flex-wrap:wrap; padding:10px 14px 9px; background:rgba(16,15,13,.92); border-bottom:1px solid rgba(247,240,223,.09); font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
@@ -81,6 +166,14 @@
 </div>
 <a class="brand" href="https://oddservable.com/"><img src="data:image/jpeg;base64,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" alt="">ODDSERVABLE</a><nav aria-label="Main"><a href="#archive">Episodes</a><a href="https://oddservable.com/play/">Play</a><a href="https://oddservable.com/shop/">Science Shelf</a></nav></header><main><section class="hero"><div class="px-back" data-speed="0.12" aria-hidden="true"><div class="px-stars"></div><div class="px-qmark">?</div></div><div class="px-front" data-speed="0.5"><div class="label" id="kind">Today’s Why</div><h1 id="title" aria-live="polite">Why is the ocean blue? It's not the sky</h1>
 <p class="lede">One curious question a day, answered with science — in words anyone can follow.</p><div class="actions"><a class="primary" id="answer" href="https://oddservable.com/episodes/why-is-the-ocean-blue/">Read the answer →</a><button id="shuffle">Surprise me ↻</button></div>
+<nav class="main-btns" aria-label="Main destinations">
+  <a class="hot" href="https://www.youtube.com/@oddservable" target="_blank" rel="noopener"><span class="ic">▶</span> Watch</a>
+  <a href="https://oddservable.com/episodes/"><span class="ic">?</span> Episodes</a>
+  <a href="https://oddservable.com/play/"><span class="ic">🎮</span> Play</a>
+  <a href="https://oddservable.com/merch/"><span class="ic">👕</span> Merch</a>
+  <a href="https://oddservable.com/shop/"><span class="ic">🔭</span> Science Shelf</a>
+  <a href="https://oddservable.com/support/"><span class="ic">☕</span> Support</a>
+</nav>
 </div><img class="photo" id="photo" src="https://i.ytimg.com/vi/63AqtryLSuA/hqdefault.jpg" alt="">
 <p class="pub-caption">Today&rsquo;s why — watch the one-minute video, or read the answer.</p></section><section id="archive"><div class="section"><h2>The episode archive</h2><a href="https://oddservable.com/episodes/">All episodes ↗</a>
 </div>
@@ -138,7 +231,7 @@
   .nl-btn:active { transform: translateY(2px); box-shadow: 0 2px 0 #8a6a14; }
   @media (max-width: 560px) { .nl-btn { width: 100%; box-sizing: border-box; } }
 </style>
-<section class="features"><div class="feature"><h2>Play the Why</h2><p>Dive a photon into the azure, or face eighteen questions with three lives.</p><a class="game-btn" href="https://oddservable.com/play/"><span class="gb-q" aria-hidden="true">?</span> Play the games</a></div><div class="feature"><h2>The Science Shelf</h2><p>Kits, scopes, books and courses we would happily give a friend.</p><ul class="shelf-list"><li>Hands-on science kits</li><li>Microscopes &amp; telescopes</li><li>Books that bend your brain</li><li>Courses &amp; curious streaming</li></ul><a class="shop-btn" href="https://oddservable.com/shop/">Browse the shelf <span aria-hidden="true">→</span></a></div></section></main><footer><p class="pub-byline-home">By Oddservable Science · Every claim checked against two published sources</p><p class="pub-colophon">Oddservable Science is an independent science publication — one question a day.</p><nav aria-label="Channel and store"><a href="https://www.youtube.com/@oddservable">YouTube</a><a href="https://www.facebook.com/bygonedaily">Facebook</a><a href="https://www.instagram.com/oddservable">Instagram</a><a href="https://www.pinterest.com/oddservable">Pinterest</a><a href="https://oddservable.com/merch/">Buy merch</a><a href="https://oddservable.com/support/">Support</a></nav></footer>
+<section class="features"><div class="feature"><h2>Play the Why</h2><p>Dive a photon into the azure, sling a probe around planets, or face eighteen questions with three lives.</p><a class="game-btn" href="https://oddservable.com/play/"><span class="gb-q" aria-hidden="true">?</span> Play the games</a></div><div class="feature"><h2>The Science Shelf</h2><p>Kits, scopes, books and courses we would happily give a friend.</p><ul class="shelf-list"><li>Hands-on science kits</li><li>Microscopes &amp; telescopes</li><li>Books that bend your brain</li><li>Courses &amp; curious streaming</li></ul><a class="shop-btn" href="https://oddservable.com/shop/">Browse the shelf <span aria-hidden="true">→</span></a></div></section></main><footer><p class="pub-byline-home">By Oddservable Science · Every claim checked against two published sources</p><p class="pub-colophon">Oddservable Science is an independent science publication — one question a day.</p><nav aria-label="Channel and store"><a href="https://www.youtube.com/@oddservable">YouTube</a><a href="https://www.facebook.com/bygonedaily">Facebook</a><a href="https://www.instagram.com/oddservable">Instagram</a><a href="https://www.pinterest.com/oddservable">Pinterest</a><a href="https://oddservable.com/merch/">Buy merch</a><a href="https://oddservable.com/support/">Support</a></nav></footer>
 <style>
   .fx-flip { animation: fxFlip .45s ease; }
   @keyframes fxFlip { from { opacity:0; transform: rotateX(65deg) translateY(8px); } to { opacity:1; transform: rotateX(0) translateY(0); } }
@@ -586,6 +679,15 @@ document.querySelector('#shuffle').addEventListener('click',()=>{current=(curren
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', onScroll);
   apply();
+})();
+</script>
+<script>
+(function(){
+  var els=document.querySelectorAll('#archive,.newsletter,.features .feature,footer');
+  if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  els.forEach(function(el){el.classList.add('rv')});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+  els.forEach(function(el){io.observe(el)});
 })();
 </script>
 </html>
