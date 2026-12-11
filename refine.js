@@ -434,3 +434,15 @@
     else if (!raf) raf = requestAnimationFrame(frame);
   });
 })();
+
+/* One big accent: oversized gold ? at the foot of every page */
+(function () {
+  "use strict";
+  var footer = document.querySelector("footer");
+  if (!footer || footer.querySelector(".rf-bigaccent")) return;
+  var big = document.createElement("span");
+  big.className = "rf-bigaccent";
+  big.textContent = "?";
+  big.setAttribute("aria-hidden", "true");
+  footer.insertBefore(big, footer.firstChild);
+})();
