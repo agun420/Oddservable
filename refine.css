@@ -240,3 +240,68 @@ header.topbar.rf-scrolled,body>header.rf-scrolled{box-shadow:0 10px 30px rgba(0,
   .navlinks a{font-size:10.5px!important; letter-spacing:.13em!important}
 }
 @media (max-width:640px){.navlinks a{white-space:nowrap}}
+
+/* ---------- Micro-interactions (Charles Liu reel, Dec 12, 2026) ----------
+   Only the ones with a job on this site. No toast/like/checkbox theatre. */
+
+/* Spring overshoot on primary buttons */
+.big-btn,.next-btn,.primary,.cta,.qv-buy,.coffee-btn,.btn,#startBtn,#ovBtn,.game-btn,.shop-btn,.nl-btn,.buy{
+  transition:transform .35s cubic-bezier(.34,1.56,.64,1),box-shadow .2s ease,filter .2s ease!important;
+}
+@media (hover:hover){
+  .big-btn:hover,.next-btn:hover,.primary:hover,.cta:hover,.coffee-btn:hover,.btn:hover,
+  #startBtn:hover,#ovBtn:hover,.game-btn:hover,.shop-btn:hover,.nl-btn:hover,.buy:hover{
+    transform:translateY(-2px) scale(1.03);
+  }
+  /* Neighbours lift too — homepage main buttons */
+  .main-btns a{transition:transform .3s cubic-bezier(.34,1.56,.64,1),border-color .2s ease,background .2s ease}
+  .main-btns a:hover{transform:translateY(-4px)}
+  .main-btns a:has(+a:hover),.main-btns a:hover+a{transform:translateY(-2px)}
+  /* Learn-more arrow slide */
+  .ep-link::after,.ghost-btn::after{content:"→"; margin-left:8px; transition:transform .25s cubic-bezier(.34,1.56,.64,1)}
+  .ep-link:hover::after,.ghost-btn:hover::after{transform:translateX(4px)}
+}
+
+/* Shimmer on the gold word of each headline */
+h1 .gold{
+  background:linear-gradient(100deg,var(--rf-gold-deep) 20%,var(--rf-gold-hi) 42%,var(--rf-gold) 58%,var(--rf-gold-deep) 80%);
+  background-size:220% 100%;
+  -webkit-background-clip:text; background-clip:text;
+  -webkit-text-fill-color:transparent; color:transparent;
+  animation:rfShimmer 5s ease-in-out infinite;
+}
+@keyframes rfShimmer{0%,100%{background-position:110% 0}50%{background-position:-10% 0}}
+
+/* Text reveal — words rise with a soft blur (JS splits h1) */
+.rf-word{display:inline-block; opacity:0; transform:translateY(.45em); filter:blur(6px);
+  animation:rfWordIn .7s cubic-bezier(.22,1,.36,1) forwards; animation-delay:calc(var(--i)*70ms)}
+@keyframes rfWordIn{to{opacity:1; transform:none; filter:blur(0)}}
+
+/* 3D tilt + cursor glare (JS sets --rx/--ry/--mx/--my, hover devices only) */
+.rf-tilt{position:relative; transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));
+  transition:transform .35s cubic-bezier(.22,1,.36,1)}
+.rf-tilt::after{content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none;
+  background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(255,233,138,.14),transparent 45%);
+  opacity:0; transition:opacity .3s ease}
+.rf-tilt:hover::after{opacity:1}
+
+/* Skeleton shimmer behind loading images */
+.card img,.rail-item img,.photo img{
+  background:linear-gradient(100deg,rgba(247,240,223,.05) 40%,rgba(247,240,223,.13) 50%,rgba(247,240,223,.05) 60%);
+  background-size:220% 100%; animation:rfShimmer 1.6s linear infinite;
+}
+
+/* Number pop-in when a count lands */
+.rf-pop{display:inline-block; animation:rfPop .5s cubic-bezier(.34,1.8,.64,1)}
+@keyframes rfPop{0%{transform:scale(.6)}60%{transform:scale(1.18)}100%{transform:scale(1)}}
+
+@media (prefers-reduced-motion:reduce){
+  h1 .gold,.card img,.rail-item img,.photo img{animation:none!important}
+  .rf-word{opacity:1!important; transform:none!important; filter:none!important; animation:none!important}
+  .rf-tilt{transform:none!important}
+}
+@media (max-width:640px){
+  .main-btns a:nth-child(5){font-size:10px!important; letter-spacing:0!important; gap:0!important}
+  .main-btns a:nth-child(5) svg,.main-btns a:nth-child(5) .ic{display:none!important}
+}
+.rf-word{animation-duration:.55s; animation-delay:calc(var(--i)*45ms)}
