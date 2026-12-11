@@ -419,3 +419,8 @@ a:hover .rf-roll i,button:hover .rf-roll i{transform:translateY(-1.25em)}
 .newsletter .nl-btn{border-radius:11px!important}                   /* 22px card */
 .card .buy{border-radius:7px!important}                             /* 14px shop card */
 .qv-card img{border-radius:10px!important}
+
+/* Warped grid behind the hero — bends toward the cursor (direct manipulation) */
+.hero{position:relative}
+.rf-warp{position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:0; opacity:.55}
+.hero>*:not(.rf-warp){position:relative; z-index:1}
