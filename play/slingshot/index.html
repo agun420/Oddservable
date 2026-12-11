@@ -36,6 +36,39 @@
   footer{padding:16px;text-align:center;color:var(--muted);font-size:14px;line-height:1.7}
   footer a{color:var(--gold)}
 </style>
+<style id="mobile-responsive-patch">
+/* Mobile responsive patch — Dec 11, 2026 */
+@media (max-width:640px){
+  html,body{overflow-x:hidden!important;max-width:100vw}
+  img,video,iframe{max-width:100%!important}
+  img,video{height:auto}
+  table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  pre{overflow-x:auto}
+  input,select,textarea{font-size:16px!important}
+  /* headers & nav: wrap cleanly, centered, tappable */
+  header,.topbar{flex-wrap:wrap!important;justify-content:center!important;text-align:center;row-gap:8px}
+  header nav,nav.links,.topbar nav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px}
+  header nav a,nav.links a,.topbar nav a{padding:9px 4px;display:inline-block}
+  .brand{justify-content:center}
+  .brand span{letter-spacing:.18em}
+  /* social ribbon: tighter, no awkward breaks */
+  .soc-ribbon{gap:6px 12px!important;padding:8px 10px!important}
+  .soc-ribbon a{padding:7px 3px}
+  /* background-video toggle: smaller, clear of the action bar */
+  .bg-toggle{right:10px!important;bottom:82px!important;font-size:10px!important;padding:6px 10px!important;opacity:.85}
+  /* homepage sticky action bar: text fits */
+  .actionbar{gap:6px!important;padding:8px 8px calc(8px + env(safe-area-inset-bottom))!important}
+  .actionbar a,.actionbar button{font-size:13px!important;white-space:nowrap;padding:0 4px}
+  /* comfortable reading measure + tap targets */
+  p,li{overflow-wrap:break-word}
+  .chip,.badge{min-height:32px}
+  footer a{display:inline-block;padding:6px 2px}
+}
+@media (max-width:380px){
+  .actionbar a,.actionbar button{font-size:12px!important}
+  header nav a,nav.links a,.topbar nav a{letter-spacing:.1em}
+}
+</style>
 </head>
 <body>
 <header>
