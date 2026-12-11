@@ -101,6 +101,37 @@
   header nav a,nav.links a,.topbar nav a{letter-spacing:.1em}
 }
 </style>
+<style id="merch-rail">
+.rail-sec{padding:56px 0 8px;background:#0a0a0a}
+.rail-head{text-align:center;padding:0 20px}
+.rail-head h2{font-family:Georgia,serif;font-weight:400;font-size:clamp(28px,5vw,44px);margin:6px 0 4px;color:#f5efe0}
+.rail-sub{color:#9a958a;font-size:14px;margin:0 0 10px}
+.rail-wrap{position:relative;overflow:hidden}
+.rail-bar{position:absolute;top:34px;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,#c9a227 12%,#e8c85a 50%,#c9a227 88%,transparent);z-index:1}
+.rail-track{display:flex;gap:8px;overflow-x:auto;padding:18px 6vw 30px;cursor:grab;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.rail-track::-webkit-scrollbar{display:none}
+.rail-track.dragging{cursor:grabbing}
+.rail-item{flex:0 0 auto;width:min(240px,62vw);background:none;border:0;padding:0;text-align:center;position:relative;transform-origin:50% 16px;transition:transform .35s ease}
+.rail-item:hover{transform:rotate(1.6deg) translateY(2px)}
+.rail-item .hook{display:block;width:2px;height:22px;background:#c9a227;margin:0 auto;position:relative}
+.rail-item .hook::before{content:"";position:absolute;top:-7px;left:50%;transform:translateX(-50%);width:14px;height:14px;border:2px solid #c9a227;border-bottom-color:transparent;border-radius:50%}
+.rail-item img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:10px;display:block;box-shadow:0 18px 40px rgba(0,0,0,.55)}
+.rail-name{display:block;margin-top:12px;color:#f5efe0;font-size:15px;letter-spacing:.04em}
+.rail-price{display:block;color:#c9a227;font-size:14px;margin-top:2px}
+.qv{position:fixed;inset:0;z-index:90}
+.qv[hidden]{display:none}
+.qv-back{position:absolute;inset:0;background:rgba(0,0,0,.78);backdrop-filter:blur(4px)}
+.qv-card{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(760px,92vw);background:#111;border:1px solid #2a2a2a;border-radius:16px;overflow:hidden;display:grid;grid-template-columns:1.1fr 1fr}
+.qv-card img{width:100%;height:100%;object-fit:cover;min-height:320px}
+.qv-meta{padding:30px 28px;color:#f5efe0;display:flex;flex-direction:column;justify-content:center}
+.qv-meta h3{font-family:Georgia,serif;font-weight:400;font-size:32px;margin:6px 0}
+.qv-price{color:#c9a227;font-size:20px;margin:4px 0 20px}
+.qv-buy{display:inline-block;background:#c9a227;color:#0a0a0a;text-decoration:none;font-weight:700;padding:14px 26px;border-radius:999px;text-align:center}
+.qv-note{color:#9a958a;font-size:12px;margin-top:14px}
+.qv-x{position:absolute;top:10px;right:14px;background:none;border:0;color:#f5efe0;font-size:30px;cursor:pointer;z-index:2}
+@media(max-width:640px){.qv-card{grid-template-columns:1fr}.qv-card img{min-height:0;aspect-ratio:4/3}}
+@media(prefers-reduced-motion:reduce){.rail-item{transition:none}.rail-item:hover{transform:none}}
+</style>
 </head>
 <body>
 <header class="topbar">
@@ -129,6 +160,13 @@
   <span>Printed to order</span>
   <span>Ships worldwide</span>
 </div>
+
+
+<section class="rail-sec" aria-label="The rail">
+  <div class="rail-head"><p class="kick">The Rail</p><h2>Slide through the drop.</h2><p class="rail-sub">Drag the rail. Tap a piece to look closer.</p></div>
+  <div class="rail-wrap"><div class="rail-bar"></div><div class="rail-track" id="railTrack"><button class="rail-item" data-name="Firefly Hoodie" data-tag="Hoodie · Black" data-price="$45.00" data-url="https://oddservable-science.printify.me/product/35382897" data-img="https://images-api.printify.com/mockup/6b0fb2fc8ee4b2ebef0b855e/32920/98424/oddservable-firefly-hoodie.jpg?camera_label=front"><span class="hook"></span><img src="https://images-api.printify.com/mockup/6b0fb2fc8ee4b2ebef0b855e/32920/98424/oddservable-firefly-hoodie.jpg?camera_label=front" alt="Oddservable Firefly Hoodie in black" loading="lazy" draggable="false"><span class="rail-name">Firefly Hoodie</span><span class="rail-price">$45.00</span></button><button class="rail-item" data-name="Firefly Tee" data-tag="Tee · Black" data-price="$27.00" data-url="https://oddservable-science.printify.me/product/35382821" data-img="https://images-api.printify.com/mockup/6b0fb25d8bb48268fd084278/12124/102005/oddservable-firefly-tee.jpg?camera_label=front-2"><span class="hook"></span><img src="https://images-api.printify.com/mockup/6b0fb25d8bb48268fd084278/12124/102005/oddservable-firefly-tee.jpg?camera_label=front-2" alt="Oddservable Firefly Tee in black" loading="lazy" draggable="false"><span class="rail-name">Firefly Tee</span><span class="rail-price">$27.00</span></button><button class="rail-item" data-name="Onion Hoodie" data-tag="Hoodie · Black" data-price="$45.00" data-url="https://oddservable-science.printify.me/product/35382695" data-img="https://images-api.printify.com/mockup/6b0fb1acbf0ba56a890375b1/32920/98424/oddservable-onion-hoodie.jpg?camera_label=front"><span class="hook"></span><img src="https://images-api.printify.com/mockup/6b0fb1acbf0ba56a890375b1/32920/98424/oddservable-onion-hoodie.jpg?camera_label=front" alt="Oddservable Onion Hoodie in black" loading="lazy" draggable="false"><span class="rail-name">Onion Hoodie</span><span class="rail-price">$45.00</span></button><button class="rail-item" data-name="Onion Tee" data-tag="Tee · Black" data-price="$27.00" data-url="https://oddservable-science.printify.me/product/35382572" data-img="https://images-api.printify.com/mockup/6b0fb0d3747a4a061603d7d3/12124/102005/oddservable-onion-tee.jpg?camera_label=front-2"><span class="hook"></span><img src="https://images-api.printify.com/mockup/6b0fb0d3747a4a061603d7d3/12124/102005/oddservable-onion-tee.jpg?camera_label=front-2" alt="Oddservable Onion Tee in black" loading="lazy" draggable="false"><span class="rail-name">Onion Tee</span><span class="rail-price">$27.00</span></button><button class="rail-item" data-name="Wordmark Hoodie" data-tag="Hoodie · Black" data-price="$45.00" data-url="https://oddservable-science.printify.me/product/35360631" data-img="https://images-api.printify.com/mockup/6b0f456a41c1cef1da04141a/32920/98424/oddservable-wordmark-hoodie.jpg?camera_label=front"><span class="hook"></span><img src="https://images-api.printify.com/mockup/6b0f456a41c1cef1da04141a/32920/98424/oddservable-wordmark-hoodie.jpg?camera_label=front" alt="Oddservable Wordmark Hoodie in black" loading="lazy" draggable="false"><span class="rail-name">Wordmark Hoodie</span><span class="rail-price">$45.00</span></button><button class="rail-item" data-name="Wordmark Tee" data-tag="Tee · Black" data-price="$27.00" data-url="https://oddservable-science.printify.me/product/35360477" data-img="https://images-api.printify.com/mockup/6b0f44bd57d40efe1c0ee5ed/12124/102005/oddservable-wordmark-tee.jpg?camera_label=front-2"><span class="hook"></span><img src="https://images-api.printify.com/mockup/6b0f44bd57d40efe1c0ee5ed/12124/102005/oddservable-wordmark-tee.jpg?camera_label=front-2" alt="Oddservable Wordmark Tee in black" loading="lazy" draggable="false"><span class="rail-name">Wordmark Tee</span><span class="rail-price">$27.00</span></button></div></div>
+</section>
+<div class="qv" id="qv" hidden><div class="qv-back" id="qvBack"></div><div class="qv-card" role="dialog" aria-modal="true"><button class="qv-x" id="qvX" aria-label="Close">×</button><img id="qvImg" alt=""><div class="qv-meta"><p class="kick" id="qvTag"></p><h3 id="qvName"></h3><p class="qv-price" id="qvPrice"></p><a class="qv-buy" id="qvBuy" href="#">Shop now</a><p class="qv-note">Printed to order · Ships worldwide · Checkout on Printify</p></div></div></div>
 
 <div class="grid-head" id="drop">
   <p class="kick">Collection 01</p>
@@ -189,5 +227,21 @@
   <p><a href="https://oddservable.com/episodes/">All episode pages</a> · <a href="https://oddservable.com/">oddservable.com</a> · Checkout runs on Printify</p>
   <p>&copy; 2026 Oddservable Science</p>
 </footer>
+<script>
+(function(){
+ var track=document.getElementById('railTrack');if(!track)return;
+ var down=false,startX=0,startL=0,moved=0;
+ track.addEventListener('pointerdown',function(e){down=true;moved=0;startX=e.clientX;startL=track.scrollLeft;track.classList.add('dragging')});
+ window.addEventListener('pointermove',function(e){if(!down)return;var dx=e.clientX-startX;moved=Math.max(moved,Math.abs(dx));track.scrollLeft=startL-dx});
+ window.addEventListener('pointerup',function(){down=false;track.classList.remove('dragging')});
+ var qv=document.getElementById('qv');
+ function open(b){document.getElementById('qvImg').src=b.dataset.img;document.getElementById('qvImg').alt='Oddservable '+b.dataset.name+' in black';document.getElementById('qvName').textContent=b.dataset.name;document.getElementById('qvTag').textContent=b.dataset.tag;document.getElementById('qvPrice').textContent=b.dataset.price;document.getElementById('qvBuy').href=b.dataset.url;qv.hidden=false;document.body.style.overflow='hidden'}
+ function close(){qv.hidden=true;document.body.style.overflow=''}
+ track.addEventListener('click',function(e){var b=e.target.closest('.rail-item');if(b&&moved<8)open(b)});
+ document.getElementById('qvX').addEventListener('click',close);
+ document.getElementById('qvBack').addEventListener('click',close);
+ document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+})();
+</script>
 </body>
 </html>
