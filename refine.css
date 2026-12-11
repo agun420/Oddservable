@@ -391,3 +391,25 @@ footer{position:relative}
   font:700 12px system-ui,sans-serif; letter-spacing:.3em; text-transform:uppercase; color:var(--rf-gold)}
 @media (max-width:640px){.rf-acc{height:230px}.rf-acc span{font-size:14px}}
 @media (prefers-reduced-motion:reduce){.rf-acc a,.rf-acc img{transition:none!important}}
+
+/* ---------- Holographic sheen, text roll, split-flap (reel part 3) ---------- */
+.feature,.way,.shop-card{position:relative}
+.feature::after,.way::after,.shop-card::after{content:""; position:absolute; inset:0; border-radius:inherit;
+  pointer-events:none; opacity:0; transition:opacity .35s ease; mix-blend-mode:screen;
+  background:linear-gradient(115deg,transparent 30%,rgba(255,233,138,.28) 42%,rgba(93,178,255,.30) 52%,rgba(255,140,90,.24) 62%,transparent 74%);
+  background-size:240% 240%; background-position:var(--hx,50%) var(--hy,50%)}
+.feature:hover::after,.way:hover::after,.shop-card:hover::after{opacity:1}
+
+.rf-roll{display:inline-block; overflow:hidden; vertical-align:bottom; line-height:1.25; height:1.25em}
+.rf-roll i{display:block; font-style:normal; transition:transform .38s cubic-bezier(.34,1.4,.64,1)}
+a:hover .rf-roll i,button:hover .rf-roll i{transform:translateY(-1.25em)}
+
+.rf-flap{display:flex; justify-content:center; gap:3px; margin:26px auto 0; flex-wrap:wrap; padding:0 10px}
+.rf-flap b{font:700 clamp(15px,4.4vw,24px)/1 ui-monospace,Menlo,monospace; color:var(--rf-cream);
+  background:linear-gradient(180deg,#26231d 49%,#171511 50%,#201d17);
+  border:1px solid rgba(247,240,223,.16); border-radius:6px; padding:9px 7px; min-width:1.15em;
+  text-align:center; box-shadow:0 6px 16px rgba(0,0,0,.45)}
+.rf-flap b.gold{color:var(--rf-gold-hi)}
+.rf-flap b.flip{animation:rfFlap .32s ease}
+@keyframes rfFlap{0%{transform:rotateX(0)}45%{transform:rotateX(-72deg)}100%{transform:rotateX(0)}}
+@media (prefers-reduced-motion:reduce){.rf-roll i{transition:none!important}.rf-flap b.flip{animation:none!important}}

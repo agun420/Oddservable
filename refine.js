@@ -314,3 +314,71 @@
   features.parentNode.insertBefore(head, features);
   features.parentNode.insertBefore(acc, features);
 })();
+
+/* Holographic sheen follows the cursor */
+(function () {
+  "use strict";
+  if (!window.matchMedia("(hover: hover)").matches) return;
+  document.querySelectorAll(".feature, .way, .shop-card").forEach(function (el) {
+    el.addEventListener("pointermove", function (e) {
+      var r = el.getBoundingClientRect();
+      el.style.setProperty("--hx", ((e.clientX - r.left) / r.width * 100) + "%");
+      el.style.setProperty("--hy", ((e.clientY - r.top) / r.height * 100) + "%");
+    });
+  });
+})();
+
+/* Text roll on main buttons and nav links */
+(function () {
+  "use strict";
+  document.querySelectorAll(".main-btn, .site-nav a, .merch-nav a").forEach(function (el) {
+    var node = Array.prototype.find.call(el.childNodes, function (n) {
+      return n.nodeType === 3 && n.textContent.trim().length > 1;
+    });
+    if (!node) return;
+    var text = node.textContent.trim();
+    var roll = document.createElement("span");
+    roll.className = "rf-roll";
+    roll.innerHTML = "<i></i><i aria-hidden=\"true\"></i>";
+    roll.children[0].textContent = text;
+    roll.children[1].textContent = text;
+    el.replaceChild(roll, node);
+  });
+})();
+
+/* Split-flap board cycling the promise, above the cover accordion */
+(function () {
+  "use strict";
+  var head = document.querySelector(".rf-acc-head");
+  if (!head || document.querySelector(".rf-flap")) return;
+  var phrases = ["ONE WHY A DAY", "WHY IS THE SKY BLUE", "WHY MIRRORS FOG UP", "SHARKS BEAT TREES", "ONE WHY A DAY"];
+  var board = document.createElement("div");
+  board.className = "rf-flap";
+  board.setAttribute("aria-label", "One why a day");
+  head.parentNode.insertBefore(board, head);
+  var width = Math.max.apply(null, phrases.map(function (p) { return p.length; }));
+  var cells = [];
+  for (var i = 0; i < width; i++) {
+    var b = document.createElement("b");
+    b.textContent = " ";
+    board.appendChild(b); cells.push(b);
+  }
+  var idx = 0;
+  var show = function (phrase) {
+    var pad = Math.floor((width - phrase.length) / 2);
+    cells.forEach(function (cell, i) {
+      var ch = phrase[i - pad] || " ";
+      if (cell.textContent === ch) return;
+      setTimeout(function () {
+        cell.classList.remove("flip"); void cell.offsetWidth;
+        cell.classList.add("flip");
+        cell.textContent = ch;
+        cell.classList.toggle("gold", ch === "?");
+      }, i * 34);
+    });
+  };
+  show(phrases[0]);
+  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    setInterval(function () { idx = (idx + 1) % phrases.length; show(phrases[idx]); }, 4200);
+  }
+})();
