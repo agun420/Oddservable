@@ -430,3 +430,8 @@ a:hover .rf-roll i,button:hover .rf-roll i{transform:translateY(-1.25em)}
   background:linear-gradient(165deg,var(--rf-gold-hi),var(--rf-gold) 55%,#8a6a14);
   -webkit-background-clip:text; background-clip:text; color:transparent;
   margin:18px auto 0; user-select:none; pointer-events:none}
+
+/* Goal-gradient reading progress on episode pages */
+.rf-progress{position:fixed; top:0; left:0; height:3px; width:0; z-index:9998;
+  background:linear-gradient(90deg,var(--rf-gold),var(--rf-gold-hi));
+  box-shadow:0 0 12px rgba(255,233,138,.75)}

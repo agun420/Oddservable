@@ -446,3 +446,18 @@
   big.setAttribute("aria-hidden", "true");
   footer.insertBefore(big, footer.firstChild);
 })();
+
+/* Reading progress bar on long episode pages */
+(function () {
+  "use strict";
+  if (!/\/episodes\/[^/]+\//.test(location.pathname)) return;
+  var bar = document.createElement("div");
+  bar.className = "rf-progress"; bar.setAttribute("aria-hidden", "true");
+  document.body.appendChild(bar);
+  var update = function () {
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.width = (max > 0 ? Math.min(100, window.scrollY / max * 100) : 0) + "%";
+  };
+  window.addEventListener("scroll", update, { passive: true });
+  update();
+})();
