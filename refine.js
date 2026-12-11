@@ -189,3 +189,63 @@
     });
   });
 })();
+
+/* Standout effects: frosted glow, layered reveal, footer stickers */
+(function () {
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  var btns = document.querySelector(".main-btns");
+  if (btns && window.matchMedia("(hover: hover)").matches) {
+    btns.addEventListener("pointermove", function (e) {
+      var r = btns.getBoundingClientRect();
+      btns.style.setProperty("--gx", ((e.clientX - r.left) / r.width * 100) + "%");
+      btns.style.setProperty("--gy", ((e.clientY - r.top) / r.height * 100) + "%");
+    });
+  }
+
+  if (!reduced && "IntersectionObserver" in window) {
+    var layers = document.querySelectorAll(".card, .feature, .way");
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add("rf-in"); io.unobserve(en.target); }
+      });
+    }, { threshold: .18 });
+    layers.forEach(function (el) {
+      if (el.getBoundingClientRect().top > window.innerHeight * .92) {
+        el.classList.add("rf-layer"); io.observe(el);
+      }
+    });
+  }
+
+  var footer = document.querySelector("footer");
+  if (footer && !footer.querySelector(".rf-sticker")) {
+    footer.style.paddingBottom = "76px";
+    [["?", "6%", "-8deg", ""], ["One why a day", "30%", "4deg", "cream"],
+     ["Oddservable", "58%", "-3deg", ""], ["?", "84%", "7deg", "azure"]].forEach(function (cfg) {
+      var s = document.createElement("span");
+      s.className = "rf-sticker " + cfg[3];
+      s.textContent = cfg[0];
+      s.style.left = cfg[1]; s.style.bottom = "18px";
+      s.style.setProperty("--rot", cfg[2]);
+      s.setAttribute("aria-hidden", "true");
+      footer.appendChild(s);
+      s.addEventListener("pointerdown", function (e) {
+        s.setPointerCapture(e.pointerId);
+        var fr = footer.getBoundingClientRect(), sr = s.getBoundingClientRect();
+        var dx = e.clientX - sr.left, dy = e.clientY - sr.top;
+        var move = function (ev) {
+          s.style.left = Math.max(0, Math.min(ev.clientX - fr.left - dx, fr.width - sr.width)) + "px";
+          s.style.top = Math.max(0, Math.min(ev.clientY - fr.top - dy, fr.height - sr.height)) + "px";
+          s.style.bottom = "auto";
+        };
+        var up = function () {
+          s.removeEventListener("pointermove", move);
+          s.removeEventListener("pointerup", up);
+        };
+        s.addEventListener("pointermove", move);
+        s.addEventListener("pointerup", up);
+      });
+    });
+  }
+})();
