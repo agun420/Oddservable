@@ -305,3 +305,53 @@ h1 .gold{
   .main-btns a:nth-child(5) svg,.main-btns a:nth-child(5) .ic{display:none!important}
 }
 .rf-word{animation-duration:.55s; animation-delay:calc(var(--i)*45ms)}
+
+/* ---------- Standout effects (Charles Liu reel 2, Dec 12, 2026) ---------- */
+
+/* Moving sky on the 404 — drifting star layers, floating mark */
+body:has(>.mark){position:relative; overflow:hidden}
+body:has(>.mark)::before,body:has(>.mark)::after{
+  content:""; position:fixed; inset:-20% 0; pointer-events:none; z-index:0;
+  background-image:
+    radial-gradient(2.5px 2.5px at 12% 22%,rgba(255,233,138,.9),transparent 60%),
+    radial-gradient(1.8px 1.8px at 34% 64%,rgba(247,240,223,.8),transparent 60%),
+    radial-gradient(3px 3px at 58% 18%,rgba(255,233,138,.7),transparent 60%),
+    radial-gradient(1.8px 1.8px at 76% 48%,rgba(247,240,223,.7),transparent 60%),
+    radial-gradient(2.5px 2.5px at 88% 80%,rgba(255,233,138,.8),transparent 60%),
+    radial-gradient(1.8px 1.8px at 22% 86%,rgba(247,240,223,.6),transparent 60%);
+  background-size:520px 520px;
+  animation:rfSkyDrift 46s linear infinite;
+}
+body:has(>.mark)::after{background-size:340px 340px; opacity:.55; animation-duration:28s; animation-direction:reverse}
+@keyframes rfSkyDrift{from{transform:translateY(0)}to{transform:translateY(520px)}}
+body:has(>.mark) .mark{animation:rfFloat 4.5s ease-in-out infinite; position:relative; z-index:1}
+body:has(>.mark) h1,body:has(>.mark) p,body:has(>.mark) .btn{position:relative; z-index:1}
+@keyframes rfFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-12px) rotate(2deg)}}
+
+/* Frosted-glass glow following the cursor behind the main buttons */
+.main-btns{position:relative}
+.main-btns::before{content:""; position:absolute; inset:-26px; pointer-events:none; border-radius:32px;
+  background:radial-gradient(240px circle at var(--gx,50%) var(--gy,50%),rgba(232,193,90,.16),transparent 65%);
+  opacity:0; transition:opacity .35s ease}
+.main-btns:hover::before{opacity:1}
+
+/* Layered reveal — cards open from the top as they enter */
+.rf-layer{clip-path:inset(0 0 100% 0 round 18px); opacity:.4}
+.rf-layer.rf-in{clip-path:inset(0 0 0 0 round 18px); opacity:1;
+  transition:clip-path .85s cubic-bezier(.22,1,.36,1),opacity .5s ease}
+
+/* Draggable footer stickers */
+footer{position:relative}
+.rf-sticker{position:absolute; z-index:5; cursor:grab; user-select:none; touch-action:none;
+  font:700 11px system-ui,sans-serif; letter-spacing:.14em; text-transform:uppercase;
+  color:var(--rf-ink); background:linear-gradient(120deg,var(--rf-gold-hi),var(--rf-gold));
+  border-radius:999px; padding:7px 13px; box-shadow:0 8px 22px rgba(0,0,0,.5);
+  transform:rotate(var(--rot,-6deg)); transition:box-shadow .2s ease}
+.rf-sticker:active{cursor:grabbing; box-shadow:0 14px 32px rgba(0,0,0,.65)}
+.rf-sticker.azure{background:linear-gradient(120deg,#bfe3ff,#5db2ff)}
+.rf-sticker.cream{background:linear-gradient(120deg,#fff8e6,#eadfc4)}
+
+@media (prefers-reduced-motion:reduce){
+  body:has(>.mark)::before,body:has(>.mark)::after,body:has(>.mark) .mark{animation:none!important}
+  .rf-layer{clip-path:none!important; opacity:1!important}
+}
