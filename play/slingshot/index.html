@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>Slingshot — Oddservable Science</title>
+<meta name="description" content="A playable Oddservable game: steer your probe through deep space, sling around planets to steal their momentum, dodge asteroids, and go as far as you can.">
+<meta name="theme-color" content="#000000">
+<link rel="canonical" href="https://oddservable.com/play/slingshot/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Oddservable Science">
+<meta property="og:title" content="Slingshot — Oddservable Science">
+<meta property="og:description" content="Steer the probe. Bend around planets. Steal their speed.">
+<meta property="og:url" content="https://oddservable.com/play/slingshot/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23000'/%3E%3Ctext x='32' y='47' font-family='Georgia,serif' font-size='44' fill='%23E0B84F' text-anchor='middle'%3E%3F%3C/text%3E%3C/svg%3E">
+<style>
+  :root{--gold:#E0B84F;--ink:#f5efdd;--muted:#b9b09a;--azure:#4db8ff;--red:#ff6b5e}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#000;color:var(--ink);font-family:Georgia,'Times New Roman',serif;min-height:100vh;display:flex;flex-direction:column;align-items:center}
+  header{width:100%;max-width:560px;display:flex;justify-content:space-between;align-items:center;padding:14px 18px}
+  .brand{color:var(--gold);text-decoration:none;letter-spacing:.18em;font-size:13px}
+  nav a{color:var(--muted);text-decoration:none;font-size:13px;margin-left:16px}
+  h1{font-size:30px;font-weight:normal;letter-spacing:.04em;text-align:center}
+  h1 .q{color:var(--gold)}
+  .sub{color:var(--muted);text-align:center;font-size:15px;line-height:1.5;max-width:470px;padding:8px 18px 14px}
+  #wrap{position:relative;width:min(94vw,480px);aspect-ratio:3/4;max-height:72vh;border:1px solid rgba(224,184,79,.35);border-radius:14px;overflow:hidden;background:#020612;touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer}
+  canvas{width:100%;height:100%;display:block}
+  #hud{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;padding:12px 16px;font-size:15px;letter-spacing:.08em;pointer-events:none;text-shadow:0 1px 6px #000;z-index:3}
+  #dist{color:#fff;font-weight:bold} #speed{color:var(--azure)} #best{color:var(--gold)}
+  #fact{position:absolute;left:14px;right:14px;bottom:12px;text-align:center;font-size:13.5px;font-style:italic;color:#dbe9ff;pointer-events:none;text-shadow:0 1px 8px #000;z-index:3;min-height:34px}
+  #overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:rgba(2,6,18,.6);text-align:center;padding:20px;z-index:4}
+  #overlay[hidden]{display:none}
+  #overlay .big{font-size:34px;color:var(--gold)}
+  #overlay p{color:#e9e2cb;font-size:16px;line-height:1.55;max-width:350px}
+  #overlay button{background:var(--gold);color:#000;border:none;border-radius:999px;padding:14px 36px;font-family:inherit;font-size:16px;letter-spacing:.14em;text-transform:uppercase;font-weight:bold;cursor:pointer;box-shadow:0 10px 30px rgba(224,184,79,.45)}
+  footer{padding:16px;text-align:center;color:var(--muted);font-size:14px;line-height:1.7}
+  footer a{color:var(--gold)}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="https://oddservable.com/">ODDSERVABLE SCIENCE</a>
+  <nav><a href="https://oddservable.com/play/">All games</a><a href="https://oddservable.com/episodes/">Episodes</a><a href="https://oddservable.com/merch/">Merch</a></nav>
+</header>
+<h1>Sling<span class="q">shot</span></h1>
+<p class="sub">Steer with your finger, mouse, or arrow keys. Skim a planet and its gravity bends your path and flings you faster. Dodge the asteroids — three hits and the probe is scrap.</p>
+<div id="wrap">
+  <canvas id="game" width="480" height="640"></canvas>
+  <div id="hud"><span id="dist">0 km</span><span id="speed"></span><span id="best"></span></div>
+  <div id="fact"></div>
+  <div id="overlay">
+    <div class="big" id="ovTitle">Deep space, no fuel</div>
+    <p id="ovText">Your probe has almost no fuel — but planets will share their momentum if you fly close. Steer, sling, survive.</p>
+    <button id="ovBtn">Launch</button>
+  </div>
+</div>
+<footer>
+  Why it works: a gravity assist trades a planet's orbital momentum for spacecraft speed — Voyager rode it out of the solar system.<br>
+  More games at <a href="https://oddservable.com/play/">Play the Why</a> · <a href="https://oddservable.com/episodes/">Episodes</a>
+</footer>
+<script>
+(function(){
+  var cv=document.getElementById('game'),ctx=cv.getContext('2d');
+  var W=480,H=640;
+  var distEl=document.getElementById('dist'),speedEl=document.getElementById('speed'),
+      bestEl=document.getElementById('best'),factEl=document.getElementById('fact'),
+      overlay=document.getElementById('overlay'),ovTitle=document.getElementById('ovTitle'),
+      ovText=document.getElementById('ovText'),ovBtn=document.getElementById('ovBtn');
+  var best=parseFloat(localStorage.getItem('odd-sling-best')||0);
+  function showBest(){ bestEl.textContent=best>0?('BEST '+Math.round(best).toLocaleString()+' km'):''; }
+  showBest();
+
+  var FACTS=[
+    [0,'A gravity assist steals a planet\'s orbital momentum — the planet never notices.'],
+    [4000,'Voyager 2 slung past Jupiter, Saturn, Uranus and Neptune in one grand tour.'],
+    [10000,'The closer the pass, the bigger the bend — and the bigger the boost.'],
+    [18000,'Parker Solar Probe used Venus flybys to fall closer to the Sun.'],
+    [28000,'A slingshot can speed you up or slow you down, depending on the side you pass.'],
+    [40000,'No fuel burned: the energy comes from the planet\'s motion around the Sun.'],
+    [55000,'Mission planners chain flybys like stepping stones across the solar system.']
+  ];
+  var factIdx=-1;
+  function setFact(d){
+    var i=0;for(var k=0;k<FACTS.length;k++){if(d>=FACTS[k][0])i=k;}
+    if(i!==factIdx){factIdx=i;factEl.textContent=FACTS[i][1];}
+  }
+
+  var probe,planets,rocks,orbs,stars,trail,rings,state,dist,boost,hull,frame,shake,target,keys,invuln,slings;
+  var PLANET_COLORS=[['#e8b06a','#b06a2e'],['#7fd0ff','#2a6fb0'],['#f2d38a','#c29a3a'],['#c9a2ff','#6a3fb0'],['#8affd1','#2a9e72']];
+  function reset(){
+    probe={x:W/2,y:H-130,vx:0,vy:0,r:11,angle:-Math.PI/2};
+    target={x:W/2,y:H-130};
+    planets=[];rocks=[];orbs=[];trail=[];rings=[];
+    dist=0;boost=0;hull=3;frame=0;shake=0;invuln=0;slings=0;factIdx=-1;keys={};
+    stars=[];
+    for(var i=0;i<110;i++)stars.push({x:Math.random()*W,y:Math.random()*H,s:Math.random()*1.8+.4,v:.4+Math.random()*1.6});
+    setFact(0);updateHud();
+  }
+  function updateHud(){
+    distEl.textContent=Math.round(dist).toLocaleString()+' km';
+    speedEl.textContent='♥'.repeat(Math.max(0,hull))+(boost>.15?' · BOOST':'');
+  }
+  function scrollSpeed(){ return 2.4+Math.min(3.4,dist/16000)+boost*3.2; }
+  function spawnPlanet(){
+    var r=30+Math.random()*26;
+    planets.push({x:60+Math.random()*(W-120),y:-r-20,r:r,c:PLANET_COLORS[Math.floor(Math.random()*PLANET_COLORS.length)],slung:false,ring:Math.random()<.35});
+  }
+  function spawnRock(){
+    rocks.push({x:24+Math.random()*(W-48),y:-30,r:13+Math.random()*15,rot:Math.random()*6.28,vr:(Math.random()-.5)*.05,seed:Math.random()*10});
+  }
+  function spawnOrb(){
+    orbs.push({x:30+Math.random()*(W-60),y:-20,r:8});
+  }
+  function gameOver(){
+    state='over';shake=16;
+    if(dist>best){best=dist;try{localStorage.setItem('odd-sling-best',best);}catch(e){}showBest();}
+    ovTitle.textContent='Probe lost 💥';
+    ovText.textContent='You travelled '+Math.round(dist).toLocaleString()+' km with '+slings+' gravity slingshot'+(slings===1?'':'s')+'. Best: '+Math.round(best).toLocaleString()+' km.';
+    ovBtn.textContent='Launch again';
+    setTimeout(function(){overlay.hidden=false;},500);
+  }
+
+  function draw(){
+    var g=ctx.createLinearGradient(0,0,0,H);
+    g.addColorStop(0,'#020612');g.addColorStop(.6,'#04102a');g.addColorStop(1,'#071a3d');
+    ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+    stars.forEach(function(s){
+      ctx.globalAlpha=.35+s.s*.3;ctx.fillStyle='#cfe4ff';
+      ctx.fillRect(s.x,s.y,s.s,s.s*2.2);
+    });
+    ctx.globalAlpha=1;
+    ctx.save();
+    if(shake>0){ctx.translate((Math.random()-.5)*shake,(Math.random()-.5)*shake);shake*=.86;if(shake<.5)shake=0;}
+    // gravity wells (faint reach rings)
+    planets.forEach(function(p){
+      ctx.save();
+      ctx.strokeStyle='rgba(127,208,255,.16)';ctx.lineWidth=1.5;ctx.setLineDash([5,7]);
+      ctx.beginPath();ctx.arc(p.x,p.y,p.r+62,0,6.29);ctx.stroke();
+      ctx.restore();
+      var pg=ctx.createRadialGradient(p.x-p.r*.35,p.y-p.r*.35,p.r*.15,p.x,p.y,p.r);
+      pg.addColorStop(0,p.c[0]);pg.addColorStop(1,p.c[1]);
+      ctx.fillStyle=pg;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,6.29);ctx.fill();
+      ctx.save();ctx.globalAlpha=.22;ctx.fillStyle='#000';
+      ctx.beginPath();ctx.ellipse(p.x+p.r*.3,p.y+p.r*.15,p.r*.75,p.r*.9,.5,0,6.29);ctx.fill();ctx.restore();
+      if(p.ring){
+        ctx.save();ctx.strokeStyle='rgba(224,184,79,.75)';ctx.lineWidth=4;
+        ctx.beginPath();ctx.ellipse(p.x,p.y,p.r*1.55,p.r*.42,-.35,0,6.29);ctx.stroke();ctx.restore();
+      }
+    });
+    // data orbs
+    orbs.forEach(function(o){
+      ctx.save();ctx.shadowColor='rgba(224,184,79,.95)';ctx.shadowBlur=16;
+      ctx.fillStyle='#E0B84F';ctx.beginPath();ctx.arc(o.x,o.y,o.r,0,6.29);ctx.fill();
+      ctx.shadowBlur=0;ctx.fillStyle='#fff3d6';ctx.font='bold 11px Georgia';
+      ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('?',o.x,o.y+1);
+      ctx.restore();
+    });
+    // asteroids
+    rocks.forEach(function(rk){
+      ctx.save();ctx.translate(rk.x,rk.y);ctx.rotate(rk.rot);
+      ctx.fillStyle='#5a5148';ctx.strokeStyle='#8a7d6c';ctx.lineWidth=2;
+      ctx.beginPath();
+      for(var i=0;i<8;i++){
+        var a=i/8*6.283,rr=rk.r*(0.78+0.3*Math.abs(Math.sin(rk.seed+i*1.7)));
+        var px=Math.cos(a)*rr,py=Math.sin(a)*rr;
+        if(i===0)ctx.moveTo(px,py);else ctx.lineTo(px,py);
+      }
+      ctx.closePath();ctx.fill();ctx.stroke();
+      ctx.fillStyle='rgba(0,0,0,.3)';
+      ctx.beginPath();ctx.arc(-rk.r*.3,-rk.r*.2,rk.r*.22,0,6.29);ctx.fill();
+      ctx.beginPath();ctx.arc(rk.r*.35,rk.r*.3,rk.r*.16,0,6.29);ctx.fill();
+      ctx.restore();
+    });
+    // trail
+    for(var i=1;i<trail.length;i++){
+      var t=trail[i];
+      ctx.save();ctx.globalAlpha=i/trail.length*.55;
+      ctx.strokeStyle=boost>.15?'#E0B84F':'#4db8ff';ctx.lineWidth=3;ctx.lineCap='round';
+      ctx.beginPath();ctx.moveTo(trail[i-1].x,trail[i-1].y);ctx.lineTo(t.x,t.y);ctx.stroke();ctx.restore();
+    }
+    // rings
+    rings.forEach(function(r){
+      ctx.save();ctx.globalAlpha=Math.max(0,1-r.r/74);
+      ctx.strokeStyle='#E0B84F';ctx.lineWidth=3;
+      ctx.beginPath();ctx.arc(r.x,r.y,r.r,0,6.29);ctx.stroke();ctx.restore();
+    });
+    // probe
+    if(!(invuln>0&&Math.floor(frame/4)%2===0)){
+      ctx.save();ctx.translate(probe.x,probe.y);ctx.rotate(probe.angle+Math.PI/2);
+      ctx.shadowColor='rgba(77,184,255,.9)';ctx.shadowBlur=16;
+      ctx.fillStyle='#eaf2ff';
+      ctx.beginPath();ctx.moveTo(0,-16);ctx.lineTo(9,10);ctx.lineTo(0,5);ctx.lineTo(-9,10);ctx.closePath();ctx.fill();
+      ctx.shadowBlur=0;ctx.fillStyle='#E0B84F';
+      ctx.beginPath();ctx.arc(0,-3,3.6,0,6.29);ctx.fill();
+      // engine flame
+      var fl=10+boost*22+Math.random()*5;
+      var fg=ctx.createLinearGradient(0,8,0,8+fl);
+      fg.addColorStop(0,'rgba(255,215,110,.95)');fg.addColorStop(1,'rgba(255,120,40,0)');
+      ctx.fillStyle=fg;
+      ctx.beginPath();ctx.moveTo(-4.5,8);ctx.lineTo(0,8+fl);ctx.lineTo(4.5,8);ctx.closePath();ctx.fill();
+      ctx.restore();
+    }
+    ctx.restore();
+  }
+
+  function step(){
+    frame++;
+    var sp=state==='playing'?scrollSpeed():.8;
+    stars.forEach(function(s){s.y+=s.v*sp*.55;if(s.y>H+4){s.y=-4;s.x=Math.random()*W;}});
+    rings=rings.filter(function(r){r.r+=2.8;return r.r<74;});
+    if(state==='playing'){
+      // steering: ease toward pointer target, arrows nudge target
+      if(keys.ArrowLeft)target.x-=7;
+      if(keys.ArrowRight)target.x+=7;
+      if(keys.ArrowUp)target.y-=7;
+      if(keys.ArrowDown)target.y+=7;
+      target.x=Math.max(18,Math.min(W-18,target.x));
+      target.y=Math.max(60,Math.min(H-40,target.y));
+      var ax=(target.x-probe.x)*.045, ay=(target.y-probe.y)*.045;
+      // gravity from planets bends the path
+      planets.forEach(function(p){
+        var dx=p.x-probe.x,dy=p.y-probe.y;
+        var d2=dx*dx+dy*dy, d=Math.sqrt(d2)||1;
+        var reach=p.r+62;
+        if(d<reach){
+          var pull=(1-d/reach)*1.15;
+          ax+=dx/d*pull; ay+=dy/d*pull;
+          if(d<p.r+34&&!p.slung){
+            p.slung=true;slings++;boost=1;
+            rings.push({x:probe.x,y:probe.y,r:10});
+            dist+=400;
+          }
+        }
+        if(d<p.r+probe.r-3&&invuln<=0){
+          hull--;invuln=90;shake=12;boost=0;
+          probe.vx+=(probe.x-p.x)/d*7;probe.vy+=(probe.y-p.y)/d*7;
+          if(hull<=0)gameOver();
+        }
+      });
+      probe.vx=(probe.vx+ax)*.86;
+      probe.vy=(probe.vy+ay)*.86;
+      probe.x+=probe.vx;probe.y+=probe.vy;
+      probe.x=Math.max(14,Math.min(W-14,probe.x));
+      probe.y=Math.max(40,Math.min(H-24,probe.y));
+      if(Math.hypot(probe.vx,probe.vy)>.6)
+        probe.angle=Math.atan2(probe.vy,probe.vx);
+      trail.push({x:probe.x,y:probe.y});
+      if(trail.length>26)trail.shift();
+      boost=Math.max(0,boost-.006);
+      if(invuln>0)invuln--;
+      dist+=sp*9*(1+boost);
+      if(frame%170===0)spawnPlanet();
+      if(frame%64===0)spawnRock();
+      if(frame%130===0)spawnOrb();
+      planets=planets.filter(function(p){p.y+=sp*.82;return p.y-p.r<H+90;});
+      rocks=rocks.filter(function(rk){
+        rk.y+=sp*1.06;rk.rot+=rk.vr;
+        var d=Math.hypot(rk.x-probe.x,rk.y-probe.y);
+        if(d<rk.r+probe.r-4&&invuln<=0){
+          hull--;invuln=90;shake=13;boost=0;
+          if(hull<=0)gameOver();
+          return false;
+        }
+        return rk.y-rk.r<H+40;
+      });
+      orbs=orbs.filter(function(o){
+        o.y+=sp;
+        if(Math.hypot(o.x-probe.x,o.y-probe.y)<o.r+probe.r+6){
+          dist+=600;rings.push({x:o.x,y:o.y,r:8});
+          return false;
+        }
+        return o.y<H+30;
+      });
+      setFact(dist);updateHud();
+    } else if(state==='ready'){
+      probe.y=H-130+Math.sin(frame*.05)*8;
+      target.x=probe.x;target.y=probe.y;
+    }
+    draw();
+    requestAnimationFrame(step);
+  }
+
+  var wrap=document.getElementById('wrap');
+  function pos(e){
+    var r=cv.getBoundingClientRect();
+    return {x:(e.clientX-r.left)*W/r.width,y:(e.clientY-r.top)*H/r.height};
+  }
+  wrap.addEventListener('pointermove',function(e){
+    if(state!=='playing')return;
+    var p=pos(e);target.x=p.x;target.y=p.y-56; // probe rides above the finger
+  });
+  wrap.addEventListener('pointerdown',function(e){
+    if(e.target===ovBtn||state!=='playing')return;
+    e.preventDefault();
+    var p=pos(e);target.x=p.x;target.y=p.y-56;
+  });
+  addEventListener('keydown',function(e){
+    if(e.code.indexOf('Arrow')===0){e.preventDefault();keys[e.code]=true;}
+    if(e.code==='Space'&&state!=='playing'){e.preventDefault();start();}
+  });
+  addEventListener('keyup',function(e){keys[e.code]=false;});
+  function start(){reset();state='playing';overlay.hidden=true;}
+  ovBtn.addEventListener('click',start);
+
+  reset();state='ready';
+  requestAnimationFrame(step);
+})();
+</script>
+</body>
+</html>
