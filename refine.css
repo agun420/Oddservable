@@ -463,3 +463,21 @@ a:hover .rf-roll i,button:hover .rf-roll i{transform:translateY(-1.25em)}
 .hero-glow{position:absolute!important; pointer-events:none}
 .hero{grid-template-columns:minmax(0,1fr)}
 @media(min-width:761px){.hero{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}}
+
+/* Mobile optimisation pass Dec 12: compact header, hero fits the phone */
+@media (max-width:640px){
+  .soc-ribbon{padding:6px 44px 6px 8px!important; gap:10px!important}
+  header.site-head,header{padding:10px 14px 6px!important}
+  .brand{font-size:19px!important; letter-spacing:.22em!important}
+  .subscribe,.site-head .primary{padding:9px 20px!important; font-size:12px!important; min-height:40px}
+  .main-btns{display:grid!important; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px!important; padding:0 12px}
+  .main-btn{justify-content:center; padding:11px 4px!important; font-size:11px!important; letter-spacing:.06em!important; min-height:44px; white-space:nowrap}
+  .main-btn svg{width:15px!important; height:15px!important; flex:none}
+  .hero{min-height:0!important; padding:30px 16px 34px!important; gap:16px!important}
+  .hero h1{font-size:clamp(34px,10.5vw,44px)!important}
+  .lede{font-size:16.5px!important; line-height:1.55!important}
+  .actions .primary{width:100%; justify-content:center; min-height:52px}
+  .rf-acc{height:210px}
+  .rf-flap b{padding:7px 5px}
+  footer{padding-left:16px!important; padding-right:16px!important}
+}
