@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>Pop! — Oddservable Science</title>
+<meta name="description" content="A playable Oddservable game: your plane is climbing, pressure is building in your ears. Swallow at the right moment to pop them. How high can you climb?">
+<meta name="theme-color" content="#000000">
+<link rel="canonical" href="https://oddservable.com/play/pop/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Oddservable Science">
+<meta property="og:title" content="Pop! — Oddservable Science">
+<meta property="og:description" content="Your plane is climbing and pressure is building in your ears. Swallow at the right moment to pop them. How high can you climb?">
+<meta property="og:url" content="https://oddservable.com/play/pop/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23000'/%3E%3Ctext x='32' y='47' font-family='Georgia,serif' font-size='44' fill='%23E0B84F' text-anchor='middle'%3E%3F%3C/text%3E%3C/svg%3E">
+
+<style>
+  :root{--gold:#E0B84F;--ink:#f5efdd;--muted:#b9b09a;--azure:#4db8ff;--red:#ff6b5e}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#000;color:var(--ink);font-family:Georgia,'Times New Roman',serif;min-height:100vh;display:flex;flex-direction:column;align-items:center}
+  header{width:100%;max-width:560px;display:flex;justify-content:space-between;align-items:center;padding:14px 18px}
+  .brand{color:var(--gold);text-decoration:none;letter-spacing:.18em;font-size:13px}
+  nav a{color:var(--muted);text-decoration:none;font-size:13px;margin-left:16px}
+  h1{font-size:30px;font-weight:normal;letter-spacing:.04em;text-align:center}
+  h1 .q{color:var(--gold)}
+  .sub{color:var(--muted);text-align:center;font-size:15px;line-height:1.5;max-width:460px;padding:8px 18px 14px}
+  #wrap{position:relative;width:min(94vw,480px);aspect-ratio:3/4;max-height:72vh;border:1px solid rgba(224,184,79,.35);border-radius:14px;overflow:hidden;background:linear-gradient(#061a33,#0a2c52 55%,#123a66);touch-action:none;user-select:none;-webkit-user-select:none}
+  canvas{width:100%;height:100%;display:block}
+  #hud{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;padding:12px 16px;font-size:15px;letter-spacing:.08em;pointer-events:none;text-shadow:0 1px 6px #000}
+  #alt{color:var(--azure)} #best{color:var(--gold)}
+  #gauge{position:absolute;left:18px;right:18px;bottom:86px;height:22px;border:1px solid rgba(245,239,221,.45);border-radius:999px;background:rgba(0,0,0,.45);overflow:hidden;pointer-events:none}
+  #zone{position:absolute;top:0;bottom:0;background:rgba(224,184,79,.55)}
+  #needle{position:absolute;top:-2px;bottom:-2px;width:4px;background:#fff;border-radius:2px;box-shadow:0 0 8px #fff}
+  #glabel{position:absolute;left:0;right:0;bottom:114px;text-align:center;font-size:12px;letter-spacing:.22em;color:var(--muted);pointer-events:none;text-shadow:0 1px 6px #000}
+  #popBtn{position:absolute;left:50%;transform:translateX(-50%);bottom:18px;background:var(--gold);color:#000;border:none;border-radius:999px;padding:14px 44px;font-family:inherit;font-size:18px;letter-spacing:.14em;cursor:pointer}
+  #popBtn:active{transform:translateX(-50%) scale(.96)}
+  #fact{position:absolute;left:0;right:0;top:48px;text-align:center;font-size:14px;font-style:italic;opacity:0;transition:opacity .5s;pointer-events:none;text-shadow:0 1px 8px #000;padding:0 26px}
+  #muffle{position:absolute;top:44px;right:16px;font-size:15px;pointer-events:none;text-shadow:0 1px 6px #000}
+  #overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:rgba(0,4,12,.6);text-align:center;padding:24px;z-index:3}
+  #overlay h2{font-size:26px;font-weight:normal}
+  #overlay p{color:var(--muted);font-size:15px;line-height:1.55;max-width:350px}
+  #overlay .score{font-size:40px;color:var(--azure)}
+  .btn{background:var(--gold);color:#000;border:none;border-radius:999px;padding:13px 34px;font-family:inherit;font-size:16px;letter-spacing:.06em;cursor:pointer}
+  .hidden{display:none!important}
+  footer{max-width:560px;text-align:center;color:var(--muted);font-size:14px;line-height:1.6;padding:18px}
+  footer a{color:var(--gold)}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="https://oddservable.com/"><b>ODD</b>SERVABLE</a>
+  <nav><a href="https://oddservable.com/play/">Play</a><a href="https://oddservable.com/episodes/">Episodes</a><a href="https://oddservable.com/merch/">Merch</a></nav>
+</header>
+<h1>Pop<span class="q">!</span></h1>
+<p class="sub">Your plane is climbing and the air in your ears cannot keep up. Pressure builds, sound goes muffled — then you swallow, a tiny tube opens, and <i>pop</i>. Hit SWALLOW when the needle crosses the gold. Three muffles and the flight is ruined.</p>
+<div id="wrap">
+  <canvas id="game"></canvas>
+  <div id="hud"><span id="alt">0 ft</span><span id="best"></span></div>
+  <div id="muffle"></div>
+  <div id="fact"></div>
+  <div id="glabel">PRESSURE IN YOUR EARS</div>
+  <div id="gauge"><div id="zone"></div><div id="needle"></div></div>
+  <button id="popBtn">SWALLOW</button>
+  <div id="overlay">
+    <h2 id="ovTitle">Ready for takeoff?</h2>
+    <div class="score hidden" id="ovScore"></div>
+    <p id="ovText">As the plane climbs, cabin pressure falls. The air trapped behind your eardrum pushes out, and everything sounds underwater — until the Eustachian tube opens and lets it escape. That escape is the pop.</p>
+    <button class="btn" id="startBtn">Take off</button>
+  </div>
+</div>
+<footer>Why do ears pop on a plane? The episode lands with the <a href="https://oddservable.com/play/">Play the Why</a> arcade — one game per question, every mechanic true.</footer>
+<script>
+(function(){
+"use strict";
+var cv=document.getElementById('game'),ctx=cv.getContext('2d');
+var wrap=document.getElementById('wrap'),altEl=document.getElementById('alt'),bestEl=document.getElementById('best');
+var needle=document.getElementById('needle'),zone=document.getElementById('zone'),fact=document.getElementById('fact'),muffleEl=document.getElementById('muffle');
+var overlay=document.getElementById('overlay'),ovTitle=document.getElementById('ovTitle'),ovText=document.getElementById('ovText'),ovScore=document.getElementById('ovScore');
+var W=0,H=0,dpr=Math.min(window.devicePixelRatio||1,2);
+function resize(){W=wrap.clientWidth;H=wrap.clientHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);}
+window.addEventListener('resize',resize);resize();
+var best=+(localStorage.getItem('odd-pop-best')||0);
+function showBest(){bestEl.textContent=best?('BEST '+best.toLocaleString()+' ft'):'';}
+showBest();
+var FACTS=[
+ [1500,'Cabin pressure is already falling — your ears notice before you do.'],
+ [6000,'Swallowing and yawning pull the Eustachian tube open.'],
+ [12000,'The pop is trapped air escaping to match the cabin.'],
+ [20000,'Cruising cabins feel like a mountain, about 6,000–8,000 ft.'],
+ [30000,'Descent is harder: air must push back in, not out.'],
+ [38000,'Babies cry on landing for exactly this reason.']
+];
+var running=false,alt=0,speed=0,needlePos=0,needleDir=1,zoneC=0.5,zoneW=0.22,muffles=0,combo=0,pops=0,shown={},clouds=[],t=0,last=0,flash=0;
+for(var i=0;i<26;i++)clouds.push({x:Math.random(),y:Math.random(),s:0.5+Math.random(),v:0.4+Math.random()*0.8});
+function newZone(){zoneW=Math.max(0.09,0.22-alt/220000);zoneC=zoneW/2+Math.random()*(1-zoneW);}
+function start(){
+  alt=0;speed=260;needlePos=0;needleDir=1;muffles=0;combo=0;pops=0;shown={};t=0;flash=0;
+  newZone();overlay.classList.add('hidden');running=true;last=performance.now();
+  fact.style.opacity=0;muffleEl.textContent='';
+  requestAnimationFrame(frame);
+}
+function end(){
+  running=false;
+  var score=Math.floor(alt);
+  if(score>best){best=score;localStorage.setItem('odd-pop-best',best);showBest();}
+  ovTitle.textContent='Fully muffled.';
+  ovScore.textContent=score.toLocaleString()+' ft';
+  ovScore.classList.remove('hidden');
+  ovText.textContent=pops+' clean pops, best combo x'+Math.max(combo,0)+'. In real life the fix is the same one you just played: swallow, yawn, or sip water — open the tube, equalize the pressure.';
+  document.getElementById('startBtn').textContent='Fly again';
+  overlay.classList.remove('hidden');
+}
+function swallow(){
+  if(!running)return;
+  var d=Math.abs(needlePos-zoneC);
+  if(d<=zoneW/2){
+    pops++;combo++;flash=1;
+    alt+=140*combo; // clean pop, climb bonus
+    fact.textContent=(d<=zoneW/6?'Perfect pop. ':'Pop. ')+'Pressure equalized'+(combo>1?(' — combo x'+combo):'')+'.';
+    fact.style.opacity=1;
+    needlePos=0;needleDir=1;newZone();
+  }else{
+    combo=0;muffles++;
+    muffleEl.textContent='🔇'.repeat(muffles);
+    fact.textContent=needlePos<zoneC?'Too soon — the tube was not ready. Sound goes muffled.':'Too late — pressure wins this round. Sound goes muffled.';
+    fact.style.opacity=1;
+    if(muffles>=3){draw();end();return;}
+    needlePos=0;needleDir=1;newZone();
+  }
+}
+function frame(now){
+  if(!running)return;
+  var dt=Math.min(0.05,(now-last)/1000);last=now;t+=dt;
+  speed=260+alt/90;
+  alt+=speed*dt;
+  var ns=0.55+alt/26000; // needle sweeps faster as you climb
+  needlePos+=needleDir*ns*dt;
+  if(needlePos>=1){needlePos=1;needleDir=-1;}
+  if(needlePos<=0){needlePos=0;needleDir=1;}
+  if(flash>0)flash=Math.max(0,flash-dt*2.2);
+  for(var i=0;i<FACTS.length;i++){
+    if(alt>=FACTS[i][0]&&!shown[i]){shown[i]=1;fact.textContent=FACTS[i][1];fact.style.opacity=1;}
+  }
+  draw();
+  requestAnimationFrame(frame);
+}
+function draw(){
+  var g=ctx.createLinearGradient(0,0,0,H);
+  var high=Math.min(1,alt/38000);
+  g.addColorStop(0,'rgb('+(6+high*2)+','+(26-high*14)+','+(51-high*26)+')');
+  g.addColorStop(1,'rgb(18,58,102)');
+  ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  // stars fade in with altitude
+  ctx.fillStyle='rgba(245,239,221,'+(high*0.8)+')';
+  for(var s=0;s<40;s++){var sx=(s*97.3)%W,sy=(s*57.7)%(H*0.6);ctx.fillRect(sx,sy,1.6,1.6);}
+  // clouds streaming down
+  ctx.fillStyle='rgba(245,239,221,0.16)';
+  clouds.forEach(function(c){
+    var y=((c.y+t*0.05*c.v*(running?1:0.2))%1.15-0.08)*H;
+    var x=c.x*W,r=26*c.s;
+    ctx.beginPath();ctx.ellipse(x,y,r*1.7,r*0.55,0,0,Math.PI*2);ctx.fill();
+    ctx.beginPath();ctx.ellipse(x+r*0.7,y+r*0.25,r*1.1,r*0.42,0,0,Math.PI*2);ctx.fill();
+  });
+  // plane
+  var px=W/2,py=H*0.42+Math.sin(t*2)*5;
+  ctx.save();ctx.translate(px,py);ctx.rotate(-0.12);
+  ctx.fillStyle='#f5efdd';
+  ctx.beginPath();ctx.ellipse(0,0,54,11,0,0,Math.PI*2);ctx.fill();          // fuselage
+  ctx.beginPath();ctx.moveTo(-6,2);ctx.lineTo(-30,34);ctx.lineTo(-12,36);ctx.lineTo(12,4);ctx.closePath();ctx.fill(); // wing
+  ctx.fillStyle='#E0B84F';
+  ctx.beginPath();ctx.moveTo(-48,-2);ctx.lineTo(-64,-24);ctx.lineTo(-52,-25);ctx.lineTo(-38,-4);ctx.closePath();ctx.fill(); // tail
+  ctx.fillStyle='#4db8ff';
+  for(var wI=0;wI<6;wI++){ctx.beginPath();ctx.arc(-30+wI*13,-3,3,0,Math.PI*2);ctx.fill();}
+  ctx.restore();
+  // ear pressure ring around plane: grows/reddens with needle, flashes gold on pop
+  var danger=Math.abs(needlePos-zoneC)<=zoneW/2?0:Math.min(1,Math.abs(needlePos-zoneC)*2.2);
+  ctx.beginPath();ctx.arc(px,py,74+needlePos*16,0,Math.PI*2);
+  ctx.strokeStyle=flash>0?'rgba(224,184,79,'+flash+')':('rgba('+(120+danger*135)+','+(184-danger*110)+',255,'+(0.25+needlePos*0.4)+')');
+  ctx.lineWidth=3;ctx.stroke();
+  ctx.fillStyle='rgba(245,239,221,0.85)';ctx.font='13px Georgia';ctx.textAlign='center';
+  ctx.fillText(combo>1?('COMBO x'+combo):'',px,py-96);
+  // gauge
+  zone.style.left=((zoneC-zoneW/2)*100)+'%';zone.style.width=(zoneW*100)+'%';
+  needle.style.left='calc('+(needlePos*100)+'% - 2px)';
+  altEl.textContent=Math.floor(alt).toLocaleString()+' ft';
+}
+document.getElementById('startBtn').addEventListener('click',start);
+document.getElementById('popBtn').addEventListener('pointerdown',function(e){e.preventDefault();swallow();});
+window.addEventListener('keydown',function(e){
+  if(e.code==='Space'||e.code==='ArrowUp'){e.preventDefault();if(running)swallow();else start();}
+});
+draw();
+})();
+</script>
+</body>
+</html>

@@ -11,13 +11,14 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Oddservable Science">
 <meta property="og:title" content="Play the Why — Games from Oddservable Science">
-<meta property="og:description" content="Two games. Zero homework. Every mechanic is a real mechanism.">
+<meta property="og:description" content="Three games. Zero homework. Every mechanic is a real mechanism.">
 <meta property="og:url" content="https://oddservable.com/play/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23000'/%3E%3Ctext x='32' y='47' font-family='Georgia,serif' font-size='44' fill='%23E0B84F' text-anchor='middle'%3E%3F%3C/text%3E%3C/svg%3E">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ItemList","name":"Oddservable Science games","itemListElement":[
 {"@type":"ListItem","position":1,"name":"The Azure Dive","url":"https://oddservable.com/play/azure-dive/"},
-{"@type":"ListItem","position":2,"name":"The Mind Teaser","url":"https://oddservable.com/play/mind-teaser/"}]}
+{"@type":"ListItem","position":2,"name":"The Mind Teaser","url":"https://oddservable.com/play/mind-teaser/"},
+{"@type":"ListItem","position":3,"name":"Pop!","url":"https://oddservable.com/play/pop/"}]}
 </script>
 <style>
   :root { --gold:#E0B84F; --gold-dim:rgba(224,184,79,.45); --ink:#f5efdd; --muted:#cfc7ae; --azure:#2ea8ff; }
@@ -94,10 +95,27 @@
   .soon .scene { background:radial-gradient(120% 130% at 50% 0%, #161616 0%, #050505 70%); display:grid; place-items:center; }
   .soon .scene span { font-size:64px; letter-spacing:.18em; color:rgba(224,184,79,.4); }
   .soon .play-btn { background:transparent; border:1.5px solid var(--gold-dim); color:var(--gold); box-shadow:none; }
+
+  .card.pop { background:linear-gradient(168deg,#123a66 0%,#0a2c52 42%,#04142a 100%);
+              border:1px solid rgba(224,184,79,.55); box-shadow:0 24px 60px rgba(0,30,70,.55), inset 0 1px 0 rgba(255,226,150,.3); }
+  .card.pop:hover { box-shadow:0 34px 80px rgba(0,50,110,.65), 0 0 44px rgba(224,184,79,.35), inset 0 1px 0 rgba(255,226,150,.35); }
+  .scene.sky { background:linear-gradient(180deg,#0a2c52 0%,#123a66 45%,#2a5f9e 78%,#7fb6e8 100%); }
+  .plane { position:absolute; left:12%; top:30%; font-size:44px; color:#fff; text-shadow:0 6px 18px rgba(0,0,0,.55); animation:climb 4.2s ease-in-out infinite; }
+  @keyframes climb { 0%,100% { transform:translate(0,10px) rotate(-8deg);} 50% { transform:translate(120px,-26px) rotate(-14deg);} }
+  .cloud { position:absolute; background:rgba(255,255,255,.75); border-radius:999px; filter:blur(1px); animation:drift 6s ease-in-out infinite alternate; }
+  .gauge-demo { position:absolute; left:16px; right:16px; bottom:20px; height:20px; border:1px solid rgba(255,255,255,.55);
+                border-radius:999px; background:rgba(0,0,0,.45); overflow:hidden; }
+  .gauge-demo .zone { position:absolute; top:0; bottom:0; left:58%; width:20%; background:rgba(224,184,79,.65); }
+  .gauge-demo .needle { position:absolute; top:-2px; bottom:-2px; width:4px; background:#fff; border-radius:2px;
+                        box-shadow:0 0 9px #fff; animation:sweep 2.6s ease-in-out infinite alternate; }
+  @keyframes sweep { from { left:4%; } to { left:94%; } }
+  .gauge-label { position:absolute; left:0; right:0; bottom:48px; text-align:center; font-size:10.5px;
+                 letter-spacing:.26em; color:rgba(255,255,255,.9); text-shadow:0 1px 6px rgba(0,0,0,.6); }
+  .pop .play-btn { background:var(--gold); color:#1c1505; box-shadow:0 10px 30px rgba(224,184,79,.5); }
   footer { margin-top:56px; text-align:center; color:var(--muted); font-size:14.5px; line-height:1.7; }
   footer .tag { letter-spacing:.34em; font-size:11.5px; text-transform:uppercase; color:var(--gold); }
   @media (prefers-reduced-motion: reduce) {
-    .photon, .plankton, .bigq, .mini-q { animation:none !important; }
+    .photon, .plankton, .bigq, .mini-q, .plane, .cloud, .gauge-demo .needle { animation:none !important; }
   }
 </style>
 </head>
@@ -117,7 +135,7 @@
   <div class="hero">
     <div class="kicker">The Oddservable Arcade</div>
     <h1>PLAY THE <span class="gold">WHY</span></h1>
-    <p class="tagline">Two games. Zero homework. Every mechanic is a real mechanism —<br>you don't read the science, you survive it.</p>
+    <p class="tagline">Three games. Zero homework. Every mechanic is a real mechanism —<br>you don't read the science, you survive it.</p>
     <p class="hint">Tilt a card — the games lean back</p>
   </div>
 
@@ -141,6 +159,25 @@
       <div class="chips"><span class="chip">Arcade</span><span class="chip">60 seconds</span><span class="chip">Touch + keys</span></div>
       <p class="best" id="best-dive" hidden>Your best dive: <b></b></p>
       <span class="play-btn">▶ Dive in</span>
+    </a>
+
+
+    <a class="card pop tilt" href="https://oddservable.com/play/pop/">
+      <span class="badge-new" style="background:var(--gold);color:#1c1505">New</span>
+      <div class="scene sky" aria-hidden="true">
+        <span class="cloud" style="width:74px;height:18px;left:58%;top:20%"></span>
+        <span class="cloud" style="width:52px;height:14px;left:16%;top:58%;animation-delay:-3s"></span>
+        <span class="cloud" style="width:90px;height:20px;left:64%;top:64%;animation-delay:-1.5s"></span>
+        <div class="plane">✈</div>
+        <div class="gauge-label">SWALLOW IN THE GOLD</div>
+        <div class="gauge-demo"><div class="zone"></div><div class="needle"></div></div>
+      </div>
+      <h2>Pop!</h2>
+      <p class="what">Your plane is climbing and pressure is building in your ears. A needle sweeps faster as altitude rises — hit SWALLOW in the gold zone to pop them. Three muffles ends the flight.</p>
+      <p class="why">Why it's true: swallowing opens the Eustachian tube and lets air equalize. Cruising cabin pressure feels like 6,000–8,000 ft — and descent is the hard direction.</p>
+      <div class="chips"><span class="chip">Timing</span><span class="chip">Tap + spacebar</span><span class="chip">Combo pops</span></div>
+      <p class="best" id="best-pop" hidden>Your best altitude: <b></b></p>
+      <span class="play-btn">▶ Take off</span>
     </a>
 
     <a class="card gold tilt" href="https://oddservable.com/play/mind-teaser/">
@@ -180,6 +217,8 @@
 try {
   var dive = parseFloat(localStorage.getItem('azureDiveBest'));
   if (dive > 0) { var d = document.getElementById('best-dive'); d.querySelector('b').textContent = Math.round(dive) + ' m deep'; d.hidden = false; }
+  var pop = parseFloat(localStorage.getItem('odd-pop-best'));
+  if (pop > 0) { var p = document.getElementById('best-pop'); p.querySelector('b').textContent = Math.round(pop).toLocaleString() + ' ft'; p.hidden = false; }
   var quiz = JSON.parse(localStorage.getItem('oddBest') || '0');
   if (quiz > 0) { var q = document.getElementById('best-quiz'); q.querySelector('b').textContent = quiz + ' points'; q.hidden = false; }
 } catch (e) {}

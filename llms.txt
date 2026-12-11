@@ -12,6 +12,7 @@ Oddservable Science explains the mechanisms behind ordinary phenomena: why the s
 
 - [Play the Why — games hub](https://oddservable.com/play/): Playable science games; every mechanic is a real mechanism.
 - [The Azure Dive](https://oddservable.com/play/azure-dive/): Arcade game — steer a photon diving into the ocean as water absorbs colors in order; companion to the ocean-blue episode.
+- [Pop!](https://oddservable.com/play/pop/): Timing game — swallow in the gold zone to pop your ears as the plane climbs; companion to the ears-pop episode.
 - [The Mind Teaser — gamified science quiz](https://oddservable.com/play/mind-teaser/): Eighteen questions, three levels, three lives; every answer links to its episode page.
 - [Support Oddservable Science](https://oddservable.com/support/): Buy a $5 coffee to fund the daily episodes.
 - [The Science Shelf](https://oddservable.com/shop/): Recommended science kits, gear, books, and courses with affiliate disclosure, ranked by commission.
