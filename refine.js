@@ -100,3 +100,92 @@
   pull.addEventListener("click", fire);
   window.addEventListener("resize", function () { if (canvas) size(); });
 })();
+
+/* Micro-interactions: tilt+glare, word reveal, count-up, CTA burst */
+(function () {
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduced) return;
+
+  /* Word-by-word headline reveal */
+  document.querySelectorAll("h1").forEach(function (h) {
+    var i = 0;
+    Array.prototype.slice.call(h.childNodes).forEach(function (node) {
+      if (node.nodeType === 3 && node.textContent.trim()) {
+        var frag = document.createDocumentFragment();
+        node.textContent.split(/(\s+)/).forEach(function (part) {
+          if (!part.trim()) { frag.appendChild(document.createTextNode(part)); return; }
+          var s = document.createElement("span");
+          s.className = "rf-word"; s.style.setProperty("--i", i++);
+          s.textContent = part; frag.appendChild(s);
+        });
+        h.replaceChild(frag, node);
+      } else if (node.nodeType === 1) {
+        node.classList.add("rf-word"); node.style.setProperty("--i", i++);
+      }
+    });
+  });
+
+  /* Tilt + glare on cards that don't already tilt */
+  if (window.matchMedia("(hover: hover)").matches) {
+    document.querySelectorAll(".card:not(.tilt), .feature, .way").forEach(function (el) {
+      el.classList.add("rf-tilt");
+      el.addEventListener("pointermove", function (e) {
+        var r = el.getBoundingClientRect();
+        var px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+        el.style.setProperty("--ry", ((px - .5) * 7).toFixed(2) + "deg");
+        el.style.setProperty("--rx", ((.5 - py) * 7).toFixed(2) + "deg");
+        el.style.setProperty("--mx", (px * 100) + "%");
+        el.style.setProperty("--my", (py * 100) + "%");
+      });
+      el.addEventListener("pointerleave", function () {
+        el.style.setProperty("--rx", "0deg"); el.style.setProperty("--ry", "0deg");
+      });
+    });
+  }
+
+  /* Count-up numbers when they scroll into view */
+  var nums = document.querySelectorAll(".strip b, .price, .final-score");
+  if ("IntersectionObserver" in window && nums.length) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        io.unobserve(en.target);
+        var el = en.target, m = el.textContent.match(/([\d,]+(?:\.\d+)?)/);
+        if (!m) return;
+        var end = parseFloat(m[1].replace(/,/g, "")), pre = el.textContent.slice(0, m.index),
+            post = el.textContent.slice(m.index + m[1].length), t0 = null;
+        var step = function (t) {
+          if (!t0) t0 = t;
+          var k = Math.min((t - t0) / 800, 1), e = 1 - Math.pow(1 - k, 3);
+          el.textContent = pre + Math.round(end * e).toLocaleString() + post;
+          if (k < 1) window.requestAnimationFrame(step);
+          else el.classList.add("rf-pop");
+        };
+        window.requestAnimationFrame(step);
+      });
+    }, { threshold: .6 });
+    nums.forEach(function (n) { io.observe(n); });
+  }
+
+  /* Small gold burst when a game actually starts */
+  ["btnStart", "startBtn", "ovBtn"].forEach(function (id) {
+    var b = document.getElementById(id);
+    if (!b) return;
+    b.addEventListener("click", function () {
+      var r = b.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+      for (var i = 0; i < 26; i++) {
+        var d = document.createElement("span");
+        var a = Math.random() * Math.PI * 2, v = 34 + Math.random() * 66;
+        d.style.cssText = "position:fixed;z-index:120;pointer-events:none;width:5px;height:5px;border-radius:50%;" +
+          "left:" + x + "px;top:" + y + "px;background:" + ["#ffe98a", "#e8c15a", "#fff6d8"][i % 3];
+        document.body.appendChild(d);
+        d.animate([
+          { transform: "translate(0,0) scale(1)", opacity: 1 },
+          { transform: "translate(" + (Math.cos(a) * v) + "px," + (Math.sin(a) * v - 26) + "px) scale(.2)", opacity: 0 }
+        ], { duration: 620 + Math.random() * 260, easing: "cubic-bezier(.22,1,.36,1)" })
+          .onfinish = (function (el) { return function () { el.remove(); }; })(d);
+      }
+    });
+  });
+})();
