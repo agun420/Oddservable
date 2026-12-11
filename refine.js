@@ -249,3 +249,68 @@
     });
   }
 })();
+
+/* Before/after divider on the homepage hero photo */
+(function () {
+  "use strict";
+  var photo = document.getElementById("photo");
+  if (!photo || photo.closest(".rf-ba")) return;
+  var wrap = document.createElement("div");
+  wrap.className = "rf-ba";
+  photo.parentNode.insertBefore(wrap, photo);
+  wrap.appendChild(photo);
+  var top = document.createElement("img");
+  top.className = "rf-ba-top"; top.alt = ""; top.setAttribute("aria-hidden", "true");
+  top.src = photo.src;
+  wrap.appendChild(top);
+  [["left", "Sunlight in"], ["right", "Azure survives"]].forEach(function (cfg) {
+    var t = document.createElement("span");
+    t.className = "rf-ba-tag " + cfg[0]; t.textContent = cfg[1];
+    wrap.appendChild(t);
+  });
+  var line = document.createElement("div"); line.className = "rf-ba-line"; wrap.appendChild(line);
+  var knob = document.createElement("div"); knob.className = "rf-ba-knob";
+  knob.textContent = "↔"; knob.setAttribute("aria-hidden", "true"); wrap.appendChild(knob);
+  var range = document.createElement("input");
+  range.type = "range"; range.min = 4; range.max = 96; range.value = 50;
+  range.setAttribute("aria-label", "Drag to compare sunlight entering the ocean with the azure that survives");
+  wrap.appendChild(range);
+  var set = function (v) { wrap.style.setProperty("--split", v + "%"); };
+  range.addEventListener("input", function () { set(range.value); });
+  new MutationObserver(function () { top.src = photo.src; })
+    .observe(photo, { attributes: true, attributeFilter: ["src"] });
+})();
+
+/* Image accordion of episode covers, above the feature cards */
+(function () {
+  "use strict";
+  var features = document.querySelector(".features");
+  if (!features || document.querySelector(".rf-acc")) return;
+  var items = [
+    ["Why is the ocean blue?", "why-is-the-ocean-blue", "63AqtryLSuA"],
+    ["Why is the sky blue?", "why-is-the-sky-blue", "0Wy6eH4PsGI"],
+    ["Why does El Niño change winter?", "why-does-el-nino-change-winter", "E4PudNemVbI"],
+    ["Sharks are older than trees", "sharks-are-older-than-trees", "fQbWUlJMUk0"],
+    ["Cleopatra and the iPhone", "cleopatra-lived-closer-to-the-iphone-than-to-the-great-pyramid", "h002gdJu1jw"]
+  ];
+  var head = document.createElement("p");
+  head.className = "rf-acc-head"; head.textContent = "Hover a cover — it opens";
+  var acc = document.createElement("div");
+  acc.className = "rf-acc";
+  items.forEach(function (it, i) {
+    var a = document.createElement("a");
+    a.href = "https://oddservable.com/episodes/" + it[1] + "/";
+    if (i === 0) a.className = "open";
+    var img = document.createElement("img");
+    img.src = "https://i.ytimg.com/vi/" + it[2] + "/hqdefault.jpg";
+    img.alt = it[0]; img.loading = "lazy";
+    var s = document.createElement("span"); s.textContent = it[0];
+    a.appendChild(img); a.appendChild(s); acc.appendChild(a);
+    a.addEventListener("pointerenter", function () {
+      acc.querySelectorAll("a").forEach(function (x) { x.classList.remove("open"); });
+      a.classList.add("open");
+    });
+  });
+  features.parentNode.insertBefore(head, features);
+  features.parentNode.insertBefore(acc, features);
+})();

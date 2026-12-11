@@ -355,3 +355,39 @@ footer{position:relative}
   body:has(>.mark)::before,body:has(>.mark)::after,body:has(>.mark) .mark{animation:none!important}
   .rf-layer{clip-path:none!important; opacity:1!important}
 }
+
+/* ---------- Before/after hero divider + image accordion (reel part 2) ---------- */
+.rf-ba{position:relative; overflow:hidden; border-radius:18px; touch-action:none}
+.rf-ba>img.photo{display:block; width:100%; margin:0!important}
+.rf-ba .rf-ba-top{position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
+  filter:grayscale(.85) brightness(1.25) contrast(.92);
+  clip-path:inset(0 calc(100% - var(--split,50%)) 0 0)}
+.rf-ba .rf-ba-line{position:absolute; top:0; bottom:0; left:var(--split,50%); width:2px;
+  background:var(--rf-gold-hi); box-shadow:0 0 16px rgba(255,233,138,.8); transform:translateX(-1px)}
+.rf-ba .rf-ba-knob{position:absolute; top:50%; left:var(--split,50%); transform:translate(-50%,-50%);
+  width:42px; height:42px; border-radius:50%; display:grid; place-items:center;
+  background:linear-gradient(120deg,var(--rf-gold-hi),var(--rf-gold)); color:var(--rf-ink);
+  font:700 15px system-ui,sans-serif; box-shadow:0 10px 26px rgba(0,0,0,.55); cursor:ew-resize}
+.rf-ba .rf-ba-tag{position:absolute; top:12px; z-index:2; font:700 10px system-ui,sans-serif;
+  letter-spacing:.18em; text-transform:uppercase; color:var(--rf-cream);
+  background:rgba(10,9,7,.62); border:1px solid rgba(247,240,223,.25);
+  padding:6px 10px; border-radius:999px; backdrop-filter:blur(6px)}
+.rf-ba .rf-ba-tag.left{left:12px}.rf-ba .rf-ba-tag.right{right:12px}
+.rf-ba input[type=range]{position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:ew-resize; margin:0}
+
+.rf-acc{display:flex; gap:8px; height:300px; margin:34px auto 0; max-width:1080px; padding:0 12px}
+.rf-acc a{position:relative; flex:1; overflow:hidden; border-radius:16px; text-decoration:none;
+  transition:flex .65s cubic-bezier(.22,1,.36,1); min-width:0}
+.rf-acc a:hover,.rf-acc a:focus-visible,.rf-acc a.open{flex:3.4}
+.rf-acc img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
+  filter:saturate(.75) brightness(.72); transition:filter .5s ease,transform .65s cubic-bezier(.22,1,.36,1)}
+.rf-acc a:hover img,.rf-acc a.open img{filter:saturate(1.05) brightness(.92); transform:scale(1.05)}
+.rf-acc span{position:absolute; left:14px; right:14px; bottom:14px; z-index:2;
+  font:italic 600 17px/1.3 Georgia,serif; color:var(--rf-cream);
+  text-shadow:0 2px 14px rgba(0,0,0,.85); opacity:0; transform:translateY(8px);
+  transition:opacity .4s ease .15s,transform .4s ease .15s; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.rf-acc a:hover span,.rf-acc a:focus-visible span,.rf-acc a.open span{opacity:1; transform:none}
+.rf-acc-head{max-width:1080px; margin:40px auto 0; padding:0 12px; text-align:center;
+  font:700 12px system-ui,sans-serif; letter-spacing:.3em; text-transform:uppercase; color:var(--rf-gold)}
+@media (max-width:640px){.rf-acc{height:230px}.rf-acc span{font-size:14px}}
+@media (prefers-reduced-motion:reduce){.rf-acc a,.rf-acc img{transition:none!important}}
