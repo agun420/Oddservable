@@ -435,3 +435,19 @@ a:hover .rf-roll i,button:hover .rf-roll i{transform:translateY(-1.25em)}
 .rf-progress{position:fixed; top:0; left:0; height:3px; width:0; z-index:9998;
   background:linear-gradient(90deg,var(--rf-gold),var(--rf-gold-hi));
   box-shadow:0 0 12px rgba(255,233,138,.75)}
+
+/* Liquid glass (Glisse idea, vanilla): sticky ribbon + secondary buttons */
+.soc-ribbon,.site-head,.merch-head,.play-head{
+  backdrop-filter:blur(18px) saturate(1.6); -webkit-backdrop-filter:blur(18px) saturate(1.6);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 -1px 0 rgba(255,255,255,.05),0 12px 34px rgba(0,0,0,.35)}
+.main-btn:not(.primary),.btn-ghost{
+  backdrop-filter:blur(10px) saturate(1.5); -webkit-backdrop-filter:blur(10px) saturate(1.5);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.18),inset 0 -8px 16px rgba(255,255,255,.04)}
+
+/* Halftone dots wash over the hero photo on hover (Shader Lab idea) */
+.rf-ba::after{content:""; position:absolute; inset:0; pointer-events:none; opacity:0;
+  transition:opacity .45s ease; mix-blend-mode:overlay;
+  background-image:radial-gradient(circle,rgba(255,233,138,.85) 1.1px,transparent 1.6px);
+  background-size:7px 7px}
+.rf-ba:hover::after{opacity:.5}
+@media (prefers-reduced-motion:reduce){.rf-ba::after{display:none}}
