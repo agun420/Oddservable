@@ -382,3 +382,55 @@
     setInterval(function () { idx = (idx + 1) % phrases.length; show(phrases[idx]); }, 4200);
   }
 })();
+
+/* Warped grid: points lean toward the cursor and spring back */
+(function () {
+  "use strict";
+  var hero = document.querySelector(".hero");
+  if (!hero || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var canvas = document.createElement("canvas");
+  canvas.className = "rf-warp"; canvas.setAttribute("aria-hidden", "true");
+  hero.insertBefore(canvas, hero.firstChild);
+  var ctx = canvas.getContext("2d");
+  var pts = [], mx = -9999, my = -9999, W = 0, H = 0, raf = null;
+  var GAP = 46;
+  function build() {
+    W = hero.clientWidth; H = hero.clientHeight;
+    canvas.width = W; canvas.height = H;
+    pts = [];
+    for (var y = GAP / 2; y < H; y += GAP)
+      for (var x = GAP / 2; x < W; x += GAP)
+        pts.push({ x: x, y: y, ox: x, oy: y });
+  }
+  function frame(t) {
+    ctx.clearRect(0, 0, W, H);
+    var pulse = 1 + Math.sin(t / 1400) * .12;
+    pts.forEach(function (p) {
+      var dx = mx - p.ox, dy = my - p.oy;
+      var d = Math.hypot(dx, dy) || 1;
+      var pull = Math.max(0, 1 - d / 220) * 26 * pulse;
+      p.x += ((p.ox + dx / d * pull) - p.x) * .08;
+      p.y += ((p.oy + dy / d * pull) - p.y) * .08;
+      var near = Math.max(0, 1 - d / 220);
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, 1.1 + near * 1.8, 0, 6.2832);
+      ctx.fillStyle = near > .05
+        ? "rgba(255,233,138," + (.25 + near * .65) + ")"
+        : "rgba(241,196,95,.20)";
+      ctx.fill();
+    });
+    raf = requestAnimationFrame(frame);
+  }
+  build();
+  raf = requestAnimationFrame(frame);
+  hero.addEventListener("pointermove", function (e) {
+    var r = hero.getBoundingClientRect();
+    mx = e.clientX - r.left; my = e.clientY - r.top;
+  });
+  hero.addEventListener("pointerleave", function () { mx = my = -9999; });
+  window.addEventListener("resize", build);
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden) { cancelAnimationFrame(raf); raf = null; }
+    else if (!raf) raf = requestAnimationFrame(frame);
+  });
+})();
