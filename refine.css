@@ -481,3 +481,10 @@ a:hover .rf-roll i,button:hover .rf-roll i{transform:translateY(-1.25em)}
   .rf-flap b{padding:7px 5px}
   footer{padding-left:16px!important; padding-right:16px!important}
 }
+
+/* Polish pass Dec 13 (Charles Liu reel 1719911526161013) */
+code,pre,.rf-flap b{font-feature-settings:"zero" 1}
+.hero{min-height:100svh; min-height:100dvh}
+blockquote{hanging-punctuation:first}
+.rf-ba,.rf-acc{transition:opacity .45s ease}
+.rf-ba.rf-fading,.rf-acc.rf-fading{opacity:0}
