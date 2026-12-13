@@ -286,17 +286,18 @@
   "use strict";
   var features = document.querySelector(".features");
   if (!features || document.querySelector(".rf-acc")) return;
-  var items = [
+  var items = null;
+  try {
+    if (typeof episodes !== "undefined" && episodes.length) {
+      items = episodes.slice(-10).reverse();
+    }
+  } catch (e) { items = null; }
+  if (!items) items = [
     ["Why is the ocean blue?", "why-is-the-ocean-blue", "63AqtryLSuA"],
     ["Why is the sky blue?", "why-is-the-sky-blue", "0Wy6eH4PsGI"],
     ["Why does El Niño change winter?", "why-does-el-nino-change-winter", "E4PudNemVbI"],
     ["Sharks are older than trees", "sharks-are-older-than-trees", "fQbWUlJMUk0"],
-    ["Cleopatra and the iPhone", "cleopatra-lived-closer-to-the-iphone-than-to-the-great-pyramid", "h002gdJu1jw"],
-    ["Why do your ears pop?", "why-do-your-ears-pop", "BNx3kUgx0hQ"],
-    ["Why does the shower curtain attack you?", "why-does-the-shower-curtain-attack-you", "HboZDcmcEKw"],
-    ["Why do rogue waves appear?", "why-do-rogue-waves-appear", "Zm9Q9hPzSJk"],
-    ["Why does the Moon change shape?", "why-does-the-moon-change-shape", "_xuHpjWRepE"],
-    ["Why is a car safe in lightning?", "why-is-a-car-safe-in-lightning", "UAAH46saBv0"]
+    ["Cleopatra and the iPhone", "cleopatra-lived-closer-to-the-iphone-than-to-the-great-pyramid", "h002gdJu1jw"]
   ];
   var head = document.createElement("p");
   head.className = "rf-acc-head"; head.textContent = "Hover a cover — it opens";
