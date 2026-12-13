@@ -52,11 +52,11 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{
   bottom:calc(12px + env(safe-area-inset-bottom))!important;
   font-size:10px!important; letter-spacing:.14em!important;
   padding:7px 11px!important; min-height:32px;
-  color:rgba(241,196,95,.85)!important;
+  color:#f1c45f!important;
   background:rgba(10,9,7,.55)!important;
   border:1px solid rgba(241,196,95,.32)!important; border-radius:999px!important;
   backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px);
-  opacity:.75;
+  opacity:1;
 }
 .bg-toggle:hover,.bg-toggle:focus-visible{opacity:1}
 body:has(.actionbar) .bg-toggle{bottom:calc(76px + env(safe-area-inset-bottom))!important}
@@ -191,7 +191,7 @@ header.topbar nav a:hover,body>header nav a:hover,nav.links a:hover{color:var(--
   display:grid; place-items:center; opacity:.62;
 }
 .bg-toggle::before{content:"✦"; font-size:15px; color:var(--rf-gold); line-height:1}
-body.bg-paused .bg-toggle{opacity:.4}
+body.bg-paused .bg-toggle{opacity:.75}
 body.bg-paused .bg-toggle::before{content:"○"}
 @media (max-width:640px){
   .main-btns{gap:8px!important}
