@@ -302,7 +302,7 @@
     a.href = "https://oddservable.com/episodes/" + it[1] + "/";
     if (i === 0) a.className = "open";
     var img = document.createElement("img");
-    img.src = "https://i.ytimg.com/vi/" + it[2] + "/hqdefault.jpg";
+    img.src = "/assets/thumbs/" + it[2] + ".jpg";
     img.alt = it[0]; img.loading = "lazy";
     var s = document.createElement("span"); s.textContent = it[0];
     a.appendChild(img); a.appendChild(s); acc.appendChild(a);
