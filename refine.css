@@ -277,6 +277,18 @@ h1 .gold{
   animation:rfWordIn .7s cubic-bezier(.22,1,.36,1) forwards; animation-delay:calc(var(--i)*70ms)}
 @keyframes rfWordIn{to{opacity:1; transform:none; filter:blur(0)}}
 
+/* Gold word: reveal AND shimmer. The shimmer alone used to replace the
+   reveal (h1 .gold beats .rf-word on specificity), leaving the word at
+   opacity 0 — the merch headline's WHY was invisible on every load. */
+h1 .gold.rf-word{
+  animation-name:rfWordIn,rfShimmer;
+  animation-duration:.55s,5s;
+  animation-timing-function:cubic-bezier(.22,1,.36,1),ease-in-out;
+  animation-delay:calc(var(--i)*45ms),0s;
+  animation-fill-mode:forwards,none;
+  animation-iteration-count:1,infinite;
+}
+
 /* 3D tilt + cursor glare (JS sets --rx/--ry/--mx/--my, hover devices only) */
 .rf-tilt{position:relative; transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));
   transition:transform .35s cubic-bezier(.22,1,.36,1)}
