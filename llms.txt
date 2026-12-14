@@ -13,7 +13,7 @@ Oddservable Science explains the mechanisms behind ordinary phenomena: why the s
 - [Play the Why — games hub](https://oddservable.com/play/): Playable science games; every mechanic is a real mechanism.
 - [The Azure Dive](https://oddservable.com/play/azure-dive/): Arcade game — steer a photon diving into the ocean as water absorbs colors in order; companion to the ocean-blue episode.
 - [Slingshot](https://oddservable.com/play/slingshot/): Steering game — guide a probe through deep space, gravity-assist around planets for speed, dodge asteroids.
-- [The Mind Teaser — gamified science quiz](https://oddservable.com/play/mind-teaser/): Twenty-three questions, three levels, three lives; every answer links to its episode page.
+- [The Mind Teaser — gamified science quiz](https://oddservable.com/play/mind-teaser/): Twenty-five questions, three levels, three lives; every answer links to its episode page.
 - [Support Oddservable Science](https://oddservable.com/support/): Buy a $5 coffee to fund the daily episodes.
 - [The Science Shelf](https://oddservable.com/shop/): Recommended science kits, gear, books, and courses with affiliate disclosure, ranked by commission.
 
@@ -41,6 +41,8 @@ Oddservable Science explains the mechanisms behind ordinary phenomena: why the s
 - [Why does El Niño change winter?](https://www.youtube.com/shorts/E4PudNemVbI)
 - [Why does the shower curtain attack you?](https://www.youtube.com/shorts/HboZDcmcEKw)
 - [Why do your ears pop?](https://www.youtube.com/shorts/BNx3kUgx0hQ)
+- [Why do earthquakes make tsunamis?](https://www.youtube.com/shorts/d5P-L_jfPsM)
+- [Why do shooting stars streak?](https://www.youtube.com/shorts/Dq7V4e09neM)
 
 ## Episode pages
 
@@ -70,6 +72,8 @@ Readable page for each published episode, with the short answer and its two veri
 - [Why does El Niño change winter?](https://oddservable.com/episodes/why-does-el-nino-change-winter/)
 - [Why does the shower curtain attack you?](https://oddservable.com/episodes/why-does-the-shower-curtain-attack-you/)
 - [Why do your ears pop?](https://oddservable.com/episodes/why-do-your-ears-pop/)
+- [Why do earthquakes make tsunamis?](https://oddservable.com/episodes/why-do-earthquakes-make-tsunamis/)
+- [Why do shooting stars streak?](https://oddservable.com/episodes/why-do-shooting-stars-streak/)
 - [Why is the ocean blue? It's not the sky](https://oddservable.com/episodes/why-is-the-ocean-blue/)
 
 ## Store
