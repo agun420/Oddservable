@@ -24,7 +24,7 @@
   .topbar .brand b { color:var(--gold); font-weight:normal; }
   .topbar nav a { font-size:11px; letter-spacing:.22em; text-transform:uppercase; color:var(--muted); text-decoration:none; margin-left:20px; }
   .topbar nav a:hover { color:var(--gold-hi); }
-  .hero { position:relative; min-height:92vh; display:flex; align-items:flex-end; overflow:hidden; }
+  .hero { position:relative; min-height:92vh; min-height:92svh; display:flex; align-items:flex-end; overflow:hidden; }
   .hero img.bg { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 22%; filter:brightness(.82); }
   .hero .shade { position:absolute; inset:0; background:linear-gradient(180deg, rgba(6,6,5,.42) 0%, rgba(6,6,5,0) 34%, rgba(6,6,5,.18) 62%, rgba(6,6,5,.94) 100%); }
   .hero .inner { position:relative; width:100%; padding:0 22px 44px; text-align:center; }
@@ -51,7 +51,7 @@
   .card .price { font-size:16px; color:var(--gold-hi); letter-spacing:.04em; }
   .card .buy { position:absolute; top:14px; right:14px; background:rgba(6,6,5,.78); border:1px solid rgba(241,196,95,.55); color:var(--gold-hi); font-size:10.5px; letter-spacing:.22em; text-transform:uppercase; padding:8px 13px; border-radius:999px; opacity:0; transition:opacity .25s ease; }
   .card:hover .buy { opacity:1; }
-  .feature { position:relative; margin:6px; min-height:78vh; display:flex; align-items:flex-end; overflow:hidden; text-decoration:none; }
+  .feature { position:relative; margin:6px; min-height:78vh; min-height:78svh; display:flex; align-items:flex-end; overflow:hidden; text-decoration:none; }
   .feature img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 20%; filter:brightness(.85); }
   .feature .shade { position:absolute; inset:0; background:linear-gradient(180deg, rgba(6,6,5,.05) 40%, rgba(6,6,5,.92) 100%); }
   .feature .inner { position:relative; padding:0 26px 38px; width:100%; text-align:center; }
@@ -99,6 +99,22 @@
 @media (max-width:380px){
   .actionbar a,.actionbar button{font-size:12px!important}
   header nav a,nav.links a,.topbar nav a{letter-spacing:.1em}
+}
+</style>
+<style id="orion-mobile-fix">
+/* Orion mobile gaze fix — Dec 15, 2026. On phones the topbar took 60% of
+   attention; SHOP THE DROP ran cooler than the firefly/subhead; the
+   headline's WHY was invisible (see refine.css/js notes). Mobile only. */
+@media (max-width:640px){
+  /* Topbar: smaller, dimmer. */
+  .topbar{padding:12px 16px!important}
+  .topbar .brand{font-size:12px!important;letter-spacing:.24em!important}
+  .topbar nav a{color:#8f887a!important;margin-left:14px!important}
+  #pullLight .bulb{box-shadow:0 0 10px 3px rgba(232,200,90,.4)!important}
+  /* Subhead over the busy hoodie print: lift it off the image. */
+  .hero .sub{text-shadow:0 2px 16px rgba(0,0,0,.95),0 0 4px rgba(0,0,0,.9)}
+  /* CTA: hotter — bigger, stronger glow. */
+  .hero .cta{padding:18px 40px!important;font-size:14px!important;box-shadow:0 14px 36px rgba(224,184,79,.45)!important}
 }
 </style>
 <style id="merch-rail">

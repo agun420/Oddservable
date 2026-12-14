@@ -121,6 +121,10 @@
         });
         h.replaceChild(frag, node);
       } else if (node.nodeType === 1) {
+        /* BR/HR/WBR carry no word: giving them .rf-word (display:inline-block)
+           kills the break, so the headline wraps by width instead of breaking
+           where written. Skip them, no index consumed. */
+        if (node.tagName === "BR" || node.tagName === "HR" || node.tagName === "WBR") return;
         node.classList.add("rf-word"); node.style.setProperty("--i", i++);
       }
     });
