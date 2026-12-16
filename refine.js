@@ -32,7 +32,7 @@
 
   var palettes = [
     ["#ffe98a", "#e8c15a", "#fff6d8", "#c9962a"],   /* gold */
-    ["#bfe3ff", "#5db2ff", "#eaf6ff", "#2ea8ff"],   /* azure */
+    ["#c2e2ff", "#5db2ff", "#eaf6ff", "#2ea8ff"],   /* azure */
     ["#ffd2a8", "#ff9a4d", "#fff0dd", "#e06a1e"],   /* ember */
     ["#e8e2d2", "#c9c2ae", "#ffffff", "#9a927c"]    /* off */
   ];

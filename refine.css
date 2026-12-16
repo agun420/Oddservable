@@ -376,7 +376,7 @@ footer{position:relative}
   border-radius:999px; padding:7px 13px; box-shadow:0 8px 22px rgba(0,0,0,.5);
   transform:rotate(var(--rot,-6deg)); transition:box-shadow .2s ease}
 .rf-sticker:active{cursor:grabbing; box-shadow:0 14px 32px rgba(0,0,0,.65)}
-.rf-sticker.azure{background:linear-gradient(120deg,#bfe3ff,#5db2ff)}
+.rf-sticker.azure{background:linear-gradient(120deg,#c2e2ff,#5db2ff)}
 .rf-sticker.cream{background:linear-gradient(120deg,#fff8e6,#eadfc4)}
 
 @media (prefers-reduced-motion:reduce){
