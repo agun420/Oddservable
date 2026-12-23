@@ -78,6 +78,13 @@ Readable page for each published episode, with the short answer and its two veri
 - [Why do lips crack in winter?](https://oddservable.com/episodes/why-do-lips-crack-in-winter/)
 - [Why is the ocean blue? It's not the sky](https://oddservable.com/episodes/why-is-the-ocean-blue/)
 
+## Editorials
+
+- [Brown sugar is lying to you — politely](https://oddservable.com/editorial/brown-sugar-is-lying-to-you-politely/): No — brown sugar is not healthier than white sugar. White, brown and cane sugar are mostly the same molecule, sucrose; what matters is how much added sugar you eat.
+- [Topic of the Day](https://oddservable.com/today/): One science question a day, answered properly — the daily editorial, framed as today's topic.
+
+Daily editorials live at https://oddservable.com/editorial/ (one a day; research-paper shape — abstract up top, inline linked citations, references at the end).
+
 ## Store
 
 - [Oddservable Science merch store](https://oddservable-science.printify.me/): Official merchandise (T-shirts and hoodies).
