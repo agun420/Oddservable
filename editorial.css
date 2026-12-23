@@ -138,3 +138,82 @@ main footer p { font:600 11px system-ui, sans-serif; letter-spacing:.2em; text-t
 @media (prefers-reduced-motion: reduce) {
   * { animation:none !important; transition:none !important; }
 }
+
+/* ---------- Editorial readability pass (Dec 23, 2026) ----------
+   The Dec 23 editorial read like a paper: one flat column, H2s the only
+   hierarchy, every number buried in prose. Micro-interaction pass +
+   premium publisher rules applied. Hierarchy = biggest thing is the
+   point; one accent moment (the oversized gold ? close); proximity law
+   (space between groups at least 2x space inside a group); azure
+   functional-only, in the mechanism diagram. */
+
+/* Reading progress — goal-gradient: the finish visibly approaches. */
+.read-progress { position:fixed; top:0; left:0; height:3px; width:0; z-index:90;
+  background:linear-gradient(90deg,#d99a16,#f1c45f,#ffe98a); }
+
+/* Headline reveal — word by word, soft blur, done in under 0.9s. */
+main h1 .rw { display:inline-block; opacity:0; filter:blur(6px);
+  animation:rw-in .45s cubic-bezier(.34,1.56,.64,1) forwards; }
+@keyframes rw-in { to { opacity:1; filter:blur(0); } }
+
+/* Drop cap on the first paragraph — the article opens, it doesn't start. */
+main .answer > p:first-of-type::first-letter {
+  font-family:Georgia, serif; font-size:3.4em; line-height:.8; float:left;
+  padding:7px 12px 0 0; color:#f1c45f;
+}
+
+/* Sections: a ruled break and real air between groups (56px), tight inside (18px). */
+main .answer h2 { margin-top:56px !important; padding-top:20px;
+  border-top:1px solid rgba(247,240,223,.28); }
+main .answer h2 .sec-no { color:#f1c45f; margin-right:.45em; }
+main .answer p { margin-top:18px; }
+main .answer p:first-of-type { margin-top:0; }
+
+/* Stat strip — the numbers are the point, so they are the biggest thing. */
+.stat-strip { display:grid; grid-template-columns:repeat(5,1fr); gap:0;
+  margin:38px auto 8px; max-width:46rem;
+  border-top:3px double rgba(241,196,95,.55); border-bottom:1px solid rgba(247,240,223,.25);
+  padding:20px 0 18px; }
+.stat-strip .stat { text-align:center; padding:0 10px;
+  border-left:1px solid rgba(247,240,223,.16); }
+.stat-strip .stat:first-child { border-left:none; }
+.stat-strip .stat b { display:block; font-family:Georgia, serif; font-weight:400;
+  font-size:clamp(28px,4vw,40px); line-height:1; color:#f1c45f;
+  font-feature-settings:"zero"; }
+.stat-strip .stat span { display:block; margin-top:8px;
+  font:600 10.5px/1.5 system-ui, sans-serif; letter-spacing:.14em;
+  text-transform:uppercase; color:#ddd6c4; }
+@media (max-width:640px) {
+  .stat-strip { grid-template-columns:repeat(2,1fr); gap:18px 0; }
+  .stat-strip .stat:nth-child(3) { border-left:none; }
+}
+
+/* Pull quote — the payoff line, lifted out, hanging quote mark outside. */
+main .payoff::before { content:"\201C"; position:absolute; left:-.45em; top:-.18em;
+  font-family:Georgia, serif; font-size:2.6em; color:rgba(241,196,95,.6); }
+main .payoff { position:relative; }
+
+/* Mechanism figure — the chlorine swap, drawn not described. */
+.mech-figure { margin:34px auto; max-width:38rem; text-align:center;
+  border:1px solid rgba(247,240,223,.2); padding:22px 16px 14px; }
+.mech-figure figcaption { margin-top:12px;
+  font:italic 13.5px/1.5 Georgia, serif; color:#ddd6c4; }
+
+/* Verdict callout — the shelf test is the action, not another section. */
+.verdict { margin:40px auto; max-width:38rem; padding:24px 22px;
+  border:1px solid rgba(241,196,95,.55); border-top:3px double rgba(241,196,95,.8);
+  background:rgba(241,196,95,.06); }
+.verdict .verdict-label { font:600 11px/1.4 system-ui, sans-serif;
+  letter-spacing:.3em; text-transform:uppercase; color:#f1c45f; }
+main .answer .verdict h2 { margin-top:10px !important; border-top:none !important; padding-top:0 !important; }
+main .answer .verdict p { margin-top:14px; }
+
+/* FAQ — ruled Q&A pairs. */
+.faq .qa { border-top:1px solid rgba(247,240,223,.16); padding:16px 0 4px; margin-top:14px; }
+.faq .qa h3 { margin-top:0 !important; color:#f1c45f; }
+
+/* The big moment — one oversized gold ? closes the page. */
+.big-q { text-align:center; font-family:Georgia, serif; font-weight:400;
+  font-size:clamp(90px,18vw,150px); line-height:1; color:#f1c45f;
+  margin:56px auto 8px; text-shadow:0 0 42px rgba(241,196,95,.35); }
+.big-q + footer { margin-top:0 !important; }
