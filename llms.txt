@@ -8,12 +8,13 @@ Oddservable Science explains the mechanisms behind ordinary phenomena: why the s
 
 - [YouTube channel @oddservable](https://www.youtube.com/@oddservable): Primary home of the channel. Daily Shorts and weekly long-form videos.
 - [Why Is the Sky Blue? The Science Behind Red Sunsets (long-form)](https://www.youtube.com/watch?v=0Wy6eH4PsGI): The channel's first long-form explainer.
+- [How does air hold up a plane? (long-form)](https://www.youtube.com/watch?v=-rRB5Fi0KnU): The channel\'s third long-form explainer.
 - [Why is the ocean blue? It's not the sky (long-form)](https://www.youtube.com/watch?v=63AqtryLSuA): The channel's second long-form explainer.
 
 - [Play the Why — games hub](https://oddservable.com/play/): Playable science games; every mechanic is a real mechanism.
 - [The Azure Dive](https://oddservable.com/play/azure-dive/): Arcade game — steer a photon diving into the ocean as water absorbs colors in order; companion to the ocean-blue episode.
 - [Slingshot](https://oddservable.com/play/slingshot/): Steering game — guide a probe through deep space, gravity-assist around planets for speed, dodge asteroids.
-- [The Mind Teaser — gamified science quiz](https://oddservable.com/play/mind-teaser/): Twenty-six questions, three levels, three lives; every answer links to its episode page.
+- [The Mind Teaser — gamified science quiz](https://oddservable.com/play/mind-teaser/): Thirty-three questions in the bank, three levels, three lives; every answer links to its episode page.
 - [Support Oddservable Science](https://oddservable.com/support/): Buy a $5 coffee to fund the daily episodes.
 - [The Science Shelf](https://oddservable.com/shop/): Recommended science kits, gear, books, and courses with affiliate disclosure, ranked by commission.
 
@@ -44,6 +45,12 @@ Oddservable Science explains the mechanisms behind ordinary phenomena: why the s
 - [Why do earthquakes make tsunamis?](https://www.youtube.com/shorts/d5P-L_jfPsM)
 - [Why do shooting stars streak?](https://www.youtube.com/shorts/Dq7V4e09neM)
 - [Why do lips crack in winter?](https://www.youtube.com/shorts/JklsJ6HHEEQ)
+- [How to Keep Yourself Safe](https://www.youtube.com/shorts/60u5Kw-y0xA)
+- [Why is Neptune so windy?](https://www.youtube.com/shorts/Y8WFaAhmFBI)
+- [Which sugar is actually healthier?](https://www.youtube.com/shorts/SD8HZHDCbpg)
+- [Why does wind feel colder?](https://www.youtube.com/shorts/4Ja8sHNIuu4)
+- [Why does caffeine keep you awake?](https://www.youtube.com/shorts/oKnzsCKWv4E)
+- [Why do leg cramps strike?](https://www.youtube.com/shorts/f68ioj94Mk8)
 
 ## Episode pages
 
@@ -51,7 +58,7 @@ Readable page for each published episode, with the short answer and its two veri
 
 - [All episode pages](https://oddservable.com/episodes/)
 - [Why do onions make you cry?](https://oddservable.com/episodes/why-do-onions-make-you-cry/)
-- [Why is the sky blue?](https://oddservable.com/episodes/why-is-the-sky-blue/)
+- [Why is the sky blue?](https://oddservable.com/episodes/why-is-the-sky-blue/) — short version; the full answer is the long-form page below
 - [Why are sunsets red?](https://oddservable.com/episodes/why-are-sunsets-red/)
 - [Why does metal feel colder than wood?](https://oddservable.com/episodes/why-does-metal-feel-colder-than-wood/)
 - [Why do we get goosebumps?](https://oddservable.com/episodes/why-do-we-get-goosebumps/)
@@ -77,6 +84,13 @@ Readable page for each published episode, with the short answer and its two veri
 - [Why do shooting stars streak?](https://oddservable.com/episodes/why-do-shooting-stars-streak/)
 - [Why do lips crack in winter?](https://oddservable.com/episodes/why-do-lips-crack-in-winter/)
 - [Why is the ocean blue? It's not the sky](https://oddservable.com/episodes/why-is-the-ocean-blue/)
+- [How does air hold up a plane?](https://oddservable.com/episodes/how-does-air-hold-up-a-plane/)
+- [How to Keep Yourself Safe](https://oddservable.com/episodes/how-to-keep-yourself-safe/)
+- [Why is Neptune so windy?](https://oddservable.com/episodes/why-is-neptune-so-windy/)
+- [Which sugar is actually healthier?](https://oddservable.com/episodes/which-sugar-is-actually-healthier/)
+- [Why does wind feel colder?](https://oddservable.com/episodes/why-does-wind-feel-colder/)
+- [Why does caffeine keep you awake?](https://oddservable.com/episodes/why-does-caffeine-keep-you-awake/)
+- [Why do leg cramps strike?](https://oddservable.com/episodes/why-do-leg-cramps-strike/)
 
 ## Editorials
 

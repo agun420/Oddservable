@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://oddservable.com/</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://oddservable.com/episodes/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://oddservable.com/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://oddservable.com/episodes/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://oddservable.com/topics/deep-time/</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://oddservable.com/topics/heat-and-cold/</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://oddservable.com/topics/light-and-sky/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://oddservable.com/topics/heat-and-cold/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://oddservable.com/topics/light-and-sky/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://oddservable.com/topics/water-and-earth/</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://oddservable.com/topics/your-body/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://oddservable.com/topics/your-body/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://oddservable.com/episodes/cleopatra-lived-closer-to-the-iphone-than-to-the-great-pyramid/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://oddservable.com/episodes/oxford-university-is-older-than-the-aztec-empire/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://oddservable.com/episodes/sharks-are-older-than-trees/</loc><lastmod>2026-12-23</lastmod></url>
@@ -25,11 +25,10 @@
   <url><loc>https://oddservable.com/episodes/why-does-voyager-take-a-day-to-answer/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://oddservable.com/episodes/why-does-winter-zap-every-doorknob/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://oddservable.com/episodes/why-is-the-ocean-salty/</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://oddservable.com/episodes/why-is-the-sky-blue/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://oddservable.com/episodes/why-is-the-sky-blue-the-science-behind-red-sunsets/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://oddservable.com/episodes/why-is-the-ocean-blue/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://oddservable.com/play/</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://oddservable.com/play/mind-teaser/</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://oddservable.com/play/mind-teaser/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://oddservable.com/play/azure-dive/</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://oddservable.com/play/slingshot/</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://oddservable.com/merch/</loc><lastmod>2026-12-10</lastmod></url>
@@ -46,4 +45,11 @@
   <url><loc>https://oddservable.com/episodes/why-do-lips-crack-in-winter/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://oddservable.com/editorial/brown-sugar-is-lying-to-you-politely/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://oddservable.com/today/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://oddservable.com/episodes/how-does-air-hold-up-a-plane/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://oddservable.com/episodes/how-to-keep-yourself-safe/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://oddservable.com/episodes/why-is-neptune-so-windy/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://oddservable.com/episodes/which-sugar-is-actually-healthier/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://oddservable.com/episodes/why-does-wind-feel-colder/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://oddservable.com/episodes/why-does-caffeine-keep-you-awake/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://oddservable.com/episodes/why-do-leg-cramps-strike/</loc><lastmod>2026-12-30</lastmod></url>
 </urlset>
